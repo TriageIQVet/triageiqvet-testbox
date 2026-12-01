@@ -1829,7 +1829,7 @@ function useStore(toast){
   /* sample records for reports live in the demo collection (one doc per collection); real records always win */
   const [demo,setDemo]=useState({});
   /* sample records dated after yesterday stay hidden, so the sample history rolls forward one day at a time (owner Dec 1: every report has at least a month of data) */
-  const data=useMemo(()=>{const ks=Object.keys(demo);if(!ks.length)return raw;const td=today();const dk=x=>String((x&&(x.date||x.start||x.in||x.at))||'').slice(0,10);const o=Object.assign({},raw);ks.forEach(c=>{if(!o[c])return;const m={};Object.entries(demo[c]).forEach(([k,x])=>{const d=dk(x);if(!d||d<td)m[k]=x;});o[c]=Object.assign(m,raw[c]);});return o;},[raw,demo]);
+  const data=useMemo(()=>{const ks=Object.keys(demo);if(!ks.length)return raw;const td=today();const dk=x=>String((x&&(x.date||x.start||x.in||x.at))||'').slice(0,10);const o=Object.assign({},raw);ks.forEach(c=>{if(!o[c])return;const m={};/* testbox sample appointments and stays (demo docs *-tbx1…) keep their future dates; only the rolling report history hides what is dated today or later */Object.entries(demo[c]).forEach(([k,x])=>{const d=dk(x);if(!d||d<td||x.demoKeep)m[k]=x;});o[c]=Object.assign(m,raw[c]);});return o;},[raw,demo]);
   const [mode,setMode]=useState('connecting');
   const dbRef=useRef(null);
   const dref=useRef(data);dref.current=data;
@@ -1841,7 +1841,7 @@ function useStore(toast){
       if(dead)return;
       if(!db){setMode('local');return;}
       dbRef.current=db; setMode('live');
-      try{unsubs.push(db.collection('demo').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const x=d.data()||{};const c=x.col||d.id;m[c]=Object.assign(m[c]||{},Object.fromEntries(Object.entries(x.recs||{}).map(([k,v])=>[k,Object.assign({id:k,demo:true},v)])));});setDemo(m);},()=>{}));}catch(e){}
+      try{unsubs.push(db.collection('demo').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const x=d.data()||{};const c=x.col||d.id;m[c]=Object.assign(m[c]||{},Object.fromEntries(Object.entries(x.recs||{}).map(([k,v])=>[k,Object.assign({id:k,demo:true},v,/-tbx\d*$/.test(d.id)?{demoKeep:true}:{})])));});setDemo(m);},()=>{}));}catch(e){}
       COLS.forEach(c=>{
         try{
           unsubs.push(db.collection(c).onSnapshot(snap=>{
