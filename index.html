@@ -966,6 +966,7 @@ button.xdel:disabled{opacity:.4;cursor:not-allowed}
 .phsri>button{border:0;background:none;text-align:left;padding:0;cursor:pointer;font:inherit;color:#0D4A63}
 .phsri>button:hover b{text-decoration:underline}
 .phsri .chip{cursor:pointer;border:0}
+.stripebox{border:1px solid #D5CCBE;border-radius:8px;padding:11px 12px;background:#fff;min-height:42px}
 .phmini{position:fixed;right:calc(92px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));height:44px;display:flex;align-items:center;gap:8px;padding:0 6px 0 9px;background:#0D4A63;color:#fff;border-radius:999px;box-shadow:0 4px 16px rgba(13,48,61,.3);z-index:36;max-width:calc(100vw - 120px);font-size:12.5px}
 .phmt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .phmt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
@@ -1298,6 +1299,9 @@ button.hq{padding:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>/* Stripe test mode: publishable key (public by design) and the Supabase function that holds the secret key */
+window.TIQ_STRIPE={pk:'pk_test_51UfryhPBMbOt9xj9Pajm7OtEjgXqG9GUtG6pOYrG45xrhxaeyTF8OmcMKqMNcicWchisUWxVsAh7swRJpFak3LpD00N6MTXUR2',fn:'https://qpjixjrjydbobsbalkus.supabase.co/functions/v1/stripe-payment',key:'sb_publishable_9sYNdeAnuDRs9Uc3QETuMg_HxCdXhcz'};</script>
 <script>
 /* TriageIQ Vet Testbox: Supabase sign-in and data store (sample data only) */
 (function(){
@@ -1317,7 +1321,7 @@ const ended=l=>!!(l&&l.expires_at&&new Date(l.expires_at)<=new Date());
 
 let ses=ls.get(LS_SES);
 const T={me:null,clinic:null,clinicName:'',clinics:[]};
-window.TBX=T;
+window.TBX=T;T.token=()=>token();
 
 /* ---------- auth ---------- */
 async function authCall(path,body,method,tok){
@@ -3694,6 +3698,22 @@ function Soap({id,data,put,go,user,toast,openCheckout}){
 }
 
 /* ---------- checkout ---------- */
+/* Stripe card payments, test mode (testbox only). The testbox page sets window.TIQ_STRIPE = {pk, fn, key} and loads Stripe.js; the pilot has neither, so Card stays a recorded payment here.
+   The secret key lives only in the Supabase function (fn), which makes the charge and refunds it. */
+const tiqStripe=()=>{const c=window.TIQ_STRIPE;return c&&c.pk&&c.fn&&window.Stripe&&window.TBX&&TBX.token?c:null;};
+let __stripe=null;const stripeObj=()=>{const c=tiqStripe();if(!c)return null;if(!__stripe)__stripe=window.Stripe(c.pk);return __stripe;};
+async function stripeCall(body){const c=tiqStripe();if(!c)throw new Error('Stripe is not set up here.');const tok=await TBX.token();
+  const r=await fetch(c.fn,{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:c.key||'','Content-Type':'application/json'},body:JSON.stringify(Object.assign({clinic:TBX.clinic},body))});
+  let j={};try{j=await r.json();}catch(e){}if(!r.ok||j.error)throw new Error(j.error||('Stripe could not be reached ('+r.status+').'));return j;}
+function StripeCard(){const ref=useRef(null);useEffect(()=>{const st=stripeObj();if(!st||!ref.current)return;const card=st.elements().create('card',{style:{base:{fontSize:'15px',color:'#13303D','::placeholder':{color:'#7A8A90'}}}});card.mount(ref.current);window.__tiqCard=card;return()=>{try{card.destroy();}catch(e){}if(window.__tiqCard===card)window.__tiqCard=null;};},[]);
+  return html`<div className="field" style=${{marginTop:10}}><span>Card Details <${Hq} t="Stripe test mode. Use card 4242 4242 4242 4242 with any future date, any CVC and any ZIP. No real money moves. Card 4000 0000 0000 0002 shows a declined card."/></span><div ref=${ref} className="stripebox"></div></div>`;}
+/* charges the card typed in the Card Details box; returns the Stripe payment with the card's brand and last 4 */
+async function stripePay(cents,meta){const st=stripeObj();const card=window.__tiqCard;if(!st||!card)throw new Error('The card form is not ready yet.');
+  const pm=await st.createPaymentMethod({type:'card',card,billing_details:meta.name?{name:meta.name}:{}});if(pm.error)throw new Error(pm.error.message);
+  const pi=await stripeCall({action:'charge',amount:cents,invoice:meta.invoice,by:meta.by,description:meta.description});
+  const res=await st.confirmCardPayment(pi.client_secret,{payment_method:pm.paymentMethod.id});if(res.error)throw new Error(res.error.message);
+  if(res.paymentIntent.status!=='succeeded')throw new Error('The payment did not go through ('+res.paymentIntent.status+').');
+  const cd=pm.paymentMethod.card||{};return {id:res.paymentIntent.id,brand:cd.brand?cd.brand[0].toUpperCase()+cd.brand.slice(1):'Card',last4:cd.last4||''};}
 function Checkout({id,data,put,go,user,toast}){
   const inv=data.invoices[id];
   const [type,setType]=useState(PAYTYPES[0]); const [amt,setAmt]=useState('');
@@ -5227,8 +5247,8 @@ function CheckoutPage({id,data,put,del,go,user,toast,openBooking}){
   const credits=(c.credits||[]).filter(x=>!x.used);
   const crDef=cr=>money(Math.min(cr.amount,bal));
   const applyCredit=cr=>{const t=crA[cr.id]!==undefined?parseFloat(String(crA[cr.id]).replace(/[$,\s]/g,'')):Math.min(cr.amount,bal);if(!(t>0))return toast('Enter the amount to apply.');const a=r2(Math.min(cr.amount,bal,t));if(a<=0)return;const o=Object.assign({},crA);delete o[cr.id];setCrA(o);put('clients',c.id,Object.assign({},c,{credits:(c.credits||[]).map(x=>x.id===cr.id?Object.assign({},x,{orig:x.orig!=null?x.orig:x.amount,redeemed:(x.redeemed||[]).concat({inv:invNo(inv,data),amount:a,date:today()})},a<x.amount?{amount:r2(x.amount-a)}:{used:true}):x)}));set({payments:(inv.payments||[]).concat({id:uid(),type:cr.kind==='deposit'?'Deposit':'Account credit',amount:a,at:new Date().toISOString(),by:user.short,date:today(),note:cr.label})},'Applied '+money(a)+' '+(cr.kind==='deposit'?'deposit':'credit'));toast(money(a)+' applied');};
-  const [rdr,setRdr]=useState('');
-  const collect=()=>{
+  const [rdr,setRdr]=useState('');const [sBusy,setSBusy]=useState(false);
+  const collect=(ext)=>{const sx=ext&&ext.stripe?ext:null;
     let a=r2(Number(bal));if(type==='Cash'&&CFG.cashRound)a=Math.round(a*20)/20;
     if(!type){toast('Pick a payment option.');return;}const tiny=type==='Cash'&&CFG.cashRound&&bal>0&&bal<0.05&&!(cashNum(cashR)>0);if(!(a>0)&&!tiny){toast('Enter an amount more than zero.');return;}if(a>bal+0.05&&type!=='Cash'){toast('That is more than the balance of '+money(bal)+'.');return;}
     if(type==='Account credit'){if(a>clientCredit(c)){toast('Only '+money(clientCredit(c))+' credit available.');return;}}
@@ -5236,12 +5256,15 @@ function CheckoutPage({id,data,put,del,go,user,toast,openBooking}){
     if(type==='Cash'&&cashNum(cashR)>0){tend=cashNum(cashR);change=cashNum(cashC);take=r2(tend-change);if(!(take>0)){toast('Change is more than the cash received.');return;}if(take>bal+0.004){toCr=r2(take-bal);take=bal;}}
     /* cash rounding: a balance left under 5¢ by a rounded cash payment counts as paid (owner Nov 16) */
     const rnd=type==='Cash'&&CFG.cashRound&&!toCr?(()=>{const l=r2(bal-take);return l>0&&l<0.05?l:0;})():0;
-    put('invoices',id,Object.assign({},inv,{payments:(inv.payments||[]).concat(Object.assign({id:uid(),type,amount:take,at:new Date().toISOString(),by:user.short,date:today(),note:type==='Check'&&cmt.trim()?'Check #'+cmt.trim():''},type==='Check'&&cmt.trim()?{checkNo:cmt.trim()}:{},tend?{tendered:tend,change}:{},toCr?{toCredit:toCr}:{},rnd?{round:rnd}:{},type==='Card terminal'&&rdCur(data,rdr)?{reader:rdCur(data,rdr).name}:{},surCard(type)?{cardKind:ckind}:{},surAmt(data,type,ckind,take)?{surcharge:surAmt(data,type,ckind,take),surPct:surRate(data).rate}:{})),history:hist(inv,'Payment '+money(take)+' · '+type+(surAmt(data,type,ckind,take)?' + '+money(surAmt(data,type,ckind,take))+' surcharge':''),user)}));
+    put('invoices',id,Object.assign({},inv,{payments:(inv.payments||[]).concat(Object.assign({id:uid(),type,amount:take,at:new Date().toISOString(),by:user.short,date:today(),note:type==='Check'&&cmt.trim()?'Check #'+cmt.trim():''},type==='Check'&&cmt.trim()?{checkNo:cmt.trim()}:{},tend?{tendered:tend,change}:{},toCr?{toCredit:toCr}:{},rnd?{round:rnd}:{},type==='Card terminal'&&rdCur(data,rdr)?{reader:rdCur(data,rdr).name}:{},surCard(type)?{cardKind:ckind}:{},surAmt(data,type,ckind,take)?{surcharge:surAmt(data,type,ckind,take),surPct:surRate(data).rate}:{},sx?{stripe:sx.stripe,brand:sx.brand,last4:sx.last4,stripeTest:true,note:sx.brand+' •••• '+sx.last4+' · Stripe test'}:{})),history:hist(inv,'Payment '+money(take)+' · '+type+(sx?' · '+sx.brand+' •••• '+sx.last4+' (Stripe test '+sx.stripe+')':'')+(surAmt(data,type,ckind,take)?' + '+money(surAmt(data,type,ckind,take))+' surcharge':''),user)}));
     if(toCr){const cc=data.clients[inv.clientId];if(cc)put('clients',cc.id,Object.assign({},cc,{credits:(cc.credits||[]).concat({id:uid(),kind:'credit',src:'prepay',method:'Cash',label:'Account credit · cash not given as change on '+invNo(inv,data),amount:toCr,date:today(),at:new Date().toISOString(),by:user.short,invId:id})}));}
     if(r2(bal-take-rnd)<=0)appts.forEach(ap=>put('appts',ap.id,Object.assign({},ap,{status:'Checked out'})));
     setAmt('');setCmt('');setType('');setCashR('');setCashC('');toast(money(take)+' '+type.toLowerCase()+' collected'+(surAmt(data,type,ckind,take)?' + '+money(surAmt(data,type,ckind,take))+' credit card surcharge':'')+(rnd?' · '+Math.round(rnd*100)+'¢ rounded off':'')+(change?' · change '+money(change):'')+(toCr?' · '+money(toCr)+' put on the account as credit':''));
   };
-  const voidPay=x=>{const late=x.date!==today();const vw=late?'Returned check':voidWhy;set({payments:(inv.payments||[]).map(y=>y.id===x.id?Object.assign({},y,{voided:true,voidedBy:user.short,voidedAt:new Date().toISOString(),voidWhy:vw,voidKind:late?'balance back on the client':/Card|CareCredit/.test(y.type)?'sent back to the card':'money given back'}):y)},'Voided '+money(x.amount)+' '+x.type+(vw?' · "'+vw+'"':''));setVoidAsk(null);setVoidWhy('');toast('Payment voided');};
+  const stripeCollect=async()=>{if(sBusy)return;const take=r2(Number(bal));if(!(take>0))return toast('Nothing is due.');const sur=surAmt(data,type,ckind,take)||0;const cents=Math.round((take+sur)*100);
+    setSBusy(true);try{const sp=await stripePay(cents,{name:c.name||'',invoice:invNo(inv,data),by:user.short,description:'TriageIQ Vet '+invNo(inv,data)+' · '+(c.name||'')});collect({stripe:sp.id,brand:sp.brand,last4:sp.last4});}catch(e){toast(String(e.message||e));}setSBusy(false);};
+  const voidPay=x=>{if(x.stripe&&!x.voided&&tiqStripe()){setVoidAsk(null);stripeCall({action:'refund',payment_intent:x.stripe}).then(()=>{voidPay0(x);toast('Refunded to the card in Stripe');}).catch(e=>toast('Stripe refund failed: '+String(e.message||e)));return;}voidPay0(x);};
+  const voidPay0=x=>{const late=x.date!==today();const vw=late?'Returned check':voidWhy;set({payments:(inv.payments||[]).map(y=>y.id===x.id?Object.assign({},y,{voided:true,voidedBy:user.short,voidedAt:new Date().toISOString(),voidWhy:vw,voidKind:late?'balance back on the client':/Card|CareCredit/.test(y.type)?'sent back to the card':'money given back'}):y)},'Voided '+money(x.amount)+' '+x.type+(vw?' · "'+vw+'"':''));setVoidAsk(null);setVoidWhy('');toast('Payment voided');};
   const separate=()=>{if((inv.stayIds||[]).length>1){const gen=stGen(data);const ss=inv.stayIds.map(x=>(data.stays||{})[x]).filter(Boolean);ss.slice(1).forEach(x=>{const iid=uid();put('invoices',iid,{visitId:null,stayId:x.id,patientId:x.patientId,clientId:inv.clientId,date:inv.date,status:'Open',payments:[],lines:stayLinesOf([x],data,gen,iid),createdAt:Date.now(),history:[{at:new Date().toISOString(),by:user.short,what:'Separated from '+invNo(inv,data)}]});put('stays',x.id,Object.assign({},x,{invoiceId:iid}));});set({stayIds:null,stayId:ss[0].id,patientId:ss[0].patientId,lines:stayLinesOf([ss[0]],data,gen,id)},'Separated into '+ss.length+' invoices');toast('Separated');return;}if(vids.length<2)return;vids.slice(1).forEach(v=>{const vv=data.visits[v];put('invoices',uid(),{visitId:v,patientId:vv.patientId,clientId:inv.clientId,date:inv.date,status:'Open',payments:[],lines:[],createdAt:Date.now(),history:[{at:new Date().toISOString(),by:user.short,what:'Separated from '+invNo(inv,data)}]});});set({visitIds:null,visitId:vids[0],patientId:data.visits[vids[0]].patientId},'Separated into '+vids.length+' invoices');toast('Separated');};
   const combine=()=>{const sib=Object.values(data.invoices).filter(i=>i.id!==id&&i.clientId===inv.clientId&&i.status==='Open'&&i.date===inv.date&&(i.visitId||i.visitIds));if(!sib.length){toast('No other open invoices today for '+c.name+'.');return;}const all=vids.concat(sib.flatMap(i=>i.visitIds||[i.visitId]));sib.forEach(i=>del('invoices',i.id));set({visitIds:all,visitId:all[0]},'Combined with '+sib.length+' sibling invoice'+(sib.length>1?'s':''));toast('Combined');};
   /* a bundle goes on the way the SOAP adds it: flat price = one "Bundle: name" line plus $0.00 parts, otherwise the parts at their prices; a package that includes the bundle covers all of it at $0.00 and uses one of that item */
@@ -5393,9 +5416,9 @@ function CheckoutPage({id,data,put,del,go,user,toast,openBooking}){
         ${!open&&html`<div className="card"><h3 className="h3">Take Payment</h3>
           ${credits.length>0&&bal>0&&html`<div className="cred" role="status"><b>Available on ${(c.name||'').split(' ')[0]}'s account</b>${credits.map(cr=>html`<div key=${cr.id} className="crl"><span>${cr.label}</span><b>${money(cr.amount)}</b><input aria-label=${(cr.kind==='deposit'?'Deposit':'Credit')+' amount to apply'} inputMode="decimal" value=${crA[cr.id]!==undefined?crA[cr.id]:crDef(cr)} onChange=${e=>setCrA(Object.assign({},crA,{[cr.id]:e.target.value}))}/><button className="btn sm" onClick=${()=>applyCredit(cr)}>Apply</button></div>`)}</div>`}
           ${bal>0?html`<div className="grid2">${kinds.map(([k])=>html`<button key=${k} className=${'btn pay'+(type===k?' on':'')} aria-pressed=${type===k} onClick=${()=>{setType(k);setOther(false);}}>${k}</button>`)}<div className="othr" style=${{position:'relative'}}><button className=${'btn pay'+(others.includes(type)?' on':'')} style=${{width:'100%'}} aria-expanded=${other} onClick=${()=>setOther(!other)}>${others.includes(type)?type:'Other'} ▾</button>${other&&html`<div className="olist dmenu">${others.map(o=>html`<button key=${o} onClick=${()=>{setType(o);setOther(false);}}>${o==='Donation fund'?'♡ ':''}${o}</button>`)}</div>`}</div></div>
-            ${type==='Card terminal'&&html`<${ReaderPick} data=${data} value=${rdr} onChange=${setRdr}/>`}<${SurPick} data=${data} type=${type} kind=${ckind} setKind=${setCkind} amt=${Math.min(bal,parseFloat(String(amt).replace(/[$,\s]/g,''))||bal)}/>${type==='Cash'?html`<${CashChange} due=${bal} recv=${cashR} setRecv=${setCashR} chg=${cashC} setChg=${setCashC}/>`:''}
+            ${type==='Card terminal'&&html`<${ReaderPick} data=${data} value=${rdr} onChange=${setRdr}/>`}${type==='Card'&&tiqStripe()&&html`<${StripeCard}/>`}<${SurPick} data=${data} type=${type} kind=${ckind} setKind=${setCkind} amt=${Math.min(bal,parseFloat(String(amt).replace(/[$,\s]/g,''))||bal)}/>${type==='Cash'?html`<${CashChange} due=${bal} recv=${cashR} setRecv=${setCashR} chg=${cashC} setChg=${setCashC}/>`:''}
             ${type==='Check'?html`<label className="field" style=${{marginTop:10}}>Check number<input inputMode="numeric" aria-label="Check number" placeholder="For example 1042" value=${cmt} onChange=${e=>setCmt(e.target.value)}/></label>`:''}
-            <button className="btn pri" style=${{width:'100%',marginTop:10}} disabled=${!type} onClick=${collect}>Collect ${money(type==='Cash'&&cashNum(cashR)>0?Math.max(0,Math.min(bal,r2(cashNum(cashR)-cashNum(cashC)))):bal)}${surAmt(data,type,ckind,Math.min(bal,parseFloat(String(amt).replace(/[$,\s]/g,''))||bal))?' + '+money(surAmt(data,type,ckind,Math.min(bal,parseFloat(String(amt).replace(/[$,\s]/g,''))||bal)))+' surcharge':''}${type?' · '+type:''}</button>`:html`<span className="chip ok">Nothing due</span>`}
+            <button className="btn pri" style=${{width:'100%',marginTop:10}} disabled=${!type||sBusy} onClick=${type==='Card'&&tiqStripe()?stripeCollect:collect}>${sBusy?'Charging the card… ':''}Collect ${money(type==='Cash'&&cashNum(cashR)>0?Math.max(0,Math.min(bal,r2(cashNum(cashR)-cashNum(cashC)))):bal)}${surAmt(data,type,ckind,Math.min(bal,parseFloat(String(amt).replace(/[$,\s]/g,''))||bal))?' + '+money(surAmt(data,type,ckind,Math.min(bal,parseFloat(String(amt).replace(/[$,\s]/g,''))||bal)))+' surcharge':''}${type?' · '+type:''}</button>`:html`<span className="chip ok">Nothing due</span>`}
           <button className="btn" style=${{width:'100%',marginTop:8}} disabled=${locked||paid>0||!vids.length&&!inv.lines} title="Only until the end of the day, and not once a payment is collected (void the payment first). Every finalized invoice locks at the end of the day; after that, changes are made with a return or refund." onClick=${unfinalize}>Unfinalize</button>
           <p className="hint"><${Hq} t="Collect is clickable once a payment option is picked. To split a payment, collect one, then pick the next option for the rest. Cash rounds to the nearest nickel."/></p></div>`}
         <div className="card"><h3 className="h3">Internal Notes</h3><label className="field">Collection notes<textarea rows="2" defaultValue=${inv.notes||''} onBlur=${e=>e.target.value!==(inv.notes||'')&&set({notes:e.target.value})}></textarea></label></div>
