@@ -6653,7 +6653,22 @@ function LockScreen({data,user,pickUser,toast}){
   const mine=profOf(data,user);const mineSet=!!mine.pinHash;const ready=Object.keys(data.config||{}).length>0;
   useEffect(()=>{const k=e=>{if(f12&&mineSet&&(e.key==='F12'||e.keyCode===123)){e.preventDefault();setLocked(true);}};window.addEventListener('keydown',k,true);return()=>window.removeEventListener('keydown',k,true);},[f12,mineSet]);
   useEffect(()=>{if(!idle||locked||!mineSet)return;let t;const reset=()=>{clearTimeout(t);t=setTimeout(()=>setLocked(true),idle*60000);};const evs=['mousemove','mousedown','keydown','touchstart','wheel'];evs.forEach(n=>window.addEventListener(n,reset,{passive:true}));reset();return()=>{clearTimeout(t);evs.forEach(n=>window.removeEventListener(n,reset));};},[idle,locked,mineSet]);
-  useEffect(()=>{if(!ready)return;try{if(!sessionStorage.getItem('tiq-open')){sessionStorage.setItem('tiq-open','1');if(cf.close!==false&&mineSet)setLocked(true);}}catch(e){}},[ready]);
+  /* opening the page: locked unless this is a reload of a tab that was open and unlocked within the lock time. A new window, a desktop shortcut, a restored browser session or a reopened browser all need the PIN. */
+  const idleMs=idle*60000;
+  const lastAct=()=>{try{return Number(localStorage.getItem('tiq-last'))||0;}catch(e){return 0;}};
+  useEffect(()=>{if(!ready||!mineSet)return;let lock=false;try{const nav=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type||'navigate';const wasOpen=!!sessionStorage.getItem('tiq-open');const gap=Date.now()-lastAct();
+      if(sessionStorage.getItem('tiq-locked')==='1')lock=true;
+      else if(cf.close!==false&&!(nav==='reload'&&wasOpen&&gap<Math.max(idleMs,120000)))lock=true;
+      else if(idleMs&&gap>idleMs)lock=true;
+      sessionStorage.setItem('tiq-open','1');}catch(e){lock=cf.close!==false;}
+    if(lock)setLocked(true);},[ready,mineSet]);
+  /* remember the last activity on this computer, and lock when coming back after longer than the lock time (sleep, another tab, a minimized window) */
+  useEffect(()=>{if(!mineSet)return;let w=0;const mark=()=>{const n=Date.now();if(n-w<10000)return;w=n;try{localStorage.setItem('tiq-last',String(n));}catch(e){}};
+    const back=()=>{if(document.visibilityState==='hidden')return;if(idleMs&&Date.now()-lastAct()>idleMs)setLocked(true);};
+    const evs=['mousemove','mousedown','keydown','touchstart','wheel'];if(!locked){mark();evs.forEach(n=>window.addEventListener(n,mark,{passive:true}));}
+    document.addEventListener('visibilitychange',back);window.addEventListener('focus',back);
+    return()=>{evs.forEach(n=>window.removeEventListener(n,mark));document.removeEventListener('visibilitychange',back);window.removeEventListener('focus',back);};},[mineSet,locked,idleMs]);
+  const wasLocked=useRef(false);useEffect(()=>{try{if(locked)sessionStorage.setItem('tiq-locked','1');else if(wasLocked.current)sessionStorage.removeItem('tiq-locked');}catch(e){}wasLocked.current=locked;},[locked]);
   useEffect(()=>{if(!locked||imgs.length<2)return;const t=setInterval(()=>setIx(i=>(i+1)%imgs.length),every*1000);return()=>clearInterval(t);},[locked,imgs.length,every]);
   if(!locked)return null;
   const tryPin=v=>{const hits=USERS.filter(u=>{const h=profOf(data,u).pinHash;return h&&h===pinHash(u.id,v);});
