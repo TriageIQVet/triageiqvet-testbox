@@ -12626,7 +12626,13 @@ function App(){
   applyConfig(data);
   if(!window.__arcRan&&data&&data.patients&&Object.keys(data.patients).length){window.__arcRan=true;setTimeout(()=>archiveSweep(window.__cvData||data,put),5000);window.__eodDay=today();setTimeout(()=>eodSweep(window.__cvData||data,put),6000);setTimeout(()=>autopaySweep(window.__cvData||data,put),7000);setInterval(()=>{const d=today();if(window.__eodDay!==d){window.__eodDay=d;eodSweep(window.__cvData,put);setTimeout(()=>autopaySweep(window.__cvData,put),3000);}},60000);}
   const appEntry=(()=>{try{const h=String(location.hash+location.search+(window.name||'')).toLowerCase();return /clinic-?app/.test(h)?'clinicapp':/client-?app/.test(h)?'clientapp':null;}catch(e){return null;}})();
-  const [view,setView]=useState({name:appEntry||'calendar'});
+  /* a refresh opens the page you were on, not the calendar (owner Dec 2); kept per tab in sessionStorage, only plain data */
+  const restoreRef=useRef(undefined);if(restoreRef.current===undefined){restoreRef.current=null;if(!appEntry)try{const v=JSON.parse(sessionStorage.getItem('tiq-view')||'null');if(v&&typeof v.name==='string'&&!/^(clinicapp|clientapp|__)/.test(v.name))restoreRef.current=v;}catch(e){}}
+  /* a page about one record waits until that record has loaded (pages read it on first render); a gone record falls back to the calendar */
+  const [view,setView]=useState(()=>{const v=restoreRef.current;if(appEntry)return {name:appEntry};if(!v)return {name:'calendar'};if(v.id)return {name:'__wait'};restoreRef.current=null;return v;});
+  useEffect(()=>{const v=restoreRef.current;if(!v||view.name!=='__wait')return;const has=Object.values(data||{}).some(c=>c&&typeof c==='object'&&c[v.id]);if(has){restoreRef.current=null;setView(v);return;}},[data,view.name]);
+  useEffect(()=>{if(view.name!=='__wait')return;const t=setTimeout(()=>{if(restoreRef.current){restoreRef.current=null;setView({name:'calendar'});}},8000);return()=>clearTimeout(t);},[view.name]);
+  useEffect(()=>{if(view.name==='__wait')return;try{const j=JSON.stringify(view);if(j&&JSON.stringify(JSON.parse(j))===j&&Object.keys(view).every(k=>typeof view[k]!=='function'))sessionStorage.setItem('tiq-view',j);else sessionStorage.removeItem('tiq-view');}catch(e){}},[view]);
   const [vw,setVw]=useState(()=>window.innerWidth);useEffect(()=>{const f=()=>setVw(window.innerWidth);window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
   const inApp=view.name==='clinicapp'||view.name==='clientapp';const appDirect=inApp&&appEntry===view.name;const appFull=inApp&&(appDirect||vw<=1200);
   useEffect(()=>{document.body.classList.toggle('appfull',!!appFull);},[appFull]);
@@ -12684,6 +12690,7 @@ function App(){
   return html`<div className="app2">
     ${!appFull&&html`<${TopBar} go=${go} user=${user} users=${USERS} pickUser=${pickUser} data=${data} section=${section}/>`}
     ${mode==='local'&&html`<div style=${{background:'#FBEFD6',color:'#7A5200',padding:'6px 20px',fontSize:11.5,fontWeight:600}}>This view can't save: changes disappear when you reload.</div>`}
+    ${view.name==='__wait'&&html`<div style=${{padding:'40px 20px',color:'var(--ink2,#666)',fontSize:13}}>Loading…</div>`}
     ${view.name==='calendar'&&html`<${Calendar} key=${view.bookFor?'bf'+view.bookFor.patientId:'cal'} bookFor=${view.bookFor} obt=${view.obt} data=${data} put=${put} del=${del} go=${go} user=${user} toast=${toast} startVisit=${startVisit} openCheckout=${openCheckout}/>`}
     ${view.name==='soon'&&html`<${Soon} what=${view.what} go=${go}/>`}
     ${view.name==='sheet'&&html`<${SheetPage} key=${view.id||view.patientId+view.kind} view=${view} data=${data} put=${put} go=${go} user=${user} toast=${toast} openCheckout=${openCheckout}/>`}
