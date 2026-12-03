@@ -11790,7 +11790,13 @@ function CaHd({title,bk,user,right,main}){return html`<div className=${'ca-hd'+(
 function ClinicApp({data,put,del,go,user,toast,pickUser,openCheckout,startVisit,start,dev0,full,direct,vw}){
   const [devPick,setDev]=useState(()=>{if(dev0)return dev0;if(caResume)return caResume.dev;try{return localStorage.getItem('tiq-ca-dev')||'phone';}catch(e){return 'phone';}});
   const dev=full?(vw<768?'phone':'tablet'):devPick;
+  /* opening the app (tablet woke up, page reloaded, app reopened) goes back to the screen this device was on, after the PIN (owner Dec 2, 6:34 PM); kept on the device in localStorage tiq-ca-stack */
+  const caSaved=useRef(undefined);if(caSaved.current===undefined){caSaved.current=null;if(!caResume&&!start)try{const v=JSON.parse(localStorage.getItem('tiq-ca-stack')||'null');if(Array.isArray(v)&&v.length&&v.every(x=>x&&typeof x.name==='string'))caSaved.current=v;}catch(e){}}
   const [stack,setStack]=useState(()=>{const r=caResume;caResume=null;return r?r.stack:[start||{name:'home'}];});
+  const caIds=x=>[x.id,x.patientId].filter(Boolean);const caHas=id=>Object.values(data||{}).some(c=>c&&typeof c==='object'&&c[id]);
+  useEffect(()=>{const v=caSaved.current;if(!v)return;const ids=[].concat(...v.map(caIds));if(ids.length&&!ids.every(caHas))return;caSaved.current=null;setStack(v);},[data]);
+  useEffect(()=>{if(!caSaved.current)return;const t=setTimeout(()=>{const v=caSaved.current;if(!v)return;caSaved.current=null;const k=v.filter(x=>caIds(x).every(caHas));if(k.length)setStack(k);},8000);return()=>clearTimeout(t);},[]);
+  useEffect(()=>{if(caSaved.current)return;try{const j=JSON.stringify(stack);if(JSON.stringify(JSON.parse(j))===j)localStorage.setItem('tiq-ca-stack',j);}catch(e){}},[stack]);
   const scr=stack[stack.length-1]||{name:'home'};
   const push=v=>setStack(s=>s.concat(v));
   const swap=v=>setStack(s=>s.slice(0,-1).concat(v));
@@ -12626,13 +12632,13 @@ function App(){
   applyConfig(data);
   if(!window.__arcRan&&data&&data.patients&&Object.keys(data.patients).length){window.__arcRan=true;setTimeout(()=>archiveSweep(window.__cvData||data,put),5000);window.__eodDay=today();setTimeout(()=>eodSweep(window.__cvData||data,put),6000);setTimeout(()=>autopaySweep(window.__cvData||data,put),7000);setInterval(()=>{const d=today();if(window.__eodDay!==d){window.__eodDay=d;eodSweep(window.__cvData,put);setTimeout(()=>autopaySweep(window.__cvData,put),3000);}},60000);}
   const appEntry=(()=>{try{const h=String(location.hash+location.search+(window.name||'')).toLowerCase();return /clinic-?app/.test(h)?'clinicapp':/client-?app/.test(h)?'clientapp':null;}catch(e){return null;}})();
-  /* a refresh opens the page you were on, not the calendar (owner Dec 2); kept per tab in sessionStorage, only plain data */
-  const restoreRef=useRef(undefined);if(restoreRef.current===undefined){restoreRef.current=null;if(!appEntry)try{const v=JSON.parse(sessionStorage.getItem('tiq-view')||'null');if(v&&typeof v.name==='string'&&!/^(clinicapp|clientapp|__)/.test(v.name))restoreRef.current=v;}catch(e){}}
+  /* opening, refreshing or signing in with a PIN opens the page this computer was on, not the calendar (owner Dec 2, 6:20 and 6:28 PM), so a doctor can F12 in and sign right there; kept on the computer in localStorage, only plain data */
+  const restoreRef=useRef(undefined);if(restoreRef.current===undefined){restoreRef.current=null;if(!appEntry)try{const v=JSON.parse(localStorage.getItem('tiq-view')||'null');if(v&&typeof v.name==='string'&&!/^(clinicapp|clientapp|__)/.test(v.name))restoreRef.current=v;}catch(e){}}
   /* a page about one record waits until that record has loaded (pages read it on first render); a gone record falls back to the calendar */
   const [view,setView]=useState(()=>{const v=restoreRef.current;if(appEntry)return {name:appEntry};if(!v)return {name:'calendar'};if(v.id)return {name:'__wait'};restoreRef.current=null;return v;});
   useEffect(()=>{const v=restoreRef.current;if(!v||view.name!=='__wait')return;const has=Object.values(data||{}).some(c=>c&&typeof c==='object'&&c[v.id]);if(has){restoreRef.current=null;setView(v);return;}},[data,view.name]);
   useEffect(()=>{if(view.name!=='__wait')return;const t=setTimeout(()=>{if(restoreRef.current){restoreRef.current=null;setView({name:'calendar'});}},8000);return()=>clearTimeout(t);},[view.name]);
-  useEffect(()=>{if(view.name==='__wait')return;try{const j=JSON.stringify(view);if(j&&JSON.stringify(JSON.parse(j))===j&&Object.keys(view).every(k=>typeof view[k]!=='function'))sessionStorage.setItem('tiq-view',j);else sessionStorage.removeItem('tiq-view');}catch(e){}},[view]);
+  useEffect(()=>{if(view.name==='__wait')return;try{const j=JSON.stringify(view);if(j&&JSON.stringify(JSON.parse(j))===j&&Object.keys(view).every(k=>typeof view[k]!=='function'))localStorage.setItem('tiq-view',j);else localStorage.removeItem('tiq-view');}catch(e){}},[view]);
   const [vw,setVw]=useState(()=>window.innerWidth);useEffect(()=>{const f=()=>setVw(window.innerWidth);window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
   const inApp=view.name==='clinicapp'||view.name==='clientapp';const appDirect=inApp&&appEntry===view.name;const appFull=inApp&&(appDirect||vw<=1200);
   useEffect(()=>{document.body.classList.toggle('appfull',!!appFull);},[appFull]);
