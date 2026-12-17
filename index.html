@@ -140,7 +140,13 @@ input[type=checkbox]:disabled,input[type=radio]:disabled{opacity:.5;cursor:defau
 :is(.seg,.seg2,.lseg)>.n{background:#E4F1E8 !important;color:#2F6B4B !important}
 :is(.seg,.seg2,.lseg)>.a{background:#FBEFD6 !important;color:#8A5A00 !important}
 .mini.xpd{width:30px;height:30px;padding:0}
-.sxp{position:fixed !important;top:72px;left:24px;right:24px;bottom:24px;z-index:45;background:var(--ground);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:16px;overflow:auto;display:grid !important;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-content:start;align-items:start}.sxp>.card:first-child{grid-row:span 3}
+body.qbmode .rcol[data-rc],body.qbmode .rcol[data-rc] a.slot2,body.qbmode .wcol,body.qbmode .wcol a.slot2,body.qdmode .rcol[data-rc],body.qdmode .rcol[data-rc] a.slot2,body.qdmode .wcol,body.qdmode .wcol a.slot2{cursor:crosshair}
+.qdlbl{position:absolute;z-index:2;font:700 9.5px "Public Sans",sans-serif;letter-spacing:.01em;line-height:14px;padding:0 5px;border:1px solid;border-radius:4px;background:#fff !important;cursor:pointer;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qdlbl:hover,.qdlbl:focus-visible{box-shadow:0 0 0 2px rgba(19,127,143,.35)}
+.sxp{position:fixed !important;top:72px;left:24px;right:24px;bottom:24px;z-index:45;background:var(--ground);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:16px;overflow:auto;display:grid !important;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-content:start;align-items:start}.sxp>.card:first-child,.sxp>.sxphd+.card{grid-row:span 3}
+.sxp>.sxphd{grid-column:1/-1;position:sticky;top:-16px;z-index:3;display:flex;justify-content:flex-end;align-items:center;margin:-16px -16px 0 0;padding:8px 8px 4px 0;min-height:30px;background:var(--ground);border-radius:0 14px 0 0}
+.sxp>.sxphd .xpd{background:#fff}
+.xprow>.xpd,.xphdr>.xpd{align-self:flex-start;flex:none}
 .gvb{width:30px !important;height:30px !important}.gvb svg{width:17px !important;height:17px !important}.gvb.on{background:#13303D !important;border-color:#13303D !important;color:#fff !important}.gvb:disabled{opacity:.6}
 input.chgsug::placeholder{color:#0D4A63;opacity:1;font-weight:600}input.chgsug{border-color:#137F8F !important;background:#EEF8F9 !important;cursor:pointer}
 .wtbox{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 2px 0 0;vertical-align:middle;max-width:100%}.wtbox:focus-within{border-color:#137F8F}.wtbox input{border:0 !important;background:transparent !important;outline:0;box-shadow:none !important;min-width:0}.wtbox.ro{border-color:transparent;background:transparent;padding:0}.wtbox select.wtu,select.wtu{border:0 !important;background-color:transparent !important;min-height:0 !important;height:22px;padding:0 0 0 2px !important;width:auto;font:600 11px "Public Sans",sans-serif;color:#5D6B78;cursor:pointer;box-shadow:none !important}
@@ -865,6 +871,19 @@ html.tq-dark{filter:invert(.9) hue-rotate(180deg);background:#111}html.tq-dark i
 button.xdel,.xdel{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:auto!important;min-width:20px!important;height:20px!important;min-height:0!important;padding:0 4px!important;margin:0 0 0 2px;border:0!important;border-radius:4px!important;background:transparent!important;color:#8F2420!important;font:700 13px/1 "Public Sans",sans-serif!important;text-decoration:none!important;cursor:pointer;vertical-align:middle;box-shadow:none!important}
 button.xdel:hover,.xdel:hover{background:#FAE1E0!important}
 .xdel.decl{color:#8A5A00!important}.xdel.decl:hover{background:#FBEFD9!important}
+/* ShDelAsk (owner Dec 14, 11:27 PM) */
+.btn.shdelx{min-width:44px;padding:0 12px;font-size:15px;font-weight:700;line-height:1;margin-right:auto}
+.btn.shdelx:hover{background:#FAE1E0!important;border-color:#C7322E}
+.shdelask{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:auto;min-width:0}
+.shdelq{font-size:12.5px;font-weight:400;color:#13303D}
+.shdelbtns{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.shdelask .btn{margin:0}
+.btn.shdeldel:hover,.btn.shdelone:hover,.btn.shdelfol:hover{background:#A92A26!important;border-color:#A92A26!important}
+.p3 .mf:has(>.shdelx),.p3 .mf:has(>.shdelask){align-items:center}
+.p3 .mf>.shdelask{flex:1 1 100%;margin-right:0;justify-content:space-between}
+.p3 .mf:has(>.shdelask)>:not(.shdelask){display:none!important}
+.shoccrow .btn.shdelx,.shoccrow .shdelask .btn{min-height:32px;padding:0 10px;font-size:11.5px}
+.shoccrow .btn.shdelx{font-size:13px;margin-right:0}
 .card.sec:not(.selmode) .selck{display:none}
 button.xdel:disabled{opacity:.4;cursor:not-allowed}
 .pcard{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #E3DBCE;border-radius:10px;background:#fff;text-decoration:none;color:#13303D}
@@ -1483,6 +1502,13 @@ T.invite=async o=>{o=o||{};let tok;try{tok=await token();}catch(e){return {ok:fa
   let j=null;try{j=await r.json();}catch(e){}
   if(!r.ok||!j||!j.ok)return {ok:false,code:(j&&j.code)||'error',error:(j&&j.error)||('The invite service answered '+r.status+'.')};
   return {ok:true,sent:j.sent==='reset'?'reset':'invite'};};
+T.appBase=location.origin+'/';
+T.caSignIn=async(email,pw)=>{email=String(email||'').trim().toLowerCase();if(!email||!pw)return {ok:false,err:"That email and password don't match."};
+  try{await authCall('token?grant_type=password',{email,password:pw});return {ok:true};}
+  catch(e){if(e&&(e.status===429||/rate/i.test(String(e.code||''))))return {ok:false,err:'Too many tries just now. Wait a minute and try again.'};
+    if(e&&/confirm/i.test(String(e.message||'')+String(e.code||'')))return {ok:false,err:'Open the invite link in your email first to set your password.'};
+    if(e&&e.status&&e.status<500)return {ok:false,err:"That email and password don't match."};return {ok:false,err:"Can't reach the server. Check your connection and try again."};}};
+T.caForgot=async email=>{try{await authCall('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:String(email||'').trim()});}catch(e){}return true;};
 
 /* ---------- auth ---------- */
 async function authCall(path,body,method,tok){
@@ -2395,7 +2421,7 @@ function TopBar({go,user,users,pickUser,data,section}){
         return t&&t.addmenu?html`<span key=${it.href} style=${{position:'relative',display:'inline-flex'}}>${A}${addm&&html`<div className="menu" role="menu" aria-label="Add" style=${{left:0,right:'auto',top:48,width:300,zIndex:40}}><button role="menuitem" onClick=${()=>{setAddm(false);go({name:'clients',newClient:true});}}><b style=${{display:'block'}}>Add client</b><span className="small" style=${{display:'block'}}>New client and their contact details</span></button><button role="menuitem" onClick=${()=>{setAddm(false);go({name:'extcontact'});}}><b style=${{display:'block'}}>Add external contact</b><span className="small" style=${{display:'block'}}>Another clinic, specialist, lab, rescue or other business</span></button></div>`}</span>`:A;})}
       <span style=${{position:'relative'}}>
         <button className="av" aria-label=${'Signed in as '+user.name+'. Switch user'} title=${user.name+' · '+user.role} onClick=${()=>setMenu(!menu)}>${initials}</button>
-        ${menu&&html`<div className="menu" style=${{right:0,top:48,minWidth:240}} role="menu"><button role="menuitem" onClick=${()=>{setMenu(false);go({name:'profile'});}}><b>Profile settings</b></button><button role="menuitem" onClick=${()=>{setMenu(false);go({name:'clinicapp'});}}><b>Open Clinic App</b></button><button role="menuitem" onClick=${()=>{setMenu(false);go({name:'clientapp'});}}><b>Open Client App</b></button><div className="small muted" style=${{padding:'6px 10px 2px'}}>Switch User</div>${users.map(u=>html`<button key=${u.id} role="menuitem" onClick=${()=>{pickUser(u.id);setMenu(false);}} style=${u.id===user.id?{fontWeight:700}:null}>${u.name} · ${u.role}</button>`)}${tbxCanOut()&&html`<button role="menuitem" className="lgom" style=${{borderTop:'1px solid #E3DBCE',marginTop:4}} onClick=${()=>{setMenu(false);tbxLogOut();}}><b>Log Out</b></button>`}</div>`}
+        ${menu&&html`<div className="menu" style=${{right:0,top:48,minWidth:240}} role="menu"><button role="menuitem" onClick=${()=>{setMenu(false);go({name:'profile'});}}><b>Profile settings</b></button>${featOn(data,'clinicapp')&&html`<button role="menuitem" onClick=${()=>{setMenu(false);go({name:'clinicapp'});}}><b>Open Clinic App</b></button>`}<button role="menuitem" onClick=${()=>{setMenu(false);go({name:'clientapp'});}}><b>Open Client App</b></button><div className="small muted" style=${{padding:'6px 10px 2px'}}>Switch User</div>${users.map(u=>html`<button key=${u.id} role="menuitem" onClick=${()=>{pickUser(u.id);setMenu(false);}} style=${u.id===user.id?{fontWeight:700}:null}>${u.name} · ${u.role}</button>`)}${tbxCanOut()&&html`<button role="menuitem" className="lgom" style=${{borderTop:'1px solid #E3DBCE',marginTop:4}} onClick=${()=>{setMenu(false);tbxLogOut();}}><b>Log Out</b></button>`}</div>`}
       </span>
     </nav>
   </header>`;
@@ -2658,13 +2684,22 @@ const shRepOk=(r,date)=>{const rp=String(r.repeats||'Every week');const st=/^\d{
 const resBookable=(data,name)=>{const row=(cfgGet(data,'resources').rows||[]).find(r=>r.name===name)||{};if(!(row.type==='Doctor'||String(name).startsWith('Dr.')))return true;return (cfgGet(data,'shifts').rows||[]).some(r=>String(r.type||'Shift')==='Shift'&&!/^all\b/i.test(String(r.resource||'').trim())&&shResHit(r,name));};
 /* owner Dec 10, 7:19 AM: a routine row's exceptions (Remove This Shift Only): 'YYYY-MM-DD' for the whole row, 'YYYY-MM-DD|Name' for one resource of it */
 const shSkip=(r,date,name)=>(r.skip||[]).some(k=>k===date||(name&&k===date+'|'+name));
+/* owner Dec 14, 11:27 PM: every one-day block / designation (a 'shifts' ex entry for a date: the Clinic Settings › Appointment Calendar day menu, Copy Schedule
+   To…, a Staff Schedule time off) can be changed or deleted from the Appointment Calendar, like a short-notice one. schedFor marks them one:true with xk (the
+   entry's id, or its fields when an old entry has none) and where they came from. Routine (repeating) ones are not one-day and are not edited there. */
+const exKey=x=>x.id||['ex',x.date,x.resource,x.kind,x.name||'',x.from,x.to].join('|');
+const exOne=x=>({one:true,xk:exKey(x),id:x.id,by:x.by,res:x.resource,toff:x.note==='Time off',copied:x.copied||'',at:x.at||''});
+const exFind=(data,k)=>k?((cfgGet(data,'shifts').ex||[]).find(x=>exKey(x)===k)||null):null;
+const qbEdCan=u=>!!u&&(userCan(u,'qblock')||userCan(u,'blocks'));
+const qdEdCan=u=>!!u&&(userCan(u,'qdesig')||userCan(u,'shifts'));
+const RT_HINT='Part of a routine: edit it on Clinic Settings › Appointment Calendar › Routines';
 function schedFor(data,name,date){
   const cf=cfgGet(data,'shifts');const rows=cf.rows||[];const dow=parseD(date).getDay();const out={conf:false,shifts:[],desig:[],blocks:[]};
   rows.forEach(r=>{if(!shResHit(r,name))return;const t=String(r.type||'Shift');const all=/^all\b/i.test(String(r.resource||'').trim());if(t==='Shift'&&!all)out.conf=true;if(!shEndOk(r,date)||!shRepOk(r,date)||shSkip(r,date,name))return;const P=shParse(r.what);
     P.spans.forEach(sp=>{if(!sp.days.has(dow))return;const o={name:P.name||t,from:sp.from,to:sp.to,kinds:r.kinds,all};if(t==='Shift')out.shifts.push([sp.from,sp.to]);else if(t==='Designation')out.desig.push(o);else out.blocks.push(o);});});
   let lastG=null;(cf.ex||[]).forEach(x=>{if(x.date!==date||!shResHit(x,name))return;const k=x.kind;
     if(k==='times'){out.conf=true;out.shifts=x.grp&&x.grp===lastG?out.shifts.concat([[x.from,x.to]]):[[x.from,x.to]];lastG=x.grp||null;}else if(k==='off'){out.conf=true;out.shifts=[];out.desig=[];}
-    else if(k==='block')out.blocks.push(Object.assign({name:x.name||'Block',from:x.from,to:x.to,all:/^all\b/i.test(String(x.resource||'').trim())},x.quick?{quick:true,id:x.id,by:x.by}:null));else if(k==='desig')out.desig.push({name:x.name||'Designation',from:x.from,to:x.to,kinds:x.kinds});
+    else if(k==='block')out.blocks.push(Object.assign({name:x.name||'Block',from:x.from,to:x.to,all:/^all\b/i.test(String(x.resource||'').trim())},x.quick?{quick:true,id:x.id,by:x.by}:exOne(x)));else if(k==='desig')out.desig.push(Object.assign({name:x.name||(x.kinds||[]).join(' / ')||'Designation',from:x.from,to:x.to,kinds:x.kinds},x.quick?{quick:true,id:x.id,by:x.by}:exOne(x)));
     else if(k==='undesig')out.desig=out.desig.filter(d=>x.name&&d.name!==x.name);});
   /* Staff Schedule preview: a shift ticked Show on Appointment Calendar sets the hours for that day, unless a dated calendar exception already did */
   {const ss=ssCalFor(data,name,date);if(ss&&!(cf.ex||[]).some(x=>x.date===date&&shResHit(x,name)&&(x.kind==='times'||x.kind==='off'))){out.conf=true;out.shifts=ss;}}
@@ -2769,9 +2804,9 @@ function slotWarns(data,{date,time,resource,kind,dur,ignore}){
   const others=Object.values(data.appts).filter(x=>!ids.has(x.id)&&x.date===date&&x.resource===resource&&!['Cancelled','No show'].includes(x.status)&&toMin(x.time)<s1+dur&&s1<toMin(x.time)+(x.duration||15));
   const sc=schedFor(data,resource,date);const warn=[];
   others.forEach(o=>{const op=data.patients[o.patientId]||{},oc=data.clients[o.clientId]||{};warn.push(resource+' already has '+(op.name||'an appointment')+' · '+(oc.name||'').split(' ').slice(-1)[0]+' at '+fmtTime(toMin(o.time))+', so this double-books the time.');});
-  const fit=sc.desig.filter(d=>dsgFits(d,kind));
+  const dFit=(d,k)=>d.quick&&(d.kinds||[]).length?d.kinds.includes(k):dsgFits(d,k);const fit=sc.desig.filter(d=>dFit(d,kind));
   if(fit.length&&!fit.some(d=>s1>=d.from&&s1+dur<=d.to))warn.push(kind+' appointments are usually booked in '+fit.map(d=>d.name+' ('+tRange(d.from,d.to)+')').join(' or ')+'.');
-  sc.desig.filter(d=>!dsgFits(d,kind)&&s1<d.to&&s1+dur>d.from).forEach(d=>warn.push('This time is set aside as '+d.name+' ('+tRange(d.from,d.to)+').'));
+  sc.desig.filter(d=>!dFit(d,kind)&&s1<d.to&&s1+dur>d.from).forEach(d=>warn.push('This time is set aside as '+d.name+' ('+tRange(d.from,d.to)+').'));
   sc.blocks.filter(d=>s1<d.to&&s1+dur>d.from).forEach(d=>warn.push('This time is blocked for '+d.name+' ('+tRange(d.from,d.to)+'), with no booking.'));
   const hc=homeCol(kind);if(hc!==colType(resource))warn.push(kind+' appointments are usually booked in '+(hc==='Doctor'?"a doctor's column":'the '+hc+' column')+'.');
   return warn;
@@ -2865,7 +2900,7 @@ function WeekView({data,go,put,user,toast,res,setRes,wk,setWk,onDay,onBook,onOpe
       <div className="row" style=${{alignItems:'center',gap:10,flexWrap:'nowrap'}}><button className="btn sm" aria-label="Previous week" onClick=${()=>setWk(addDays(wk,-7))}>‹</button><h1 className="h1" style=${{whiteSpace:'nowrap',margin:0}}>${title}</h1><button className="btn sm" aria-label="Next week" onClick=${()=>setWk(addDays(wk,7))}>›</button><button className="btn sm" onClick=${()=>setWk(monOf(today()))}>This week</button></div>
       <div className="row" style=${{gap:14,alignItems:'center',flexWrap:'nowrap'}}><label className="field" style=${{flexDirection:'row',alignItems:'center',gap:8,fontSize:11.5}}>Resource<select style=${{width:200}} value=${res} onChange=${e=>setRes(e.target.value)}>${resList.map(r=>html`<option key=${r}>${r}</option>`)}</select></label>
         <button className="btn sm" title="Back to today’s calendar with every resource" onClick=${()=>onDay(today())}>All resources</button>${(featOn(data,'boarding')||featOn(data,'daycare'))&&html`<button className="btn sm" onClick=${()=>go({name:'boarding'})}>Boarding calendar</button>`}${wlBtn}
-        <span className="calq"><${Hq} t=${"Week view shows one resource at a time, chosen at the top. Appointments use their kind colors; designations (set in Shifts) are striped bands in their color; blocks such as Lunch or a staff meeting are dark gray and can't be booked by staff or online. Times the resource isn't scheduled (hospital closed or not working that day) are light gray with the time lines still showing, so staff can still book there if needed (never online); white is scheduled, open time that can be booked. Today is underlined and marked Today. Click a day's name to open that day, click an open time to book, and drag an appointment to move it."+(userCan(user,'qblock')?" Hold B and click (or drag) an open time to add a Short-Notice Block for that day only.":'')}/></span></div>
+        <span className="calq"><${Hq} t=${"Week view shows one resource at a time, chosen at the top. Appointments use their kind colors; designations (set in Shifts) are striped bands in their color; blocks such as Lunch or a staff meeting are dark gray and can't be booked by staff or online. Times the resource isn't scheduled (hospital closed or not working that day) are light gray with the time lines still showing, so staff can still book there if needed (never online); white is scheduled, open time that can be booked. Today is underlined and marked Today. Click a day's name to open that day, click an open time to book, and drag an appointment to move it."+(userCan(user,'qblock')?" Hold B and click (or drag) an open time to add a Short-Notice Block for that day only.":'')+(userCan(user,'qdesig')?" Hold D and click (or drag) an open time to add a Short-Notice Designation (set that time aside for chosen appointment kinds) for that day only; click its name to change or delete it.":'')+(userCan(user,'qblock')||userCan(user,'qdesig')?' While the key is held the pointer is a crosshair over the calendar.':'')}/></span></div>
     </div>
     <div className="tbl-wrap"><div className="wk" ref=${wkRef} style=${{gridTemplateColumns:'56px '+per.map(x=>x.dbl?'minmax(0,1.8fr)':'minmax(0,1fr)').join(' ')}}>
       <div></div>
@@ -2873,10 +2908,10 @@ function WeekView({data,go,put,user,toast,res,setRes,wk,setWk,onDay,onBook,onOpe
       <div className="wtc" style=${{height:H}}>${rows.map(m=>html`<div key=${m} className="wt" style=${{top:y(m)}}>${tShort(m)}</div>`)}</div>
       ${per.map(x=>html`<div key=${x.d} className=${'wcol'+(calMissTx(data,res,x.d)?' ssmisscol':'')} data-wd=${x.d} onPointerDownCapture=${qb?e=>qb.down(e,res,x.d,yy=>DAY_START+yy/PXM):null} title=${calMissTx(data,res,x.d)||null} style=${Object.assign({height:H},calMissTx(data,res,x.d)?{outline:'3px solid '+SS_RED,outlineOffset:-3}:{})}>
         ${x.off.map(([f,t],i)=>{const lb=x.closed?'Closed':offTitle(res,x.sc,[f,t],x.ch);return html`<div key=${'o'+i} className="wblk off" style=${{top:y(f),height:y(t)-y(f),pointerEvents:'none'}} aria-label=${lb} title=${lb}></div>`;})}
-        ${x.sc.desig.map((d,i)=>html`<div key=${'g'+i} className=${'wdsg '+dsgCls(d)} style=${{top:y(d.from),height:y(d.to)-y(d.from)}} title=${'Designation: '+d.name+', '+tRange(d.from,d.to)}><span>${d.name}</span></div>`)}
-        ${rows.filter(m=>!x.sc.blocks.some(b=>m>=b.from&&m<b.to)).map(m=>html`<a key=${'s'+m} href="#" className="slot2" style=${{top:y(m),height:SLOT*PXM}} onClick=${e=>{e.preventDefault();onBook(x.d,hmStr(m));}}>+ Book ${fmtTime(m)}</a>`)}
-        ${x.sc.blocks.map((b,i)=>b.quick&&qb?html`<div key=${'b'+i} className="wblk qblk" data-qb=${b.id} style=${{top:y(b.from),height:Math.max(14,y(b.to)-y(b.from)-3),cursor:qbCan(user,res)?'pointer':'default'}} title=${qb.title(b)} role=${qbCan(user,res)?'button':null} tabIndex=${qbCan(user,res)?0:null} onClick=${e=>{e.stopPropagation();qb.open(b,res,x.d);}} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();qb.open(b,res,x.d);}}}>${b.name}</div>`:html`<div key=${'b'+i} className="wblk" style=${{top:y(b.from),height:Math.max(14,y(b.to)-y(b.from)-3)}} title=${'Block: '+b.name+', '+tRange(b.from,b.to)+', no booking'}>${b.name}</div>`)}
-        ${qb&&qb.dr&&qb.dr.col===res&&qb.dr.date===x.d&&html`<div className="qbdrag" style=${{position:'absolute',top:y(qb.dr.from),height:y(qb.dr.to)-y(qb.dr.from),left:3,right:3,zIndex:6,pointerEvents:'none',background:'rgba(91,99,107,.35)',border:'2px dashed #3A4148',borderRadius:6,boxSizing:'border-box'}}></div>`}
+        ${x.sc.desig.map((d,i)=>{const qe=(d.quick||d.one)&&qb&&qb.dOpen&&qdEdCan(user);return html`<div key=${'g'+i} className=${'wdsg '+dsgCls(d)+(d.quick?' qdsg':d.one?' odsg':'')} data-qd=${d.quick?d.id:null} data-od=${d.one?d.xk:null} style=${{top:y(d.from),height:y(d.to)-y(d.from)}} title=${dsgTitle(d)}>${!qe&&html`<span>${d.name}</span>`}</div>${qe&&html`<button key=${'gl'+i} type="button" className=${'qdlbl '+dsgCls(d)+(d.one?' odlbl':'')} data-qd=${d.quick?d.id:null} data-od=${d.one?d.xk:null} style=${{top:y(d.from)+2,right:4}} title=${dsgTitle(d)+' · click to change or delete'} aria-label=${dsgTitle(d)+'. Change or delete'} onClick=${e=>{e.stopPropagation();qb.dOpen(d,res,x.d);}}>${d.name}</button>`}`;})}
+        ${rows.filter(m=>!x.sc.blocks.some(b=>m>=b.from&&m<b.to)).map(m=>html`<a key=${'s'+m} href="#" draggable="false" className="slot2" style=${{top:y(m),height:SLOT*PXM}} onDragStart=${e=>e.preventDefault()} onClick=${e=>{e.preventDefault();onBook(x.d,hmStr(m));}}>+ Book ${fmtTime(m)}</a>`)}
+        ${x.sc.blocks.map((b,i)=>(b.quick||b.one)&&qb?html`<div key=${'b'+i} className=${'wblk '+(b.quick?'qblk':'oblk')} data-qb=${b.quick?b.id:null} data-ob=${b.one?b.xk:null} style=${{top:y(b.from),height:Math.max(14,y(b.to)-y(b.from)-3),cursor:qbEdCan(user)?'pointer':'default'}} title=${qb.title(b)+(qbEdCan(user)?' · click to change or delete':'')} role=${qbEdCan(user)?'button':null} tabIndex=${qbEdCan(user)?0:null} onClick=${e=>{e.stopPropagation();qb.open(b,res,x.d);}} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();qb.open(b,res,x.d);}}}>${b.name}</div>`:html`<div key=${'b'+i} className="wblk rblk" style=${{top:y(b.from),height:Math.max(14,y(b.to)-y(b.from)-3)}} title=${'Block: '+b.name+', '+tRange(b.from,b.to)+', no booking'+(b.one?'':'. '+RT_HINT)}>${b.name}</div>`)}
+        ${qb&&qb.dr&&qb.dr.col===res&&qb.dr.date===x.d&&html`<div className=${'qbdrag'+(qb.dr.mode==='d'?' qddrag':'')} style=${Object.assign({position:'absolute',top:y(qb.dr.from),height:y(qb.dr.to)-y(qb.dr.from),left:3,right:3,zIndex:6,pointerEvents:'none',background:'rgba(91,99,107,.35)',border:'2px dashed #3A4148',borderRadius:6,boxSizing:'border-box'},qb.dr.mode==='d'?{background:'rgba(19,127,143,.28)',border:'2px dashed #0D5C68'}:null)}></div>`}
         ${x.l.map(a=>{const L=x.lay.get(a)||{lane:0,n:1};const n=L.n;const p=data.patients[a.patientId]||{},cl=data.clients[a.clientId]||{};const last=(cl.name||'').split(' ').slice(-1)[0];if(a.hold){const s=toMin(a.time);return html`<button type="button" key=${a.id} className="wev hold" style=${{top:y(s),height:Math.max(20,(a.duration||15)*PXM-3),left:n>1?'calc('+(L.lane*100/n)+'% + 2px)':3,right:n>1?'calc('+((n-L.lane-1)*100/n)+'% + 2px)':3}} title=${'Held for '+(cl.name||'the owner')+' · waiting for them to confirm · expires '+holdExp(a)} aria-label=${'Hold for '+(p.name||'')+' '+last+', '+fmtTime(s)+', waiting for the owner to confirm'} onClick=${()=>onHold&&onHold(a.hid)}><span style=${{display:'flex',gap:4,alignItems:'center',minWidth:0,width:'100%'}}><b style=${{flex:'1 1 auto',minWidth:0,display:'block'}}>${p.name||'?'} · ${last}</b><span className="hold-tag" style=${{flex:'none'}}>Hold</span></span><span style=${{display:'block',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>${a.kind}${a.reason?' · '+a.reason:''}</span></button>`;}const k=KCLS[a.kind]||'well';const ic=apIcons(a,data);const s=toMin(a.time);
           return html`<div key=${a.id} className=${'wev k-'+k+kx(a.kind)+(a.status==='Needs review'?' obt':'')+((a.duration||15)<=30?' s':'')+(a.status==='Checked out'?' done':'')+(a.status==='No show'?' xed':'')+(drag&&drag.id===a.id?' drg':'')} style=${{top:y(s),height:Math.max(20,(a.duration||15)*PXM-3),left:n>1?'calc('+(L.lane*100/n)+'% + 2px)':3,right:n>1?'calc('+((n-L.lane-1)*100/n)+'% + 2px)':3,cursor:'pointer'}} title=${p.name+' · '+last+' · '+kindLine(a)} role="button" tabIndex="0" onPointerDown=${e=>startDrag(e,a,'week',m=>DAY_START+m/PXM)} onClick=${()=>onOpen(a.id)} onKeyDown=${e=>{if(e.key==='Enter')onOpen(a.id);}}>
             <div className="wl1"><b>${p.name||'?'} · ${last}</b>${pB(data,a.patientId,1)}<${PatHz} why=${ic.critWhy}/>${a.contagious&&html`<${Raw} s=${FLI.contag}/>`}<span className="wst" title=${STNAME[a.status]||a.status}>${stAbbr(a.status)}</span></div><div className="wr">${kindLine(a)}</div></div>`;})}
@@ -2889,21 +2924,47 @@ function Calendar({data,put,del,go,user,toast,startVisit,openCheckout,bookFor,ob
   const [cxOn,setCxOn]=useState(false);/* owner Dec 7, 9:38 PM: Cancelled and Deleted is kept out of sight: F4 on the calendar opens it (no button) */useEffect(()=>{const k=e=>{if(e.key==='F4'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();setCxOn(true);}};window.addEventListener('keydown',k);return ()=>window.removeEventListener('keydown',k);},[]);
   const [bf,setBf]=useState(bookFor||null); const bfP=bf&&data.patients[bf.patientId];
   const [date,setDate]=useState(today());
-  /* owner Dec 11, 9:01 AM: short-notice blocks: hold B and click or drag an open time (qbCan); nothing happens for anyone else */
-  const qbK=useRef(false);const [qbPop,setQbPop]=useState(null);const [qbDr,setQbDr]=useState(null);
+  /* owner Dec 11, 9:01 AM: short-notice blocks: hold B and click or drag an open time (qbCan); nothing happens for anyone else.
+     Owner Dec 14, 10:38 PM ("b … isn't working … inconsistent"): the B key is now tracked as a physical key (e.code KeyB, e.key b/B as the fallback) and is
+     on from its keydown (not while typing) until ITS keyup, window blur or the tab being hidden; it was switched off after every use, so a B still held
+     after the first pop-up only came back on with an auto-repeat keydown, which Windows stops sending once another key (Escape) or a click interrupts it.
+     With B off, a press-and-drag on a "+ Book" link started the browser's own link drag, so neither pop-up opened. The slot links are no longer
+     draggable, the gesture's own click is swallowed once (a flag cleared by the next pointerdown, no time window), a missed keyup ends after QK_STALE
+     without a key event or a use, and while the key is on (and permitted) the columns show a crosshair (body.qbmode / body.qdmode).
+     Same day, D = a Short-Notice Designation (qdCan), the same gesture. */
+  const qbK=useRef(false),qdK=useRef(false),qkT=useRef(0),qkEat=useRef(false),qkU=useRef(user);qkU.current=user;
+  const [qbPop,setQbPop]=useState(null);const [qdPop,setQdPop]=useState(null);const [qbDr,setQbDr]=useState(null);
+  const qkOn=k=>!!(k==='b'?qbK:qdK).current&&Date.now()-qkT.current<QK_STALE;
+  const qkSync=()=>{try{const u=qkU.current;const b=document.body.classList;const on=qkOn('b')&&userCan(u,'qblock');b.toggle('qbmode',on);b.toggle('qdmode',!on&&qkOn('d')&&userCan(u,'qdesig'));}catch(x){}};
   useEffect(()=>{const typing=t=>!!t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')||t.isContentEditable);
-    const dn=e=>{if((e.key==='b'||e.key==='B')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e.target))qbK.current=true;};const up=e=>{if(e.key==='b'||e.key==='B')qbK.current=false;};const bl=()=>{qbK.current=false;};
-    window.addEventListener('keydown',dn);window.addEventListener('keyup',up);window.addEventListener('blur',bl);return ()=>{window.removeEventListener('keydown',dn);window.removeEventListener('keyup',up);window.removeEventListener('blur',bl);};},[]);
-  const qbDown=(e,col,d,yOf)=>{if(!qbK.current||e.button>0||qbPop||!qbCan(user,col))return;const tg=e.target;if(tg&&tg.closest&&tg.closest('.cell,.ap,.wev,.dbl,.d-blk,.wblk:not(.off),.crt,.drop,button,input,select'))return;
-    const el=e.currentTarget;if(!el||!el.getBoundingClientRect)return;e.preventDefault();e.stopPropagation();
-    const at=ev=>{const r=el.getBoundingClientRect();return Math.max(DAY_START,Math.min(DAY_END-15,Math.floor(yOf(ev.clientY-r.top)/15)*15));};const m0=at(e);const st={m1:m0};setQbDr({col,date:d,from:m0,to:m0+15});
-    const mv=ev=>{const m=at(ev);if(m!==st.m1){st.m1=m;setQbDr({col,date:d,from:Math.min(m0,m),to:Math.max(m0,m)+15});}};
-    const kill=ev=>{ev.preventDefault();ev.stopPropagation();};
-    const fin=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',fin);window.removeEventListener('pointercancel',fin);window.addEventListener('click',kill,true);setTimeout(()=>window.removeEventListener('click',kill,true),300);
-      setQbDr(null);qbK.current=false;setQbPop({col,date:d,from:Math.min(m0,st.m1),to:Math.max(m0,st.m1)+15});};
+    const isB=e=>e.code==='KeyB'||e.key==='b'||e.key==='B';const isD=e=>e.code==='KeyD'||e.key==='d'||e.key==='D';
+    const dn=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const b=isB(e),d=!b&&isD(e);if(!b&&!d)return;if(typing(e.target))return;if(b)qbK.current=true;else qdK.current=true;qkT.current=Date.now();qkSync();};
+    const up=e=>{let h=false;if(isB(e)){qbK.current=false;h=true;}if(isD(e)){qdK.current=false;h=true;}if(h)qkSync();};
+    const off=()=>{qbK.current=false;qdK.current=false;qkSync();};const vis=()=>{if(document.hidden)off();};
+    const pd=()=>{qkEat.current=false;};const ck=e=>{if(!qkEat.current)return;qkEat.current=false;e.preventDefault();e.stopPropagation();};
+    const iv=setInterval(()=>{if((qbK.current||qdK.current)&&Date.now()-qkT.current>=QK_STALE)off();},2000);
+    window.addEventListener('keydown',dn,true);window.addEventListener('keyup',up,true);window.addEventListener('blur',off);window.addEventListener('pagehide',off);document.addEventListener('visibilitychange',vis);
+    window.addEventListener('pointerdown',pd,true);window.addEventListener('click',ck,true);
+    return ()=>{clearInterval(iv);window.removeEventListener('keydown',dn,true);window.removeEventListener('keyup',up,true);window.removeEventListener('blur',off);window.removeEventListener('pagehide',off);document.removeEventListener('visibilitychange',vis);
+      window.removeEventListener('pointerdown',pd,true);window.removeEventListener('click',ck,true);try{document.body.classList.remove('qbmode','qdmode');}catch(x){}};},[]);
+  useEffect(()=>{qkSync();});
+  const qbDown=(e,col,d,yOf)=>{if(e.button>0||qbPop||qdPop)return;const mode=qkOn('b')&&qbCan(user,col)?'b':qkOn('d')&&qdCan(user,col)?'d':null;if(!mode)return;
+    const tg=e.target;if(tg&&tg.closest&&tg.closest('.cell,.ap,.wev,.dbl,.d-blk,.wblk:not(.off),.crt,.drop,.qdlbl,button,input,select'))return;
+    const el=e.currentTarget;if(!el||!el.getBoundingClientRect)return;e.preventDefault();e.stopPropagation();qkT.current=Date.now();qkEat.current=false;
+    const at=ev=>{const r=el.getBoundingClientRect();return Math.max(DAY_START,Math.min(DAY_END-15,Math.floor(yOf(ev.clientY-r.top)/15)*15));};const m0=at(e);const st={m1:m0};setQbDr({col,date:d,from:m0,to:m0+15,mode});
+    const mv=ev=>{const m=at(ev);if(m!==st.m1){st.m1=m;setQbDr({col,date:d,from:Math.min(m0,m),to:Math.max(m0,m)+15,mode});}};
+    const fin=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',fin);window.removeEventListener('pointercancel',fin);
+      /* only the click this gesture makes is swallowed (it follows pointerup at once); a pointercancel makes no click */
+      qkEat.current=!!ev&&ev.type==='pointerup';qkT.current=Date.now();setQbDr(null);const from=Math.min(m0,st.m1),to=Math.max(m0,st.m1)+15;
+      if(mode==='b'){setQbPop({col,date:d,from,to});return;}
+      const hit=st.m1===m0&&schedFor(data,col,d).desig.find(x=>(x.quick||(x.one&&qdEdCan(user)))&&m0>=x.from&&m0<x.to);setQdPop(hit?{id:hit.id,xk:hit.quick?null:hit.xk,col,date:d,from:hit.from,to:hit.to}:{col,date:d,from,to});};
     window.addEventListener('pointermove',mv);window.addEventListener('pointerup',fin);window.addEventListener('pointercancel',fin);};
-  const qbOpen=(b,col,d)=>{if(!b.quick||!qbCan(user,col))return;setQbPop({id:b.id,col,date:d,from:b.from,to:b.to});};
-  const qbTitle=b=>'Short-Notice Block · '+b.name+' · '+tRange(b.from,b.to)+' · added by '+(b.by||'');
+  /* owner Dec 14, 11:27 PM: any one-day block (short-notice, the day menu, Copy Schedule To…, a Staff Schedule time off) opens QBlockPop for people with qblock
+     or blocks; any one-day designation's name tag opens QDesigPop for people with qdesig or shifts. Routine ones only say where to edit them (hover). */
+  const qbOk=b=>(b.quick||b.one)&&qbEdCan(user);const qdOk=x=>(x.quick||x.one)&&qdEdCan(user);
+  const qbOpen=(b,col,d)=>{if(!qbOk(b))return;setQbPop({id:b.id,xk:b.quick?null:b.xk,col,date:d,from:b.from,to:b.to});};
+  const qbTitle=b=>b.quick?'Short-Notice Block · '+b.name+' · '+tRange(b.from,b.to)+' · added by '+(b.by||''):b.one?(b.toff?'Time Off (from the Staff Schedule)':'One-Day Block')+' · '+b.name+' · '+tRange(b.from,b.to)+(b.by?' · added by '+b.by:''):'Block: '+b.name+', '+tRange(b.from,b.to)+'. '+RT_HINT;
+  const qdOpen=(x,col,d)=>{if(!qdOk(x))return;setQdPop({id:x.id,xk:x.quick?null:x.xk,col,date:d,from:x.from,to:x.to});};
   const [newAppt,setNewAppt0]=useState(null);const setNewAppt=v=>{if(v&&!userCan(user,'book')){toast(NO_PERM('book, move or cancel appointments'));return;}setNewAppt0(v);};
   const peers=usePresence(data,put,user,'calendar',{creating:newAppt&&newAppt.resource&&newAppt.time?{date:newAppt.date,resource:newAppt.resource,time:newAppt.time}:null});
   const [open,setOpen]=useState(null);
@@ -3002,7 +3063,7 @@ function Calendar({data,put,del,go,user,toast,startVisit,openCheckout,bookFor,ob
   const dp=drag&&(drag.wl?{duration:drag.dur,patientId:drag.patientId}:data.appts[drag.id]);
   const goDay=d=>{setWeek(null);setDate(d);};
   return html`<main className="main" style=${wlOn?{paddingRight:WL_W+16}:null}>
-    ${week?html`<${WeekView} data=${data} go=${go} put=${put} user=${user} toast=${toast} res=${week} setRes=${setWeek} wk=${wk} setWk=${setWk} onDay=${goDay} onBook=${(d,t)=>setNewAppt({date:d,resource:week,time:t})} onOpen=${id=>clickAp(id)} onHold=${id=>setHOpen(id)} startDrag=${startDrag} drag=${drag} wkRef=${wkRef} pf=${pf} wlBtn=${wlBtn} qb=${{down:qbDown,open:qbOpen,title:qbTitle,dr:qbDr}}/>`:html`
+    ${week?html`<${WeekView} data=${data} go=${go} put=${put} user=${user} toast=${toast} res=${week} setRes=${setWeek} wk=${wk} setWk=${setWk} onDay=${goDay} onBook=${(d,t)=>setNewAppt({date:d,resource:week,time:t})} onOpen=${id=>clickAp(id)} onHold=${id=>setHOpen(id)} startDrag=${startDrag} drag=${drag} wkRef=${wkRef} pf=${pf} wlBtn=${wlBtn} qb=${{down:qbDown,open:qbOpen,title:qbTitle,dr:qbDr,dOpen:qdOpen}}/>`:html`
     <div className="between" style=${{flexWrap:'nowrap',position:'sticky',top:63,zIndex:25,background:'#F7F3EC',padding:'8px 0',margin:'-8px 0'}}>
       <div className="row" style=${{alignItems:'center',gap:10,flex:'1 1 auto',flexWrap:'nowrap',minWidth:0}}>
         <button className="btn sm" aria-label="Previous day" onClick=${()=>setDate(addDays(date,-1))}>‹</button>
@@ -3035,10 +3096,10 @@ function Calendar({data,put,del,go,user,toast,startVisit,openCheckout,bookFor,ob
           const mz2=c.summary?'':calMissTx(data,c.name,date);return html`<div key=${c.name} className=${'rcol'+(c.name==='Boarding'?' bdcol':'')+(mz2?' ssmisscol':'')} data-rc=${c.summary?null:c.name} onPointerDownCapture=${c.summary?null:e=>qbDown(e,c.name,date,invY)} title=${mz2||null} style=${Object.assign({height:total},mz2?{outline:'3px solid '+SS_RED,outlineOffset:-3}:{},c.name==='Daycare'?{cursor:'pointer'}:{})} onClick=${c.name==='Daycare'?()=>setDcAdd(true):c.name==='Boarding'?e=>{const t=e&&e.target,ct=e&&e.currentTarget;if(t&&t.closest&&t.closest('a,button,.btoast,.bl'))return;const r=ct&&ct.getBoundingClientRect?ct.getBoundingClientRect():{top:0};setBdHint(bdHint!=null?null:Math.max(0,(e.clientY||0)-r.top));}:null}>
           ${rows.map(m=>{const o=off.find(x=>m>=x[0]&&m<x[1]);const tl=o?(c.summary?(m<(ch||[OPEN_MIN])[0]?'Before clinic hours':'After clinic hours'):offTitle(c.name,sc,o,ch)):'';return html`<div key=${m} className=${o?'ofh2':'gl'} style=${{position:'absolute',top:Y(m),height:Y(m+SLOT)-Y(m),left:0,right:0}} title=${tl} aria-label=${tl||null}></div>`;})}
           ${c.summary?(c.name==='Boarding'?html`<div style=${{position:'absolute',top:Y(OPEN_MIN)+4,left:4,right:4}}><${CalBoardCol} data=${data} date=${date} go=${go} put=${put} user=${user}/></div>${bdHint!=null&&html`<div className="btoast" role="alert" style=${{top:bdHint,paddingRight:34}}><button className="btn sm" aria-label="Close" title="Close" style=${{position:'absolute',top:6,right:6,minHeight:24,padding:'0 7px'}} onClick=${e=>{e.stopPropagation();setBdHint(null);}}>✕</button><b>Boarding stays are booked on the boarding calendar.</b><span>This column only shows today's boarding drop-offs and pick-ups.</span><div className="row" style=${{gap:8}}><button className="btn sm pri" onClick=${()=>{setBdHint(null);go({name:'boarding'});}}>Open boarding calendar</button></div></div>`}`:html`<div style=${{position:'absolute',top:Y(OPEN_MIN)+4,left:4,right:4}}><${CalDaycareCol} data=${data} date=${date} go=${go} put=${put} user=${user} onAdd=${()=>setDcAdd(true)}/></div>`)
-          :html`${sc.desig.map((d,i)=>html`<div key=${'dg'+i} className=${'dsg '+dsgCls(d)} style=${{position:'absolute',top:Y(d.from),height:Y(d.to)-Y(d.from),left:0,right:0}} aria-label=${'Designation: '+d.name+', '+tRange(d.from,d.to)}><span className="dst">${d.name}</span></div>`)}
-            ${sc.blocks.map((d,i)=>d.quick?html`<div key=${'bk'+i} className="dsg d-blk qblk" data-qb=${d.id} style=${{position:'absolute',top:Y(d.from),height:Y(d.to)-Y(d.from),left:0,right:0,zIndex:1,pointerEvents:'auto',cursor:qbCan(user,c.name)?'pointer':'default'}} title=${qbTitle(d)} aria-label=${qbTitle(d)+', no booking'} role=${qbCan(user,c.name)?'button':null} tabIndex=${qbCan(user,c.name)?0:null} onClick=${e=>{e.stopPropagation();qbOpen(d,c.name,date);}} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();qbOpen(d,c.name,date);}}}><span className="dst">${d.name}</span></div>`:html`<div key=${'bk'+i} className="dsg d-blk" style=${{position:'absolute',top:Y(d.from),height:Y(d.to)-Y(d.from),left:0,right:0,zIndex:1}} aria-label=${'Block: '+d.name+', '+tRange(d.from,d.to)+', no booking'}><span className="dst">${d.name}</span></div>`)}
-            ${qbDr&&qbDr.col===c.name&&qbDr.date===date&&html`<div className="qbdrag" style=${{position:'absolute',top:Y(qbDr.from),height:Y(qbDr.to)-Y(qbDr.from),left:0,right:0,zIndex:6,pointerEvents:'none',background:'rgba(91,99,107,.35)',border:'2px dashed #3A4148',boxSizing:'border-box'}}></div>`}
-            ${rows.filter(m=>!sc.blocks.some(b=>m>=b.from&&m<b.to)).map(m=>html`<a key=${'s'+m} href="#" className="slot2" style=${{top:Y(m),height:Y(m+SLOT)-Y(m)}} onClick=${e=>{e.preventDefault();book(c.name,hmStr(m));}}>${pickCb?'Pick-up '+fmtTime(m):'+ Book '+fmtTime(m)}</a>`)}
+          :html`${sc.desig.map((d,i)=>{const qe=qdOk(d);return html`<div key=${'dg'+i} className=${'dsg '+dsgCls(d)+(d.quick?' qdsg':d.one?' odsg':'')} data-qd=${d.quick?d.id:null} data-od=${d.one?d.xk:null} style=${{position:'absolute',top:Y(d.from),height:Y(d.to)-Y(d.from),left:0,right:0}} aria-label=${dsgTitle(d)}>${!qe&&html`<span className="dst" title=${dsgTitle(d)}>${d.name}</span>`}</div>${qe&&html`<button key=${'dgl'+i} type="button" className=${'qdlbl '+dsgCls(d)+(d.one?' odlbl':'')} data-qd=${d.quick?d.id:null} data-od=${d.one?d.xk:null} style=${{top:Y(d.from)+2,left:5}} title=${dsgTitle(d)+' · click to change or delete'} aria-label=${dsgTitle(d)+'. Change or delete'} onClick=${e=>{e.stopPropagation();qdOpen(d,c.name,date);}}>${d.name}</button>`}`;})}
+            ${sc.blocks.map((d,i)=>d.quick||d.one?html`<div key=${'bk'+i} className=${'dsg d-blk '+(d.quick?'qblk':'oblk')} data-qb=${d.quick?d.id:null} data-ob=${d.one?d.xk:null} style=${{position:'absolute',top:Y(d.from),height:Y(d.to)-Y(d.from),left:0,right:0,zIndex:1,pointerEvents:'auto',cursor:qbOk(d)?'pointer':'default'}} title=${qbTitle(d)+(qbOk(d)?' · click to change or delete':'')} aria-label=${qbTitle(d)+', no booking'} role=${qbOk(d)?'button':null} tabIndex=${qbOk(d)?0:null} onClick=${e=>{e.stopPropagation();qbOpen(d,c.name,date);}} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();qbOpen(d,c.name,date);}}}><span className="dst">${d.name}</span></div>`:html`<div key=${'bk'+i} className="dsg d-blk rblk" style=${{position:'absolute',top:Y(d.from),height:Y(d.to)-Y(d.from),left:0,right:0,zIndex:1,pointerEvents:'auto',cursor:'default'}} title=${qbTitle(d)} aria-label=${'Block: '+d.name+', '+tRange(d.from,d.to)+', no booking. '+RT_HINT}><span className="dst">${d.name}</span></div>`)}
+            ${qbDr&&qbDr.col===c.name&&qbDr.date===date&&html`<div className=${'qbdrag'+(qbDr.mode==='d'?' qddrag':'')} style=${Object.assign({position:'absolute',top:Y(qbDr.from),height:Y(qbDr.to)-Y(qbDr.from),left:0,right:0,zIndex:6,pointerEvents:'none',background:'rgba(91,99,107,.35)',border:'2px dashed #3A4148',boxSizing:'border-box'},qbDr.mode==='d'?{background:'rgba(19,127,143,.28)',border:'2px dashed #0D5C68'}:null)}></div>`}
+            ${rows.filter(m=>!sc.blocks.some(b=>m>=b.from&&m<b.to)).map(m=>html`<a key=${'s'+m} href="#" draggable="false" className="slot2" style=${{top:Y(m),height:Y(m+SLOT)-Y(m)}} onDragStart=${e=>e.preventDefault()} onClick=${e=>{e.preventDefault();book(c.name,hmStr(m));}}>${pickCb?'Pick-up '+fmtTime(m):'+ Book '+fmtTime(m)}</a>`)}
             ${peers.filter(o=>o.creating&&o.creating.date===date&&o.creating.resource===c.name&&o.creating.time).map(o=>{const m=toMin(o.creating.time);return html`<div key=${'crt'+o.uid} className="crt" style=${{position:'absolute',top:Y(m),height:Math.max(20,Y(m+SLOT)-Y(m)-4),left:0,right:0,zIndex:3}} aria-label=${o.who+' is creating an appointment here'}><span>${o.who} is creating an appointment…</span></div>`;})}
             ${items(c.name).map(it=>apCell(it,c.name))}
             ${[...lays[c.name].entries()].filter(([it,L])=>L.n>1&&L.lane===0&&apS(it)===L.cs).map(([it,L])=>dblEl(c.name,hmStr(L.cs),{position:'absolute',top:Y(L.cs),height:Y(L.ce)-Y(L.cs),right:3,zIndex:3}))}
@@ -3058,6 +3119,7 @@ function Calendar({data,put,del,go,user,toast,startVisit,openCheckout,bookFor,ob
         <div style=${{display:'flex',flexDirection:'column',gap:12,fontSize:11.5}}><div className="mvrow"><span className="lb">Appointment Kind</span><span>${kindLine(w)}</span><span className="lb">When</span><span><b>${dd}${t.resource} · ${tRange(s1,s1+dur)}</b></span></div>
         ${warn.length>0&&html`<div className="mvwarn" role="alert"><b>Check before booking:</b>${' '}${warn.length===1?warn[0]:html`<ul style=${{margin:'4px 0 0',paddingLeft:18}}>${warn.map((x,i)=>html`<li key=${i}>${x}</li>`)}</ul>`}</div>`}<p className="hint" style=${{margin:0}}><${Hq} t="Book Appointment schedules it now and takes it off the waitlist. Offer · Hold 24 Hours only holds the time while the owner decides: it shows as a yellow hold and the entry stays on the waitlist marked Offered. Confirm the hold to book it; if it's removed or the 24 hours pass, the time opens and they go back to waiting."/></p></div></${Pop}>`;})()}
     ${qbPop&&html`<${QBlockPop} key=${(qbPop.id||'n')+qbPop.col+qbPop.date+qbPop.from} data=${data} put=${put} user=${user} toast=${toast} qb=${qbPop} onClose=${()=>setQbPop(null)}/>`}
+    ${qdPop&&html`<${QDesigPop} key=${(qdPop.id||'n')+qdPop.col+qdPop.date+qdPop.from} data=${data} put=${put} user=${user} toast=${toast} qd=${qdPop} onClose=${()=>setQdPop(null)}/>`}
     ${cxOn&&html`<${CxList} data=${data} put=${put} user=${user} toast=${toast} onClose=${()=>setCxOn(false)}/>`}
     ${wlCx&&html`<${Pop} title=${'Cancel '+(wlCx.p.name||'')+"'s Later Appointment?"} w=${440} onClose=${()=>setWlCx(null)} foot=${html`<button className="btn" onClick=${()=>setWlCx(null)}>Keep It</button><button className="btn pri" onClick=${()=>{const a=(data.appts||{})[wlCx.a.id]||wlCx.a;put('appts',a.id,Object.assign({},a,{status:'Cancelled',cancelledAt:new Date().toISOString(),cancelledBy:user.short,cancelWhy:'Moved sooner from the waitlist'}));setWlCx(null);toast('Later appointment cancelled');}}>Cancel It</button>`}><p style=${{margin:0}}>They were waiting for something sooner than <b>${shortDate(wlCx.a.date)} · ${fmtTime(toMin(wlCx.a.time||'09:00'))} · ${wlCx.a.kind||''} · ${wlCx.a.resource||''}</b>. Now that they're booked sooner, cancel that one?</p></${Pop}>`}
     ${obtOn&&html`<${ObtReview} data=${data} put=${put} user=${user} toast=${toast} onClose=${()=>setObtOn(false)} onGo=${a=>{setObtOn(false);goDay(a.date);}}/>`}
@@ -3080,6 +3142,8 @@ function Calendar({data,put,del,go,user,toast,startVisit,openCheckout,bookFor,ob
           <span><i style=${{display:'inline-block',width:14,height:12,borderLeft:'4px solid #7A5BB5',background:'#ECE6F5',verticalAlign:-1}}></i> designation (set in Shifts): shows only the name the clinic gives it; any online booking limits are set in Shifts</span>
           <span><i style=${{display:'inline-block',width:14,height:12,background:'#5B636B',verticalAlign:-1}}></i> block (Lunch, meetings): no booking</span>
           ${userCan(user,'qblock')&&html`<span className="qbkey"><b>B</b> + click (or drag) an open time: add a Short-Notice Block (that day only; click it to change or delete it)</span>`}
+          ${userCan(user,'qdesig')&&html`<span className="qdkey"><b>D</b> + click (or drag) an open time: add a Short-Notice Designation for chosen appointment kinds (that day only; click its name to change or delete it)</span>`}
+          ${(userCan(user,'qblock')||userCan(user,'qdesig'))&&html`<span className="qkkey">While ${userCan(user,'qblock')&&userCan(user,'qdesig')?'B or D':userCan(user,'qblock')?'B':'D'} is held, the pointer is a crosshair over the calendar columns</span>`}
           <span><i style=${{display:'inline-block',width:14,height:12,background:'#E4DED3',border:'1px solid #C9C1B3',verticalAlign:-1}}></i> not scheduled (hospital closed or resource not working): staff can still book if needed; not open online</span>
           <span><i style=${{display:'inline-block',width:14,height:12,background:'#fff',border:'1px solid #C9C1B3',verticalAlign:-1}}></i> white: scheduled, open and bookable</span></div></span>`}
     ${!week&&html`<button className=${'bkpill'+(bk?' on':'')} aria-pressed=${bk} title=${bk?'Bulk select is on: click again to turn it off':'Select appointments to message their clients'} onClick=${()=>{if(bk)setBks([]);setBk(!bk);}}>${bk?'✓ Bulk Select On':'Bulk Select'}</button>`}
@@ -4626,6 +4690,14 @@ function useDiscard(cur,onClose){const snap=JSON.stringify(cur);const now=useRef
   const close=useCallback(()=>fn.current(),[]);
   const pop=ask?html`<${Pop} title="Discard Changes?" w=${400} label="Discard changes" onClose=${()=>setAsk(false)} foot=${html`<button className="btn" onClick=${()=>setAsk(false)}>Keep Editing</button><button className="btn danger" onClick=${()=>{setAsk(false);onClose();}}>Discard</button>`}><p style=${{margin:0}}>The changes you made haven't been saved.</p></${Pop}>`:null;
   return [close,pop];}
+/* owner Dec 14, 11:29 PM: one Expand for the services box of the SOAP, the grooming record and the boarding / daycare record. XpBtn is the expand / shrink
+   icon button (aria-label "Expand <what> across the screen (only for you)" / "Shrink <what> back to the side"); useXp keeps the state and lets Escape shrink it.
+   Collapsed, the button sits at the right end of the services card's header row (after Select all / Apply estimate on the SOAP); expanded, the side column
+   becomes the .sxp pop-up and the button (now Shrink) sits on its own strip (.sxphd) in the pop-up's upper right corner: the same corner on all three. */
+const XP_SVG={x:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9V4h5M4 4l6 6M20 9V4h-5M20 4l-6 6M4 15v5h5M4 20l6-6M20 15v5h-5M20 20l-6-6"/></svg>',s:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M9 20v-5H4M9 15l-6 6M15 20v-5h5M15 15l6 6"/></svg>'};
+function XpBtn({xp,setXp,what}){return html`<button type="button" className="mini xpd" aria-pressed=${xp} aria-label=${xp?'Shrink '+what+' back to the side':'Expand '+what+' across the screen (only for you)'} title=${xp?'Shrink back':'Expand'} onClick=${()=>setXp(!xp)}><${Raw} s=${xp?XP_SVG.s:XP_SVG.x}/></button>`;}
+function useXp(){const [xp,setXp]=useState(false);useEffect(()=>{if(!xp)return;const k=e=>{if(e.key==='Escape')setXp(false);};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[xp]);return [xp,setXp];}
+const XpDim=({setXp})=>html`<div className="dim" style=${{position:'fixed',inset:0,zIndex:44,background:'rgba(19,48,61,.25)'}} onClick=${()=>setXp(false)}></div>`;
 function Pop({title,w,onClose,foot,children,label}){
   useEffect(()=>{const k=e=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[]);
   return html`<div className="p3">
@@ -5967,7 +6039,7 @@ function VxParts({code,parts,ro,onChange}){const cp=comboOf(code)||[];const ps=v
   return html`<div className="vxparts" role="group" aria-label="Vaccines in this combo" style=${{gridColumn:'1 / -1',display:'grid',gap:6}}>${ps.map((x,k)=>{const def=cp.find(y=>y.rem===x.rem)||{};const opts=(def.opts&&def.opts.length?def.opts:[def.def||'1 years']).slice().sort((a,b)=>ivDays(a)-ivDays(b));const cur=(x.dur||1)+' '+(x.durU||'years');
     return html`<div key=${x.rem} className="row" style=${{gap:8,alignItems:'center',flexWrap:'wrap'}}><b style=${{flex:'1 1 160px',minWidth:0}}>${x.name}</b><span className="row" style=${{gap:6,alignItems:'center',flexWrap:'nowrap'}}><span style=${{whiteSpace:'nowrap'}}>Next Due<span className="vreq">*</span></span><select aria-label=${x.name+' next due'} value=${cur} disabled=${ro||opts.length<2} onChange=${e=>{const q=ivParse(e.target.value);onChange(ps.map((y,j)=>j===k?Object.assign({},y,{dur:String(q.n),durU:q.u}):y));}}>${(opts.includes(cur)?opts:[cur].concat(opts)).map(o=>html`<option key=${o} value=${o}>${ivLbl(o)}</option>`)}</select></span><span aria-label=${x.name+' due date'}><b>${shortDate(vxPartDue(x,today()))}</b></span></div>`;})}</div>`;}
 function SoapPage({id,data,put,del,go,user,toast,openCheckout,openBooking}){
-  const [rxLp,setRxLp]=useState(null);const [xp,setXp]=useState(false);const [svcPick,setSvcPick]=useState(null);useEffect(()=>{if(!xp)return;const k=e=>{if(e.key==='Escape')setXp(false);};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[xp]);
+  const [rxLp,setRxLp]=useState(null);const [xp,setXp]=useXp();const xpBtn=()=>html`<${XpBtn} xp=${xp} setXp=${setXp} what="service codes and consumables"/>`;const [svcPick,setSvcPick]=useState(null);
   const [erOn,setErOn]=useState(false);const [erVol,setErVol]=useState({});
   const visit=data.visits[id];
   const [draft,setDraft]=useState(visit);const [conQ,setConQ]=useState('');
@@ -6248,7 +6320,8 @@ function SoapPage({id,data,put,del,go,user,toast,openCheckout,openBooking}){
       </section>
       ${xp&&html`<div className="dim" style=${{position:'fixed',inset:0,zIndex:44,background:'rgba(19,48,61,.25)'}} onClick=${()=>setXp(false)}></div>`}
       <aside className=${xp?'sxp':''} style=${{display:'flex',flexDirection:'column',gap:12,minWidth:0}}>
-        <div className=${'card sec'+(scSel.length?' selmode':'')}><div className="between" style=${{alignItems:'center'}}><div className="lab" style=${{display:'flex',alignItems:'center',gap:6}}>Service Codes<button className="mini xpd" aria-pressed=${xp} aria-label=${xp?'Shrink service codes and consumables back to the side':'Expand service codes and consumables across the screen (only for you)'} title=${xp?'Shrink back':'Expand'} onClick=${()=>setXp(!xp)}><${Raw} s=${xp?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M9 20v-5H4M9 15l-6 6M15 20v-5h5M15 15l6 6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9V4h5M4 4l6 6M20 9V4h-5M20 4l-6 6M4 15v5h5M4 20l6-6M20 15v5h-5M20 20l-6-6"/></svg>'}/></button>${finInv&&html`<span className="chip pu">🔒 Invoice Finalized</span><${Hq} t=${SVC_FIN(finInv,data)}/>`}</div>${!sro&&html`<span className="row" style=${{gap:8,alignItems:'center',flexWrap:'nowrap'}}>${(()=>{const ks=scKeys();if(!ks.length)return '';const all=ks.every(k=>scOn(k));return html`<label className="row small" style=${{gap:5,alignItems:'center',cursor:'pointer',whiteSpace:'nowrap'}}><input type="checkbox" aria-label="Select all service codes" checked=${all} onChange=${()=>setScSel(all?[]:ks)}/>Select all</label>`;})()}<button className="btn sm" title="Add items from one of this patient's estimates, or make a new one" onClick=${()=>setEstOn('list')}>Apply estimate</button></span>`}</div>
+        ${/* owner Dec 14, 10:53 PM: expanded, the shrink button sits in the pop-up's upper right corner (where a close ✕ sits), on its own row */''}${xp&&html`<div className="sxphd">${xpBtn()}</div>`}
+        <div className=${'card sec'+(scSel.length?' selmode':'')}><div className="between" style=${{alignItems:'center'}}><div className="lab" style=${{display:'flex',alignItems:'center',gap:6}}>Service Codes${finInv&&html`<span className="chip pu">🔒 Invoice Finalized</span><${Hq} t=${SVC_FIN(finInv,data)}/>`}</div><span className="row xprow" style=${{gap:8,alignItems:'center',flexWrap:'nowrap',marginLeft:'auto'}}>${!sro&&html`${(()=>{const ks=scKeys();if(!ks.length)return '';const all=ks.every(k=>scOn(k));return html`<label className="row small" style=${{gap:5,alignItems:'center',cursor:'pointer',whiteSpace:'nowrap'}}><input type="checkbox" aria-label="Select all service codes" checked=${all} onChange=${()=>setScSel(all?[]:ks)}/>Select all</label>`;})()}<button className="btn sm" title="Add items from one of this patient's estimates, or make a new one" onClick=${()=>setEstOn('list')}>Apply estimate</button>`}${!xp&&xpBtn()}</span></div>
           ${!sro&&html`<span className="search sbx" style=${{position:'relative'}}><${Raw} s=${HDR.search}/><input aria-label="Search service codes" placeholder="Search" value=${q} onChange=${e=>setQ(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter'&&results[0])addItem(results[0]);}}/>${results.length>0&&html`<div className="sug dmenu" style=${{top:40,left:0,width:'100%',boxSizing:'border-box'}}>${results.map(r=>html`<div key=${r.k} style=${{cursor:'pointer',display:'flex',justifyContent:'space-between',gap:8}} onClick=${()=>addItem(r)}><span>${r.label} ${srchCat(r.cat)}</span><b>${money(r.price)}</b></div>`)}</div>`}</span>`}
           ${!sro&&scSel.length>0&&html`<div className="row" style=${{gap:6,alignItems:'center',margin:'6px 0 2px',flexWrap:'wrap',justifyContent:'flex-end'}}><span className="small">${scSel.length} selected</span><button className="mini" onClick=${()=>scBulk(true)}>Decline</button><button className="mini" style=${{color:'#C7322E',borderColor:'#E9B3B1'}} onClick=${()=>scBulk(false)}>Remove</button><${Hq} ih t="Tick Select all (top) to show a box on every row, untick any to leave out, then decline or remove them together. One item: the circle with a line through it declines, ✕ removes. Declined items stay on the SOAP, crossed out, at no charge; removed items come off. A pharmacy fill that's declined or removed goes back on the prescription (its refills return); a prescription written on this SOAP is removed. Anything can be declined or removed until the SOAP is signed."/></div>`}
           ${cats.concat([...new Set(services.filter(s=>!s.declined&&!cats.includes(s.cat)).map(s=>s.cat||'Other'))].sort()).map(cat=>services.some(s=>(s.cat||'Other')===cat&&!s.declined)&&html`<div key=${cat}>${cat?.__ck==='Lab'?html`<div className="cat catlab" style=${{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}><span>Labs</span>${labBar()}</div>`:html`<div className="cat">${cat}</div>`}${services.map((s,i)=>(s.cat||'Other')===cat?scRow(s,i):null)}</div>`)}
@@ -8794,7 +8867,8 @@ const EXP_TABLES=[
   ['payments','Payments','date',d=>expRows('invoices',d).flatMap(i=>(i.payments||[]).map(x=>Object.assign({invoiceId:i.id,clientId:i.clientId,date:x.date||tsDay(x.at||'')},x)))],
   ['rx','Prescriptions','writtenAt',d=>expRows('rx',d)],
   ['reminders','Reminders','due',d=>Object.values(d.patients||{}).filter(p=>p&&!p.demo&&!p.mergedInto).flatMap(p=>{let l=[];try{l=socList(p,d)||[];}catch(e){l=[];}return l.map(r=>({patientId:p.id,patient:p.name,clientId:p.clientId,reminder:r.name||r.label||'',due:r.due||'',codes:(r.codes||[r.code]).filter(Boolean).join('; '),declined:!!r.declined,never:!!r.never}));})],
-  ['settings','Settings',null,d=>Object.entries(d.config||{}).filter(([k])=>!/^profile_/.test(k)&&k!=='users').map(([k,v])=>({key:k,value:expClean(v)}))],
+  /* owner Dec 15, 9:00 PM: the staff clinic code (config.clinicapp code, codeAt, codeBy) is never exported; the client link id stays */
+  ['settings','Settings',null,d=>Object.entries(d.config||{}).filter(([k])=>!/^profile_/.test(k)&&k!=='users').map(([k,v])=>({key:k,value:expClean(k==='clinicapp'&&v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([x])=>!['code','codeAt','codeBy'].includes(x))):v)}))],
   ['visits','SOAPs and Visits','date',d=>expRows('visits',d)],
   ['users','Users',null,d=>{const rows=((d.config||{}).users||{}).rows||USERS;return rows.map(u=>expClean(Object.assign({},u,{profile:(USERS.find(x=>x.short===u.short)||u).id?expClean(profOf(d,{id:(USERS.find(x=>x.short===u.short)||u).id})):{}})));}],
   ['vaccines','Vaccines','date',d=>Object.entries(d.visits||{}).filter(([k,v])=>v&&!v.demo).flatMap(([vid,v])=>(v.services||[]).filter(s=>s&&!s.declined&&/^VX-/.test(s.code||'')).map(s=>({visitId:vid,patientId:v.patientId,clientId:v.clientId,date:v.date,code:s.code,name:s.name,det:s.det||null})))
@@ -9644,7 +9718,7 @@ function ReportCardPop({s,p,c,data,put,user,toast,onClose,d1}){
     </div></${Pop}>`;
 }
 function StayRecord({id,data,put,del,go,user,toast,openBooking}){
-  const [lblOn,setLblOn]=useState(false);const [rcOn,setRcOn]=useState(false);
+  const [lblOn,setLblOn]=useState(false);const [rcOn,setRcOn]=useState(false);const [xp,setXp]=useXp();
   const s=(data.stays||{})[id];const [fd,setFd]=useState(null);const [note,setNote]=useState('');const [pu,setPu]=useState(false);const [delAsk,setDelAsk]=useState(false);const [ts,setTs]=useState(false);const [exAsk,setExAsk]=useState(false);const [scQ,setScQ]=useState('');
   if(!s)return html`<main className="main"><div className="card">This stay isn't in the records.</div></main>`;
   const p=data.patients[s.patientId]||{},c=data.clients[s.clientId]||{};const dc=s.type==='daycare';const gen=stGen(data);
@@ -9706,7 +9780,8 @@ function StayRecord({id,data,put,del,go,user,toast,openBooking}){
           <div className="row" style=${{marginTop:8,gap:8,alignItems:'center',flexWrap:'wrap'}}><label className="check"><input type="checkbox" checked=${!!s.taskOn} onChange=${e=>e.target.checked?sendTask(s.taskTo||taskOpts[0]):unTask()}/> Send a task to</label><select aria-label="Send the task to" style=${{minWidth:180}} value=${s.taskTo||taskOpts[0]} onChange=${e=>s.taskOn?sendTask(e.target.value):set({taskTo:e.target.value})}>${taskOpts.map(o=>html`<option key=${o} value=${o}>${o}${o===pref?' (preferred DVM)':''}</option>`)}</select>${tk&&html`<span className=${'chip'+(tk.status==='Done'?' ok':' info')}>${tk.status==='Done'?'Done':'Task sent'}</span>`}</div></div>`}
         </fieldset>
       </section>
-      <aside style=${{display:'flex',flexDirection:'column',gap:12}}><div className="card"><h2 className="h2">Charges by Day</h2><dl className="kv small">${ch.map(x=>html`<dt key=${'d'+x.date}>${stDayLbl(x.date)}</dt><dd key=${'v'+x.date}>${money(dayAmt(x))}${pkL[x.date]&&html` <span className="chip ok" title=${'Covered by '+(pkL[x.date].pkgName||'a package')}>Package</span>${invOpen&&html` <button className="mini" title="Charge the regular price instead of using the package" onClick=${()=>chargeDay(x.date)}>Charge instead</button>`}`}${x.extras.length?' · '+x.extras.map(e=>e.name).join(', '):''}${(s.locks||{})[x.date]?' · locked':''}</dd>`)}<dt><b>Stay total</b></dt><dd><b>${money(tot)}</b></dd></dl>
+      ${xp&&html`<${XpDim} setXp=${setXp}/>`}
+      <aside className=${xp?'sxp':''} style=${{display:'flex',flexDirection:'column',gap:12,minWidth:0}}>${xp&&html`<div className="sxphd"><${XpBtn} xp=${xp} setXp=${setXp} what="charges and consumables"/></div>`}<div className="card"><div className="between xphdr" style=${{alignItems:'center',flexWrap:'nowrap',marginBottom:8}}><h2 className="h2" style=${{margin:0}}>Charges by Day</h2>${!xp&&html`<${XpBtn} xp=${xp} setXp=${setXp} what="charges and consumables"/>`}</div><dl className="kv small">${ch.map(x=>html`<dt key=${'d'+x.date}>${stDayLbl(x.date)}</dt><dd key=${'v'+x.date}>${money(dayAmt(x))}${pkL[x.date]&&html` <span className="chip ok" title=${'Covered by '+(pkL[x.date].pkgName||'a package')}>Package</span>${invOpen&&html` <button className="mini" title="Charge the regular price instead of using the package" onClick=${()=>chargeDay(x.date)}>Charge instead</button>`}`}${x.extras.length?' · '+x.extras.map(e=>e.name).join(', '):''}${(s.locks||{})[x.date]?' · locked':''}</dd>`)}<dt><b>Stay total</b></dt><dd><b>${money(tot)}</b></dd></dl>
         ${!dc&&html`<button className="btn pri" style=${{marginTop:8,width:'100%'}} onClick=${()=>setTs(true)}>Open boarding treatment sheet</button>`}
         <p className="hint"><${Hq} t=${dc?'Each daycare day is charged at the daycare rate.':'Services, activities and consumables are planned and charged day by day on the boarding treatment sheet, which feeds the boarding invoice.'}/></p></div>
         <div className="card"><h2 className="h2" style=${{margin:0}}>Consumables</h2>
@@ -9838,7 +9913,7 @@ function DaycareQuick({sid,data,put,go,user,toast,onClose}){
 }
 const GROOM_CODES=[{code:'GR-FULL',name:'Full groom',price:85,cat:'Grooming'},{code:'GR-BATH',name:'Bath and tidy',price:55,cat:'Grooming'},{code:'GR-NAILS',name:'Nails only',price:18,cat:'Grooming'},{code:'GR-PUP',name:'Puppy intro',price:35,cat:'Grooming'},{code:'GR-NAIL',name:'Nail trim - Grooming',price:0,cat:'Grooming'},{code:'GR-EAR',name:'Ear cleaning - Grooming',price:12,cat:'Grooming'},{code:'GR-TEETH',name:'Teeth brushing',price:10,cat:'Add-ons'}];
 function GroomRecord({id,data,put,del,go,user,toast,openBooking}){
-  const a=data.appts[id];const [prod,setProd]=useState('');const [sq,setSq]=useState('');const [cq,setCq]=useState('');const [more,setMore]=useState(false);const [delAsk,setDelAsk]=useState(false);
+  const a=data.appts[id];const [prod,setProd]=useState('');const [sq,setSq]=useState('');const [cq,setCq]=useState('');const [more,setMore]=useState(false);const [delAsk,setDelAsk]=useState(false);const [xp,setXp]=useXp();
   if(!a)return html`<main className="main"><div className="card">This grooming appointment isn't in the records.</div></main>`;
   const p=data.patients[a.patientId]||{},c=data.clients[a.clientId]||{};const g=a.groom&&typeof a.groom==='object'?a.groom:{};
   const past=Object.values(data.appts).filter(x=>x.patientId===p.id&&x.resource==='Grooming'&&x.id!==id&&x.date<a.date&&x.status==='Checked out').sort((x,y)=>y.date.localeCompare(x.date));
@@ -9875,7 +9950,7 @@ function GroomRecord({id,data,put,del,go,user,toast,openBooking}){
   const undoCon=k=>{const nc=cons.filter((_,j)=>j!==k);set({cons:nc});if(inv&&inv.status==='Open')put('invoices',inv.id,Object.assign({},inv,{lines:invLinesG(svcs,nc)}));};const conRO=locked||!!(inv&&inv.status!=='Open');
   const scRow=(s,i)=>html`<div key=${i} className="sc"><div className="top">${NOSCAN()}<span className="nm" style=${{flex:1,minWidth:0}}>${s.name}</span><${QtyIn} width=${48} value=${s.qty} dec=${qtyDec(s)} toast=${toast} disabled=${locked} onCommit=${n=>setSvc(i,{qty:n})}/><b>${money(s.price*s.qty)}</b>${!locked&&html`<${DeclBtn} label=${'Decline '+s.name} onClick=${()=>setSvc(i,{declined:true,declinedAt:new Date().toISOString(),declinedBy:user.short})}/><${XDel} label=${'Remove '+s.name} onClick=${()=>setSvcs(svcs.filter((_,j)=>j!==i))}/>`}</div></div>`;
   const canDel=!locked&&!(inv&&inv.status!=='Open');
-  const card={padding:12};
+  const card={padding:16};/* owner Dec 14, 11:29 PM: 16 like the SOAP's and the stay's side cards, so the Expand sits in the same corner on all three */
   return html`<main className="main p13 p5" style=${{paddingTop:10}}><div className="between" style=${{flexWrap:'nowrap',alignItems:'flex-start',marginBottom:-8}}><div style=${{flex:'none'}}><h1 className="h1">Grooming · ${p.name}${pB(data,p.id)}</h1><span className="small muted">${[shortDate(a.date),a.groomer].filter(Boolean).join(' · ')}${a.checkedInAt?' · checked in '+new Date(a.checkedInAt).toLocaleTimeString('en-US',tzOpt({hour:'numeric',minute:'2-digit'})):''}${locked?' · locked':''}</span></div>
     <div className="row" style=${{gap:8,alignItems:'center',justifyContent:'flex-end',marginLeft:'auto',minWidth:0}}><label className="fu" style=${{display:'inline-flex',alignItems:'center',gap:6,padding:'3px 8px',border:'1px solid #E3DBCE',borderRadius:10,background:'#fff'}}><b className="small">Recommended Next Grooming</b><${GrNext} key=${id+'|'+(g.next||'')} v=${g.next} ro=${locked} onSave=${v=>set({next:v})}/></label>
       ${grNextDate(g.next,a.date)&&html`<button className="btn sm" title=${'Book the next grooming on '+shortDate(grNextDate(g.next,a.date))} onClick=${()=>openBooking({clientId:c.id,patientId:p.id,resource:'Grooming',date:grNextDate(g.next,a.date),time:a.time,kind:a.kind})}>Book it</button>`}
@@ -9899,8 +9974,10 @@ function GroomRecord({id,data,put,del,go,user,toast,openBooking}){
         <div className="card" style=${{borderColor:'#B8461E'}}><h2 className="h2">Medical Follow-Up</h2><label className="field">Findings for a DVM<${RTa} rows="2" disabled=${locked} defaultValue=${g.findings||''} onBlur=${e=>{const v=e.target.value;if(v===(g.findings||''))return;if(g.taskOn)sendTask(g.taskTo||taskOpts[0],v);else set({findings:v});}}></${RTa}></label>
           <div className="row" style=${{marginTop:8,gap:8,alignItems:'center',flexWrap:'wrap'}}><label className="check"><input type="checkbox" disabled=${locked} checked=${!!g.taskOn} onChange=${e=>e.target.checked?sendTask(g.taskTo||taskOpts[0]):unTask()}/> Send a task to</label><select aria-label="Send the task to" style=${{minWidth:180}} disabled=${locked} value=${g.taskTo||taskOpts[0]} onChange=${e=>g.taskOn?sendTask(e.target.value):set({taskTo:e.target.value})}>${taskOpts.map(o=>html`<option key=${o} value=${o}>${o}${o===pref?' (preferred DVM)':''}</option>`)}</select>${tk&&html`<span className=${'chip'+(tk.status==='Done'?' ok':' info')}>${tk.status==='Done'?'Done':'Task sent'}</span>`}</div></div>
       </section>
-      <aside style=${{display:'flex',flexDirection:'column',gap:12,minWidth:0}}>
-        <div className="card" style=${card}><h2 className="h2" style=${{margin:0}}>Service Codes</h2>
+      ${xp&&html`<${XpDim} setXp=${setXp}/>`}
+      <aside className=${xp?'sxp':''} style=${{display:'flex',flexDirection:'column',gap:12,minWidth:0}}>
+        ${xp&&html`<div className="sxphd"><${XpBtn} xp=${xp} setXp=${setXp} what="service codes and consumables"/></div>`}
+        <div className="card" style=${card}><div className="between xphdr" style=${{alignItems:'center',flexWrap:'nowrap'}}><h2 className="h2" style=${{margin:0}}>Service Codes</h2>${!xp&&html`<${XpBtn} xp=${xp} setXp=${setXp} what="service codes and consumables"/>`}</div>
           ${!locked&&html`<span className="search sbx" style=${{marginTop:8,position:'relative'}}><${Raw} s=${HDR.search}/><input aria-label="Search service codes or bundles" placeholder="Search" value=${sq} onChange=${e=>setSq(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter'&&sres[0])addSvc(sres[0]);}}/>${sres.length>0&&html`<div className="sug dmenu" style=${{top:40,left:0,width:'100%',boxSizing:'border-box'}}>${sres.map(r=>html`<div key=${r.code} style=${{cursor:'pointer',display:'flex',justifyContent:'space-between',gap:8}} onClick=${()=>addSvc(r)}><span>${r.name} <span className="small muted">· ${r.cat}</span></span><b>${money(r.price)}</b></div>`)}</div>`}</span>`}
           ${['Grooming','Add-ons'].map(cat=>live.some(s=>(s.cat||'Grooming')===cat)&&html`<div key=${cat}><div className="cat">${cat}</div>${svcs.map((s,i)=>!s.declined&&(s.cat||'Grooming')===cat?scRow(s,i):null)}</div>`)}
           ${svcs.some(s=>s.declined)&&html`<div className="cat">Declined</div>${svcs.map((s,i)=>s.declined&&html`<div key=${'x'+i} className="sc"><div className="top"><span className="nock" style=${{border:0}}></span><span className="nm" style=${{flex:1,textDecoration:'line-through',color:'#5D6B78'}}>${s.name}</span><span>${s.qty}</span><b style=${{color:'#5D6B78'}}>${money(s.price*s.qty)}</b>${!locked&&html`<button className="mini" onClick=${()=>setSvc(i,{declined:false})}>Undo</button>`}</div></div>`)}`}
@@ -9925,8 +10002,8 @@ function DaycareCol({data,date,go}){
 /* ---------- phase 14: settings (Admin S05/S11–S17/S33/S36/S38/S41/S46/S47/S51/S53/S59/S60, Clinic S01/S02/S06–S10/S18–S25/S29/S31/S32/S34/S35/S39/S40/S42/S48/S49/S61, Profile S04, Reports S03/S44/S45) ---------- */
 const CFG={taxRate:9.25,lock1:14,lock2:30,priceThr:3,cashRound:true,daycare:32,socWindow:45,payOther:['Check','CareCredit','Scratchpay','Account credit'],clinic:{name:'Riverside Animal Hospital',street:'100 Main St',city:'Conway',state:'AR',zip:'72034',phone:'(479) 555-0100',website:'www.yourclinic.com'}};
 const ROLES=['Practice Manager','Medical Director','Veterinarian','Relief DVM','Intern','Lead Technician','Technician','Assistant','Lead CSR','CSR','Inventory coordinator','Billing','Assistant Manager','Hospital Manager','Groomer','Kennel attendant'];
-const PERMS=[['sign','Sign and lock SOAPs'],['rx','Write prescriptions'],['rxother','Prescribe for other DVMs'],['payments','Take payments and deposits'],['refund','Issue refunds'],['ar','Accounts receivable and credit adjustments'],['stock','Record wastage'],['void','Void payments'],['disc','Line and whole-invoice discounts'],['ctlrecv','Receive controlled drugs'],['ctlverify','Verify controlled receipts'],['ctlwaste','Waste controlled drugs'],['price','Change service code prices'],['admin','Admin settings'],['clinic','Clinic settings'],['reports','Reports'],['delinv','Delete invoices'],['unlock','Reopen locked SOAPs'],['time','View and change the time clock'],['shifts','Set shifts and designations'],['blocks','Add, edit and delete blocks (separate from shifts; can be given to DVMs for their own)'],['qblock','Add short-notice blocks on any column of the Appointment Calendar'],['transinbox','View the transactional inbox']];
-const PERM_DEF={'Practice Manager':'sign rx rxother void disc ctlrecv ctlverify ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock transinbox payments refund ar stock','Medical Director':'sign rx rxother void disc ctlrecv ctlverify ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock transinbox payments refund ar stock','Veterinarian':'sign rx rxother disc ctlrecv clinic reports unlock stock payments','Relief DVM':'sign rx rxother ctlrecv stock payments','Intern':'sign rx ctlrecv stock payments','Lead Technician':'void disc ctlrecv price clinic reports blocks transinbox payments refund stock','Technician':'ctlrecv payments stock','Assistant':'ctlrecv stock payments','Lead CSR':'void disc ctlrecv clinic reports blocks transinbox payments refund stock','CSR':'ctlrecv payments stock','Inventory coordinator':'ctlrecv price clinic stock payments','Billing':'void disc ctlrecv reports payments refund stock','Assistant Manager':'void disc ctlrecv ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock transinbox payments refund ar stock','Hospital Manager':'void disc ctlrecv ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock transinbox payments refund ar stock','Groomer':'ctlrecv payments stock','Kennel attendant':'ctlrecv stock payments'};
+const PERMS=[['sign','Sign and lock SOAPs'],['rx','Write prescriptions'],['rxother','Prescribe for other DVMs'],['payments','Take payments and deposits'],['refund','Issue refunds'],['ar','Accounts receivable and credit adjustments'],['stock','Record wastage'],['void','Void payments'],['disc','Line and whole-invoice discounts'],['ctlrecv','Receive controlled drugs'],['ctlverify','Verify controlled receipts'],['ctlwaste','Waste controlled drugs'],['price','Change service code prices'],['admin','Admin settings'],['clinic','Clinic settings'],['reports','Reports'],['delinv','Delete invoices'],['unlock','Reopen locked SOAPs'],['time','View and change the time clock'],['shifts','Set shifts and designations'],['blocks','Add, edit and delete blocks (separate from shifts; can be given to DVMs for their own)'],['qblock','Add short-notice blocks on any column of the Appointment Calendar'],['qdesig','Add short-notice designations on any column of the Appointment Calendar'],['transinbox','View the transactional inbox']];
+const PERM_DEF={'Practice Manager':'sign rx rxother void disc ctlrecv ctlverify ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock qdesig transinbox payments refund ar stock','Medical Director':'sign rx rxother void disc ctlrecv ctlverify ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock qdesig transinbox payments refund ar stock','Veterinarian':'sign rx rxother disc ctlrecv clinic reports unlock stock payments','Relief DVM':'sign rx rxother ctlrecv stock payments','Intern':'sign rx ctlrecv stock payments','Lead Technician':'void disc ctlrecv price clinic reports blocks transinbox payments refund stock','Technician':'ctlrecv payments stock','Assistant':'ctlrecv stock payments','Lead CSR':'void disc ctlrecv clinic reports blocks transinbox payments refund stock','CSR':'ctlrecv payments stock','Inventory coordinator':'ctlrecv price clinic stock payments','Billing':'void disc ctlrecv reports payments refund stock','Assistant Manager':'void disc ctlrecv ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock qdesig transinbox payments refund ar stock','Hospital Manager':'void disc ctlrecv ctlwaste price admin clinic reports delinv unlock time shifts blocks qblock qdesig transinbox payments refund ar stock','Groomer':'ctlrecv payments stock','Kennel attendant':'ctlrecv stock payments'};
 const ROLE_OF=u=>u.groups&&u.groups[0]||(u.id==='patel'?'Medical Director':u.role==='DVM'?'Veterinarian':u.role==='Lead Technician'?'Lead Technician':u.role==='CSR'?'CSR':u.role==='Practice Manager'?'Hospital Manager':'Technician');
 const canAdmin=u=>userCan(u,'admin');
 const canClinic=u=>userCan(u,'clinic');
@@ -9946,6 +10023,8 @@ const FEATS=[['boarding','Boarding','Overnight stays: the Boarding calendar and 
   ['tsheets','Treatment Sheets','Inpatient treatment sheets: + Treatment Sheet, Open Treatment Sheet on a SOAP, the sheets on the patient chart and in the Clinic App, and Treatment Sheet templates. Monitoring sheets stay.','tplts','clinic'],
   ['whiteboard','Whiteboard','The Hospital Whiteboard: the header icon, the Clinic App tile, the links to it, moving patients between boards and the Rooms and Whiteboards settings.','kennels','admin'],
   ['staffsched','Staff Scheduling','The Staff Schedule (Schedule, Routines, Time Off), My Schedule, time off and availability, shift trades in the IM, the schedule alerts on the Appointment Calendar, bank-holiday labels, breaks and grace-period flags on the time clock, and the Staff Hours (Payroll), Total Labor Costs and Labor Year to Year reports. Clock In and Out stays.','staffset','admin'],
+  /* owner Dec 15, 6:15 PM: the Clinic App is a feature. Off: it can't be opened, every device is signed out (clinicapp.outAt), the device list is kept */
+  ['clinicapp','Clinic App','The staff app for tablets and phones: Open Clinic App, setting up devices with the clinic code (Admin › Users › Clinic App) and the PIN lock on them. Turned off: the Clinic App can\'t be opened and every device is signed out; the device list and the clinic code are kept, and each device signs in again with an email and password once it is turned back on. The Client App and its QR are separate and stay.','clinicapp','admin'],
   /* owner Dec 12, 4:32 PM: AI is a feature clinics can turn off. Off: nothing asks the AI (window.claude.use('sample') is never called); see aiUse */
   ['ai','AI Assistance','AI helps in five places. Turned off: SOAP voice dictation types the words into Subjective exactly as said (not sorted into the SOAP); dictating into message and note boxes types the words as said (not summed up); Inbox texts, emails and recorded calls show plain summaries (the message count and what the client wrote) instead of AI recaps; the Reports Ask a Question box answers by matching keywords; and Goals give no plan suggestions (type your own plan). Dictation, call transcripts and every saved record stay. Nothing is sent to the AI while it is off.',null,null]];
 let __featV=null;
@@ -9956,20 +10035,22 @@ const featSync=data=>{__featV=((data&&data.config&&data.config.features)||{}).va
 /* test hook (kit): the Client App's online booking kinds as the app shows them */
 window.__featT={on:k=>featOn(null,k),clKinds:()=>clKinds(window.__cvData||{}).map(k=>k.name)};
 /* which settings pages belong to a feature */
-const setPageOn=(data,pg)=>pg==='boarding'?(featOn(data,'boarding')||featOn(data,'daycare')):pg==='kennels'?(featOn(data,'whiteboard')||featOn(data,'boarding')):pg==='staffset'||pg==='staffsched'?featOn(data,'staffsched'):pg==='tplts'?featOn(data,'tsheets'):true;
+const setPageOn=(data,pg)=>pg==='clinicapp'?featOn(data,'clinicapp'):pg==='boarding'?(featOn(data,'boarding')||featOn(data,'daycare')):pg==='kennels'?(featOn(data,'whiteboard')||featOn(data,'boarding')):pg==='staffset'||pg==='staffsched'?featOn(data,'staffsched'):pg==='tplts'?featOn(data,'tsheets'):true;
 /* + menu items that belong to a feature */
 const plusOn=(data,l)=>l==='Boarding stay'?featOn(data,'boarding'):l==='Daycare day'?featOn(data,'daycare'):(l==='Treatment sheet'||l==='Treatment Sheet')?featOn(data,'tsheets'):true;
 /* a record of a feature that is turned off stays viewable, read-only: its writes are refused with a toast */
 const featRo=(data,k,put,toast)=>!k||featOn(data,k)?put:((c,id,v)=>{if(c==='config'&&id==='auditlog')return put(c,id,v);if(toast)toast((FEATS.find(x=>x[0]===k)||[k,k])[1]+' is turned off: this record is read-only');return Promise.resolve();});
 function FeatOff({k,data,go,user}){const f=FEATS.find(x=>x[0]===k)||[k,k];return html`<main className="main p14"><div className="card featoff" role="status" style=${{maxWidth:640}}><h2 className="h2">${f[1]} Is Turned Off</h2><p style=${{margin:'6px 0 10px'}}>This clinic doesn't use ${f[1]}. Records already made stay stored and can be opened from the patient's history.</p>${user&&canAdmin(user)&&go&&html`<button className="btn pri" onClick=${()=>go({name:'settings',area:'admin',page:'features'})}>Features in Use</button>`}</div></main>`;}
 function FeaturesPage({data,put,user,toast,go}){const can=canAdmin(user);const v=((data.config||{}).features||{}).vals||{};
-  const setF=(k,on)=>{if(!can)return;const nv=Object.assign({},v,{[k]:on});put('config','features',{vals:nv,by:user.short,at:new Date().toISOString()});const f=FEATS.find(x=>x[0]===k);logAudit(put,data,user,'Feature '+(on?'turned on':'turned off'),f[1],'');toast(f[1]+(on?' turned on':' turned off'));};
+  const setF=(k,on)=>{if(!can)return;const nv=Object.assign({},v,{[k]:on});put('config','features',{vals:nv,by:user.short,at:new Date().toISOString()});
+    /* owner Dec 15, 9:00 PM: turning the Clinic App back on (off → on) always makes a new clinic code; the off step already signed every device out */
+    let caWhy='';if(k==='clinicapp'){const c0=caEnsure(data,()=>{},user);const again=on&&v.clinicapp===false;if(again)caWhy='New clinic code made: devices set up before enter the new code and sign in again';put('config','clinicapp',!on?Object.assign({},c0,{outAt:new Date().toISOString()}):again?Object.assign({},c0,{code:caNewCode(),codeAt:new Date().toISOString(),codeBy:user.short}):c0);}const f=FEATS.find(x=>x[0]===k);logAudit(put,data,user,'Feature '+(on?'turned on':'turned off'),f[1],caWhy);toast(f[1]+(on?' turned on':' turned off')+(caWhy?' · new clinic code made':''));};
   return html`<div className="card featpage"><div className="bh"><h2 className="h2">Features in Use <${Hq} t="Tick the optional features this clinic uses. A feature that is off is hidden everywhere (menus, + menus, settings, the calendars, reports, the Clinic App and the Client App). Turning one off deletes nothing: records already made stay stored and can be opened read-only from the history. Turning it on shows everything again. Only users who can open Admin Settings can change this; every change is in the audit log."/></h2></div>
     <div style=${{display:'flex',flexDirection:'column',gap:8}}>${FEATS.map(([k,l,hint,pg,area])=>{const on=v[k]!==false;return html`<div key=${k} className="row featrow" data-feat=${k} style=${{gap:10,alignItems:'center',padding:'6px 0',borderBottom:'1px solid #EFE9DF'}}>
       <label className="check" style=${{minWidth:220}}><input type="checkbox" role="switch" aria-label=${l} checked=${on} disabled=${!can} onChange=${e=>setF(k,e.target.checked)}/> <b>${l}</b> <${Hq} t=${hint}/></label>
       <span className=${'chip '+(on?'ok':'')} style=${{fontSize:11}}>${on?'In Use':'Off'}</span>
       ${on&&go&&pg&&html`<a href="#" className="small featsetup" onClick=${e=>{e.preventDefault();go({name:'settings',area,page:pg});}}>Set Up</a>`}</div>`;})}</div></div>`;}
-const SET_TREE={admin:[['Clinic Identity',[['identity','Identity and Species'],['resources','Resources'],['features','Features in Use']]],['Users',[['users','Users'],['groups','User Groups and Permissions'],['audit','Audit Log']]],['Scheduling',[['kinds','Appointment Kinds'],['kennels','Rooms and Whiteboards'],['boarding','Boarding and Daycare'],['staffset','Staff Schedule']]],['Communication',[['remset','Reminder Cadence'],['samprem','Samples Coming Later'],['surveys','Service Surveys'],['quiet','Quiet Hours']]],['Medical',[['vitals','Vitals'],['exam','Body Systems'],['locking','SOAP Locking']]],['Patient Care',[['reminders','Reminders'],['erdrugs','Emergency Drugs'],['breeds','Species and Breeds']]],['Compliance',[['stateword','State-Required Wording'],['recarch','Records Archive']]],['Financial',[['svccats','Service Code Categories'],['salestax','Sales Tax'],['invcats','Inventory Categories'],['vendors','Vendors'],['production','Production Settings'],['thresholds','Thresholds'],['payopts','Payment Options'],['surcharge','Card Surcharge'],['armgmt','A/R Management']]],['Discounting',[['ptags','Patient Tags'],['ctags','Client Tags'],['promos','Promo Codes'],['disclimits','Discount Limits']]],['Integrations',[['integrations','Integrations']]],['About',[['about','About TriageIQ Vet']]]],
+const SET_TREE={admin:[['Clinic Identity',[['identity','Identity and Species'],['resources','Resources'],['features','Features in Use']]],['Users',[['users','Users'],['groups','User Groups and Permissions'],['clinicapp','Clinic App'],['audit','Audit Log']]],['Scheduling',[['kinds','Appointment Kinds'],['kennels','Rooms and Whiteboards'],['boarding','Boarding and Daycare'],['staffset','Staff Schedule']]],['Communication',[['remset','Reminder Cadence'],['samprem','Samples Coming Later'],['surveys','Service Surveys'],['quiet','Quiet Hours']]],['Medical',[['vitals','Vitals'],['exam','Body Systems'],['locking','SOAP Locking']]],['Patient Care',[['reminders','Reminders'],['erdrugs','Emergency Drugs'],['breeds','Species and Breeds']]],['Compliance',[['stateword','State-Required Wording'],['recarch','Records Archive']]],['Financial',[['svccats','Service Code Categories'],['salestax','Sales Tax'],['invcats','Inventory Categories'],['vendors','Vendors'],['production','Production Settings'],['thresholds','Thresholds'],['payopts','Payment Options'],['surcharge','Card Surcharge'],['armgmt','A/R Management']]],['Discounting',[['ptags','Patient Tags'],['ctags','Client Tags'],['promos','Promo Codes'],['disclimits','Discount Limits']]],['Integrations',[['integrations','Integrations']]],['About',[['about','About TriageIQ Vet']]]],
   clinic:[['Services',[['svc','Service Codes'],['bundles','Bundles'],['packages','Packages'],['rxbundles','Prescription Bundles'],['activities','Activities (No Charge)']]],['Scheduling',[['shifts','Appointment Calendar'],['staffsched','Staff Schedule']]],['Templates',[['tplmed','Medication Information'],['tplest','Estimates'],['tplsoap','SOAP'],['tpldis','Discharges'],['tplts','Treatment Sheets'],['tpltask','Tasks'],['tplform','Forms'],['tplcert','Certificates'],['tpllabel','Label Templates'],['shortcuts','Shortcuts'],['autofills','Autofills']]],['Inventory',[['__inv','Inventory Items']]],['Labs',[['orphans','Orphaned Lab Results']]],['Clinic Operations',[['clinictasks','Clinic Tasks'],['ar','Accounts Receivable'],['plans','Active Plans'],['autopays','Active Autopays'],['accounting','Accounting'],['bills','Clinic Bills and Overhead'],['donations','Donations'],['lockimg','Lock Screen Images'],['printers','Printers per Workstation'],['techprod','Technician Production']]],['Security and Communication',[['pin','PIN and Screen Lock'],['commfilter','Communication Filter'],['__trans','Transactional Inbox'],['__mass','Mass Communication']]],['Reports',[['__reports','Reports']]],['Goals',[['__goals','Goals']]]]};
 const T=(k,l,t,o)=>({k,l,t:t||'text',o});
 const logAudit=(put,data,user,action,record,why)=>{const c=(data.config||{}).auditlog||{};put('config','auditlog',{rows:[{at:new Date().toISOString(),by:user.short,action,record,why}].concat(c.rows||[]).slice(0,500)});};
@@ -11424,7 +11505,7 @@ const shMonD=d=>parseD(d).toLocaleDateString('en-US',{month:'short'})+' '+Number
 const shAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const shListTxt=ds=>shAnd(ds.map((d,i)=>i>0&&ds[i-1].slice(0,7)===d.slice(0,7)?String(Number(d.slice(8))):shMonD(d)));
 const shRangeTxt=ds=>{if(ds.length<2)return shListTxt(ds);const run=ds.every((d,i)=>!i||(parseD(d)-parseD(ds[i-1]))/864e5===1);if(!run)return shListTxt(ds);const a=ds[0],b=ds[ds.length-1];return shMonD(a)+'–'+(a.slice(0,7)===b.slice(0,7)?Number(b.slice(8)):shMonD(b));};
-const shExTxt=x=>shMonD(x.date)+' · '+(x.resource||'')+' · '+({times:'New times '+shSpanT(x.from,x.to),off:'Unavailable',block:'Block: '+(x.name||'Block')+' '+shSpanT(x.from,x.to),desig:'Designation: '+(x.name||'Designation')+' '+shSpanT(x.from,x.to),undesig:'Designation removed: '+(x.name||'All')}[x.kind]||x.kind)+(x.note?' ('+x.note+')':'');
+const shExTxt=x=>shMonD(x.date)+' · '+(x.resource||'')+' · '+({times:'New times '+shSpanT(x.from,x.to),off:'Unavailable',block:'Block: '+(x.name||'Block')+' '+shSpanT(x.from,x.to),desig:(x.quick?'Short-Notice Designation: ':'Designation: ')+(x.name||(x.kinds||[]).join(' / ')||'Designation')+' '+shSpanT(x.from,x.to),undesig:'Designation removed: '+(x.name||'All')}[x.kind]||x.kind)+(x.note?' ('+x.note+')':'');
 const shLab=(t,req)=>html`<span>${t}${req&&html`<span className="req">*</span>`}</span>`;
 const shErr=m=>m&&html`<span className="errt">${m}</span>`;
 function ShAddRes({have,onAdd,label,opts,ph,allLbl}){
@@ -11473,8 +11554,12 @@ function ShStartEnds({f,set,tried,E,req,hint}){return html`<div className="grid3
 /* rep (owner Dec 10, 7:19 AM): one occurrence of a repeat: Remove This Shift Only / Remove This and Following (onDel('one' | 'following')); otherwise Keep / Delete */
 /* item 40 (owner Dec 11, 7:05 AM): the Keep button had no colour of its own (.p14 .mini sets none), so where the browser's own button text colour is white it
    showed as an empty button. Every button here now sets its text and background colour and has an aria-label. */
-const SH_ASKB={color:'#13303D',background:'#fff'},SH_ASKR={color:'#C7322E',background:'#fff'};
-function ShDelAsk({ask,setAsk,q,label,onDel,rep}){return ask?html`<span className="row shdelask" style=${{gap:4,alignItems:'center',marginRight:'auto',flexWrap:'wrap'}}><b className="small">${q}</b><button type="button" className="mini shdelkeep" style=${SH_ASKB} aria-label="Keep" onClick=${()=>setAsk(false)}>Keep</button>${rep?html`<button type="button" className="mini shdelone" style=${SH_ASKR} aria-label="Remove This Shift Only" onClick=${()=>onDel('one')}>Remove This Shift Only</button><button type="button" className="mini shdelfol" style=${SH_ASKR} aria-label="Remove This and Following" onClick=${()=>onDel('following')}>Remove This and Following</button>`:html`<button type="button" className="mini shdeldel" style=${SH_ASKR} aria-label="Delete" onClick=${()=>onDel()}>Delete</button>`}</span>`:html`<${XDel} label=${label} onClick=${()=>setAsk(true)} style=${{marginRight:'auto'}}/>`;}
+/* owner Dec 14, 11:27 PM ("fix the delete button and keep and discard buttons"): the ✕ is a real button (.btn: the height of Cancel / Save, bordered, red ✕),
+   left in the footer; the question is normal text and Keep / Delete (or Remove This Shift Only / Remove This and Following) are full-size buttons, the
+   destructive ones filled red like "Delete this SOAP?". In a pop-up footer the question takes the footer's whole width while it is open (the other footer
+   buttons are hidden until Keep, as the pilot's other "Delete …?" footers do). Item 40 still holds: every button sets its own colours. */
+const SH_ASKB={color:'#13303D',background:'#fff'},SH_ASKR={color:'#fff',background:'#C7322E',borderColor:'#C7322E'},SH_ASKX={color:'#C7322E',background:'#fff'};
+function ShDelAsk({ask,setAsk,q,label,onDel,rep}){return ask?html`<span className="shdelask" role="group" aria-label=${q}><span className="shdelq">${q}</span><span className="shdelbtns"><button type="button" className="btn shdelkeep" style=${SH_ASKB} aria-label="Keep" onClick=${()=>setAsk(false)}>Keep</button>${rep?html`<button type="button" className="btn shdelone" style=${SH_ASKR} aria-label="Remove This Shift Only" onClick=${()=>onDel('one')}>Remove This Shift Only</button><button type="button" className="btn shdelfol" style=${SH_ASKR} aria-label="Remove This and Following" onClick=${()=>onDel('following')}>Remove This and Following</button>`:html`<button type="button" className="btn shdeldel" style=${SH_ASKR} aria-label="Delete" onClick=${()=>onDel()}>Delete</button>`}</span></span>`:html`<button type="button" className="btn shdelx" style=${SH_ASKX} aria-label=${label} title=${label} onClick=${()=>setAsk(true)}>✕</button>`;}
 /* Copy Schedule To… (owner Dec 9, 9:31 AM): one workflow on both calendars. Copy the schedule of one person (Staff Schedule) or resource (Appointment Calendar)
    for This Week, This Month, From–To or Their Repeating Pattern (or one shift: This Shift) to one or more others, adding to their schedule or replacing it in
    that range. The preview lists every change with the Staff Schedule alerts it would trigger; nothing is saved until Copy (Replace asks first).
@@ -11681,10 +11766,10 @@ function SetShifts({data,save,user,put,toast,go}){
       T.forEach(t=>dates.forEach(d=>{const a=schedFor(data,o.src,d),b=schedFor(data,t,d);const sh=a.conf?a.shifts:[];
         if(o.mode==='replace'){nx.filter(x=>x.date===d&&String(x.resource||'').trim()===t&&!x.quick).forEach(x=>out.push({who:t,date:d,what:shExTxt(x),act:'Remove'}));nx=nx.filter(x=>!(x.date===d&&String(x.resource||'').trim()===t&&!x.quick));
           if(a.conf&&!sh.length&&(b.conf?b.shifts.length:1)){nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'off'},meta));out.push({who:t,date:d,what:'Unavailable (as '+o.src+')',act:'Add'});}
-          b.desig.forEach(x=>{nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'undesig',name:x.name},meta));out.push({who:t,date:d,what:'Designation removed: '+x.name,act:'Remove'});});}
+          b.desig.filter(x=>!x.quick).forEach(x=>{nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'undesig',name:x.name},meta));out.push({who:t,date:d,what:'Designation removed: '+x.name,act:'Remove'});});}
         if(sh.length){const cur=o.mode==='replace'?[]:(b.conf?b.shifts:[]);const all=cur.concat(sh).slice().sort((p,q)=>p[0]-q[0]);const mg=[];all.forEach(s2=>{const l=mg[mg.length-1];if(l&&s2[0]<=l[1])l[1]=Math.max(l[1],s2[1]);else mg.push([s2[0],s2[1]]);});
           const grp=uid();mg.forEach(s2=>nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'times',from:s2[0],to:s2[1],grp},meta)));sh.forEach(s2=>out.push({who:t,date:d,what:'Shift '+shSpanT(s2[0],s2[1]),act:'Add',sp:s2,dbl:cur.some(c=>c[0]<s2[1]&&s2[0]<c[1])}));}
-        const dup=(L,x)=>o.mode!=='replace'&&L.some(y=>y.name===x.name&&y.from===x.from&&y.to===x.to);a.desig.filter(x=>!dup(b.desig,x)).forEach(x=>{nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'desig',name:x.name,from:x.from,to:x.to,kinds:x.kinds||[]},meta));out.push({who:t,date:d,what:'Designation: '+x.name+' '+shSpanT(x.from,x.to),act:'Add'});});
+        const dup=(L,x)=>o.mode!=='replace'&&L.some(y=>y.name===x.name&&y.from===x.from&&y.to===x.to);a.desig.filter(x=>!x.quick&&!dup(b.desig,x)).forEach(x=>{nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'desig',name:x.name,from:x.from,to:x.to,kinds:x.kinds||[]},meta));out.push({who:t,date:d,what:'Designation: '+x.name+' '+shSpanT(x.from,x.to),act:'Add'});});
         a.blocks.filter(x=>!x.all&&!x.quick&&!b.blocks.some(y=>y.name===x.name&&y.from===x.from&&y.to===x.to)).forEach(x=>{nx.push(Object.assign({id:uid(),date:d,resource:t,kind:'block',name:x.name,from:x.from,to:x.to},meta));out.push({who:t,date:d,what:'Block: '+x.name+' '+shSpanT(x.from,x.to),act:'Add'});});}));}
     /* Staff Schedule alerts for a resource who is a staff member */
     if(ssUse()){const S=ssGet(data),st=ssStaff(data);const dX=Object.assign({},data,{config:Object.assign({},data.config,{shifts:Object.assign({},(data.config||{}).shifts||{},{rows:nr,ex:nx})})});
@@ -11825,6 +11910,7 @@ function SetKinds({data,save,toast}){
       <p className="hint"><${Hq} up=${true} t="Calendar blocks, designation bands and dots all use this color. Forms listed here open automatically, ready for the signature pad, when the appointment is checked in. Forms are templates (Clinic settings › Templates › Forms), so the clinic can build its own with signature, initials and checkbox fields. Online booking is turned on, with its website link, in the Online Booking card further down this page."/></p></${SdxCard}>`}
     <${SetObt} data=${data} save=${save} toast=${toast}/>`;
 }
+/* owner Dec 15, 9:00 PM: the Online Booking QR is the real booking link (qrSvg); OBT_QR is the old placeholder, no longer shown */
 const OBT_QR='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="#fff"/>'+Array.from({length:64},(_,i)=>((i>>3)+(i&7))%2?'':'<rect x="'+(i&7)+'" y="'+(i>>3)+'" width="1" height="1" fill="#13303D"/>').join('')+'</svg>';
 function SetObt({data,save,toast}){
   const v=Object.assign({},SCHEMA.obt.def(),cfgGet(data,'obt').vals||{});
@@ -11832,13 +11918,13 @@ function SetObt({data,save,toast}){
   const [ed,setEd]=useState(null);const [ed2,setEd2]=useState(null);const [askNew,setAskNew]=useState(false);
   const put2=p=>save('obt',{vals:Object.assign({},v,p)});
   const copy=()=>{const no=()=>toast("Couldn't copy the link. Select it and copy it by hand.");try{navigator.clipboard.writeText(url).then(()=>toast('Link copied'),no);}catch(_){no();}};
-  const dl=()=>{try{const a=document.createElement('a');a.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(OBT_QR);a.download=slug+'-qr.svg';document.body.appendChild(a);a.click();a.remove();}catch(_){}};
+  const dl=()=>caSaveFile(slug+'-qr.svg',qrSvg(url,{size:512,label:'QR code for the booking link'}),'image/svg+xml').then(r=>{if(r===true)toast('QR downloaded');else if(r!=='declined')toast("The download didn't start");});
   const vw=(l,x)=>html`<div className="sdv"><span className="lb">${l}</span><span>${x}</span></div>`;
   return html`<div className=${'card box'+(ed?' editing':'')}><div className="bh"><h2 className="h2">Online Booking${ed?html` <span className="chip info">Editing</span>`:''}</h2><span className="row" style=${{gap:8,alignItems:'center'}}>${ed?html`<button className="btn sm" onClick=${()=>setEd(null)}>Cancel</button><button className="btn sm pri" onClick=${()=>{const s=sdxSlug(ed.slug);if(!s)return toast('Fill in Booking link.');const mx=Math.round(Number(ed.max));if(!(mx>0))return toast('Fill in Maximum Days Ahead.');put2({on:ed.on,slug:s,max:mx});setEd(null);}}>Save</button>`:html`<button className="btn sm" aria-label="Edit Online booking" onClick=${()=>setEd({on:!!v.on,slug,max:String(Number(v.max)||60)})}><${Raw} s=${IC_EDIT}/> Edit</button>`}</span></div>
       ${ed?html`<div className="grid2">${sdxF('Status',0,html`<select value=${ed.on?'On':'Off'} onChange=${e=>setEd(Object.assign({},ed,{on:e.target.value==='On'}))}><option>On</option><option>Off</option></select>`)}${sdxF('Booking link',1,html`<div className="row" style=${{gap:6,alignItems:'center',flexWrap:'nowrap'}}><code className="small">https://book.triageiq.com/</code><input value=${ed.slug} onChange=${e=>setEd(Object.assign({},ed,{slug:e.target.value}))}/></div>`)}${sdxF('Maximum Days Ahead',1,html`<input type="number" min="1" step="1" inputMode="numeric" value=${ed.max} onChange=${e=>setEd(Object.assign({},ed,{max:e.target.value}))}/>`)}</div>`:html`
       ${vw('Status',html`${v.on?html`<span className="chip ok">On</span>`:html`<span className="chip">Off</span>`} <button className="btn sm" onClick=${()=>put2({on:!v.on})}>${v.on?'Turn off':'Turn on'}</button> <${CpBtn} data=${data} items=${()=>{const {p,c}=cpSample(data);const k=clClinic(data);return [{label:'Booking Page',via:'Text',text:'Book with '+(k.name||'us')+' online: '+url,page:{kind:'booking',url,btn:'Book online'}},{label:'Booking Confirmation',via:'Text',text:(v.confirmMsg||'')+' '+p.name+' · '+parseD(addDays(today(),3)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · 10:00 AM'}];}}/>`)}
       ${vw('Booking link',html`<code className="lnk">${url}</code> <button className="btn sm" onClick=${copy}>Copy link</button> ${askNew?html`<b className="small">Make a new link? The old link stops working.</b> <button className="btn sm" onClick=${()=>setAskNew(false)}>Keep</button> <button className="btn sm pri" onClick=${()=>{put2({slug:sdxSlug(CFG.clinic.name)+'-'+Math.random().toString(36).slice(2,6)});setAskNew(false);toast('New booking link made');}}>New link</button>`:html`<button className="btn sm" onClick=${()=>setAskNew(true)}>New link</button>`}`)}
-      ${vw('QR code',html`<span className="qrb" role="img" aria-label="QR code for the booking link"></span> <button className="btn sm" onClick=${dl}>Download</button>`)}
+      ${vw('QR code',html`<span className="obtqr" data-url=${url} style=${{display:'inline-block',width:96,height:96,verticalAlign:'middle',border:'1px solid #E3DBCE',borderRadius:6,background:'#fff'}}><${Raw} s=${qrSvg(url,{size:96,label:'QR code for the booking link'})}/></span> <button className="btn sm" onClick=${dl}>Download</button>`)}
       ${vw('Maximum Days Ahead',(Number(v.max)||60)+' days · clinic-wide; every other online booking rule is set on each appointment kind')}`}</div>
     <div className=${'card box'+(ed2?' editing':'')}><div className="bh"><h2 className="h2">Messages Sent to the Client${ed2?html` <span className="chip info">Editing</span>`:''}</h2><span className="row" style=${{gap:8,alignItems:'center'}}>${ed2?html`<button className="btn sm" onClick=${()=>setEd2(null)}>Cancel</button><button className="btn sm pri" onClick=${()=>{put2(ed2);setEd2(null);}}>Save</button>`:html`<button className="btn sm" aria-label="Edit Messages sent to the client" onClick=${()=>setEd2({bookedMsg:v.bookedMsg||'',confirmMsg:v.confirmMsg||''})}><${Raw} s=${IC_EDIT}/> Edit</button>`}</span></div>
       ${ed2?sdxF('When booked',0,html`<${RTa} plain=${true} rows="2" value=${ed2.bookedMsg} onChange=${e=>setEd2(Object.assign({},ed2,{bookedMsg:e.target.value}))}></${RTa}>`):vw('When booked',v.bookedMsg?'"'+v.bookedMsg+'"':'')}
@@ -11891,7 +11977,7 @@ function SetResources({data,put,save,toast}){
 }
 
 /* S38 · User Groups and Permissions */
-const GRP_SECT=[['Calendar and Appointments',[['book','Book, move and cancel appointments'],['daynote','Write the calendar day note'],['shifts','Set shifts and designations'],['blocks','Add, edit and delete blocks'],['qblock','Add short-notice blocks on any column of the Appointment Calendar']]],
+const GRP_SECT=[['Calendar and Appointments',[['book','Book, move and cancel appointments'],['daynote','Write the calendar day note'],['shifts','Set shifts and designations'],['blocks','Add, edit and delete blocks'],['qblock','Add short-notice blocks on any column of the Appointment Calendar'],['qdesig','Add short-notice designations on any column of the Appointment Calendar']]],
   ['Patient Records and SOAP',[['technotes','Write medical notes (tech notes)'],['sign','Sign and lock SOAPs'],['unlock','Reopen locked SOAPs'],['delinv','Delete an unsigned SOAP, grooming or boarding record, or an unattached invoice with no payments (hidden)','A hard delete, for unsigned records only: the record is gone. Signed records can never be deleted. Its who, when and reason row stays in the audit log. Same hidden ⋯ More menu and same people.']]],
   ['Medications and Controlled Drugs',[['rx','Write prescriptions'],['rxother','Prescribe for other DVMs'],['fillrx','Fill and label prescriptions'],['ctlrecv','Receive controlled drugs'],['ctlverify','Verify controlled-drug receipt'],['ctlwitness','Witness controlled-drug waste'],['ctlwaste','Waste controlled drugs']]],
   ['Billing and Invoices',[['payments','Take and collect payments'],['refund','Refund by line'],['void','Void a payment (same day)'],['disc','Line and whole-invoice discounts'],['finance','Change finance charges'],['ar','Accounts Receivable and write-offs'],['price','Change service code prices']]],
@@ -11911,24 +11997,71 @@ const GRP_ALLK=GRP_SECT.flatMap(s=>s[1].map(p=>p[0]));
 const qbMgr=u=>!!u&&(u.id==='patel'||userGroups(u).some(g=>GRP_MG.includes(g)));
 const qbCan=(u,col)=>!!u&&!!col&&userCan(u,'qblock');
 const qbOverlap=(data,col,date,from,to)=>Object.values(data.appts||{}).filter(a=>a.resource===col&&a.date===date&&a.status!=='Cancelled'&&a.status!=='No show'&&toMin(a.time)<to&&toMin(a.time)+(Number(a.duration)||15)>from).sort((a,b)=>toMin(a.time)-toMin(b.time));
-function qbWrite(data,put,user,fn,act,rec,why){const cf=(data.config||{}).shifts||{};const c0=cfgGet(data,'shifts');const ex=fn((c0.ex||[]).slice());
-  put('config','shifts',Object.assign({},cf,{rows:c0.rows||[],ex,by:user.short,at:new Date().toISOString()}));logAudit(put,data,user,'Appointment Calendar: Short-notice block '+act,rec,why||'');}
+function qbWrite(data,put,user,fn,act,rec,why,what){const cf=(data.config||{}).shifts||{};const c0=cfgGet(data,'shifts');const ex=fn((c0.ex||[]).slice());
+  put('config','shifts',Object.assign({},cf,{rows:c0.rows||[],ex,by:user.short,at:new Date().toISOString()}));logAudit(put,data,user,'Appointment Calendar: '+(what||'Short-notice block')+' '+act,rec,why||'');}
 const QB_HQ="One day only: a Short-Notice Block covers this column on this day, for these times. It does not repeat and is never copied to other resources or days. Appointments already booked in this time are kept (a block doesn't cancel them).";
+/* owner Dec 14, 10:38 PM: Short-Notice Designations: hold D and click or drag an open time (qdesig, any column). One day only: a 'shifts' ex entry
+   {id, kind:'desig', date, resource, name, kinds, from, to, quick:true, by, at} (+ edBy / edAt), drawn like other designations; online booking offers the time
+   only to its kinds (clFits); never copied (planCal). */
+const QK_STALE=45000;
+const qdCan=(u,col)=>!!u&&!!col&&userCan(u,'qdesig');
+const qdTitle=d=>'Short-Notice Designation · '+d.name+' · '+tRange(d.from,d.to)+(d.by?' · added by '+d.by:'');
+const dsgTitle=d=>d.quick?qdTitle(d):d.one?'One-Day Designation · '+d.name+' · '+tRange(d.from,d.to)+(d.by?' · added by '+d.by:''):'Designation: '+d.name+', '+tRange(d.from,d.to)+'. '+RT_HINT;
+const QD_HQ="One day only: a Short-Notice Designation sets this time aside for the chosen appointment kinds on this column, on this day. It does not repeat and is never copied to other resources or days. Online booking offers this time only for those kinds; staff can still book anything here (they see a note). Appointments already booked are kept.";
+function qdWrite(data,put,user,fn,act,rec,why,what){const cf=(data.config||{}).shifts||{};const c0=cfgGet(data,'shifts');const ex=fn((c0.ex||[]).slice());
+  put('config','shifts',Object.assign({},cf,{rows:c0.rows||[],ex,by:user.short,at:new Date().toISOString()}));logAudit(put,data,user,'Appointment Calendar: '+(what||'Short-notice designation')+' '+act,rec,why||'');}
+/* owner Dec 14, 11:27 PM: the same pop-ups edit one-day blocks / designations that were not added short-notice (one:true): their own resource(s), "One-Day"
+   titles and audit, and a line saying where they came from. An entry for several columns (or All resources) changes for all of them, as it was added. */
+const ONE_HQ=k=>"One day only: this "+k+" is a one-off change for this date (added on Clinic Settings › Appointment Calendar, by Copy Schedule To…, or from a Staff Schedule time off). Changing or deleting it here changes this date only; routines are not changed.";
+const exSrc=(o,k)=>{if(!o)return '';const by=o.by?' by '+o.by:'';const at=o.at?' on '+shortDate(String(o.at).slice(0,10)):'';
+  if(o.quick)return 'Short-Notice '+k+' added'+by+at+'.';
+  if(o.note==='Time off')return 'Time Off from the Staff Schedule (an approved time-off request), added'+by+at+'. Changing it here does not change the request.';
+  if(o.copied)return 'Copied from '+o.copied+' with Copy Schedule To…'+by+at+'.';
+  return 'Added on Clinic Settings › Appointment Calendar (the day menu)'+by+at+'.';};
+const exMulti=o=>!!o&&(/^all\b/i.test(String(o.resource||'').trim())||String(o.resource||'').split(/[,;]/).filter(x=>x.trim()).length>1);
+function QDesigPop({data,put,user,toast,qd,onClose}){
+  const old=qd.xk?exFind(data,qd.xk):qd.id?((cfgGet(data,'shifts').ex||[]).find(x=>x.id===qd.id)):null;const one=!!old&&!old.quick;const ok0=old?exKey(old):null;
+  const [f,setF]=useState({from:qd.from,to:qd.to,name:old?old.name||'':'',kinds:old?(old.kinds||[]).slice():[]});const [tried,setTried]=useState(false);const [ask,setAsk]=useState(false);
+  const set=o=>setF(Object.assign({},f,o));const opts=[];for(let m=DAY_START;m<=DAY_END;m+=15)opts.push(m);
+  const nm=String(f.name||'').replace(/·/g,'-').trim();const E={kinds:!one&&!f.kinds.length?'Pick at least one appointment kind':'',name:one&&!nm?'Enter a name':'',to:f.to<=f.from?'The end time is before the start time':''};
+  const lbl=(n,k)=>n||(k||[]).join(' / ');const resTxt=one?old.resource||qd.col:qd.col;const rec=t=>resTxt+' · '+shortDate(qd.date)+' · '+t;
+  const T=one?'One-Day Designation':'Short-Notice Designation';const what=one?'One-day designation':null;const qdWrite_=(fn,act,r,why)=>qdWrite(data,put,user,fn,act,r,why,what);
+  const save=()=>{setTried(true);if(E.kinds||E.to||E.name)return;const at=new Date().toISOString();const ks=f.kinds.slice();
+    if(old){const was=[];if(lbl(old.name,old.kinds)!==lbl(nm,ks))was.push(lbl(old.name,old.kinds)+' → '+lbl(nm,ks));if((old.kinds||[]).join('|')!==ks.join('|'))was.push('kinds '+(old.kinds||[]).join(', ')+' → '+ks.join(', '));if(old.from!==f.from||old.to!==f.to)was.push('was '+tRange(old.from,old.to));
+      qdWrite_(ex=>ex.map(x=>exKey(x)===ok0?Object.assign({},x,{from:f.from,to:f.to,name:nm,kinds:ks,edBy:user.short,edAt:at}):x),'changed',rec(tRange(f.from,f.to)),was.join(' · ')||lbl(nm,ks));if(toast)toast(T+' saved');}
+    else{qdWrite(data,put,user,ex=>ex.concat({id:uid(),kind:'desig',date:qd.date,resource:qd.col,name:nm,kinds:ks,from:f.from,to:f.to,quick:true,by:user.short,at}),'added',rec(tRange(f.from,f.to)),lbl(nm,ks)+(nm?' · '+ks.join(', '):''));if(toast)toast('Short-Notice Designation added');}
+    onClose();};
+  const delIt=()=>{qdWrite_(ex=>ex.filter(x=>exKey(x)!==ok0),'deleted',rec(tRange(old.from,old.to)),lbl(old.name,old.kinds));if(toast)toast(T+' deleted');onClose();};
+  const ro=(l,v)=>html`<label className="field">${shLab(l)}<input readOnly aria-readonly="true" aria-label=${l} value=${v} style=${{background:'#F3EFE8'}}/></label>`;
+  return html`<${Pop} label=${T} title=${html`<h2 className="h2" style=${{margin:0}}>${T} <${Hq} t=${one?ONE_HQ('designation'):QD_HQ}/></h2>`} w=${560} onClose=${onClose} foot=${html`${old&&html`<${ShDelAsk} ask=${ask} setAsk=${setAsk} q="Delete this designation?" label=${'Delete '+T} onDel=${delIt}/>`}<button className="btn" onClick=${onClose}>Cancel</button><button className="btn pri qdsave" onClick=${save}>Save</button>`}>
+    <div className="qdpop" style=${{display:'flex',flexDirection:'column',gap:10}}>
+      ${old&&html`<p className="small qdsrc" style=${{margin:0}}>${exSrc(old,'Designation')}${one&&exMulti(old)?' It covers '+old.resource+': a change here changes it for all of them.':''}</p>`}
+      <div className="grid3" style=${{gridTemplateColumns:'1fr 1fr'}}>${ro('Resource',resTxt)}${ro('Date',shDateTxt(qd.date))}</div>
+      <div className="grid3" style=${{gridTemplateColumns:'1fr 1fr'}}>
+        <label className="field">${shLab('From',true)}<select aria-label="From" value=${f.from} onChange=${e=>set({from:Number(e.target.value)})}>${opts.slice(0,-1).map(m=>html`<option key=${m} value=${m}>${fmtTime(m)}</option>`)}</select></label>
+        <label className="field">${shLab('To',true)}<select aria-label="To" value=${f.to} onChange=${e=>set({to:Number(e.target.value)})}>${opts.slice(1).map(m=>html`<option key=${m} value=${m}>${fmtTime(m)}</option>`)}</select>${tried&&shErr(E.to)}</label></div>
+      <div className="field qdkinds">${shLab(one?'Appointment Kinds (Optional, Color from the First)':'Appointment Kinds (Color from the First)',!one)}<${ShKinds} list=${f.kinds} all=${shKindNames(data)} onChange=${l=>set({kinds:l})}/>${tried&&shErr(E.kinds)}</div>
+      <label className="field">${shLab(one?'Name':'Name (Optional)',one)}<input aria-label="Name" placeholder=${f.kinds.length?lbl('',f.kinds):'e.g. Surgery Only'} value=${f.name} onChange=${e=>set({name:e.target.value})}/>${tried&&shErr(E.name)}</label>
+      <p className="small" style=${{margin:0}}>Shown on the calendar as <b>${lbl(nm,f.kinds)||'…'}</b>.${one&&!f.kinds.length?'':html` Online booking offers this time only for ${f.kinds.length?f.kinds.join(', '):'the kinds picked'}.`}</p>
+    </div></${Pop}>`;
+}
 function QBlockPop({data,put,user,toast,qb,onClose}){
-  const old=qb.id?((cfgGet(data,'shifts').ex||[]).find(x=>x.id===qb.id)):null;
+  const old=qb.xk?exFind(data,qb.xk):qb.id?((cfgGet(data,'shifts').ex||[]).find(x=>x.id===qb.id)):null;const one=!!old&&!old.quick;const ok0=old?exKey(old):null;
   const [f,setF]=useState({from:qb.from,to:qb.to,name:old?old.name||'':''});const [tried,setTried]=useState(false);const [ask,setAsk]=useState(false);
   const set=o=>setF(Object.assign({},f,o));const opts=[];for(let m=DAY_START;m<=DAY_END;m+=15)opts.push(m);
   const nm=String(f.name||'').replace(/·/g,'-').trim();const E={name:!nm?'Enter a reason':'',to:f.to<=f.from?'The end time is before the start time':''};
-  const ov=qbOverlap(data,qb.col,qb.date,f.from,f.to);const rec=qb.col+' · '+shortDate(qb.date)+' · '+tRange(f.from,f.to);
+  const resTxt=one?old.resource||qb.col:qb.col;const T=one?'One-Day Block':'Short-Notice Block';const what=one?'One-day block':null;
+  const ov=one&&exMulti(old)?Object.values(data.appts||{}).filter(a=>shResHit(old,String(a.resource||''))&&a.date===qb.date&&a.status!=='Cancelled'&&a.status!=='No show'&&!a.deleted&&toMin(a.time)<f.to&&toMin(a.time)+(Number(a.duration)||15)>f.from).sort((a,b)=>toMin(a.time)-toMin(b.time)):qbOverlap(data,resTxt,qb.date,f.from,f.to);const rec=resTxt+' · '+shortDate(qb.date)+' · '+tRange(f.from,f.to);
   const save=()=>{setTried(true);if(E.name||E.to)return;const at=new Date().toISOString();
-    if(old){qbWrite(data,put,user,ex=>ex.map(x=>x.id===old.id?Object.assign({},x,{from:f.from,to:f.to,name:nm,edBy:user.short,edAt:at}):x),'changed',rec,(old.name!==nm?old.name+' → '+nm:nm)+(old.from!==f.from||old.to!==f.to?' · was '+tRange(old.from,old.to):''));if(toast)toast('Short-Notice Block saved');}
+    if(old){qbWrite(data,put,user,ex=>ex.map(x=>exKey(x)===ok0?Object.assign({},x,{from:f.from,to:f.to,name:nm,edBy:user.short,edAt:at}):x),'changed',rec,(old.name!==nm?old.name+' → '+nm:nm)+(old.from!==f.from||old.to!==f.to?' · was '+tRange(old.from,old.to):''),what);if(toast)toast(T+' saved');}
     else{qbWrite(data,put,user,ex=>ex.concat({id:uid(),kind:'block',date:qb.date,resource:qb.col,name:nm,from:f.from,to:f.to,quick:true,by:user.short,at}),'added',rec,nm+(ov.length?' · '+ov.length+' appointment'+(ov.length>1?'s':'')+' kept':''));if(toast)toast('Short-Notice Block added');}
     onClose();};
-  const delIt=()=>{qbWrite(data,put,user,ex=>ex.filter(x=>x.id!==old.id),'deleted',qb.col+' · '+shortDate(qb.date)+' · '+tRange(old.from,old.to),old.name||'');if(toast)toast('Short-Notice Block deleted');onClose();};
+  const delIt=()=>{qbWrite(data,put,user,ex=>ex.filter(x=>exKey(x)!==ok0),'deleted',resTxt+' · '+shortDate(qb.date)+' · '+tRange(old.from,old.to),old.name||'',what);if(toast)toast(T+' deleted');onClose();};
   const ro=(l,v)=>html`<label className="field">${shLab(l)}<input readOnly aria-readonly="true" aria-label=${l} value=${v} style=${{background:'#F3EFE8'}}/></label>`;
-  return html`<${Pop} label="Short-Notice Block" title=${html`<h2 className="h2" style=${{margin:0}}>Short-Notice Block <${Hq} t=${QB_HQ}/></h2>`} w=${520} onClose=${onClose} foot=${html`${old&&html`<${ShDelAsk} ask=${ask} setAsk=${setAsk} q="Delete this block?" label="Delete Short-Notice Block" onDel=${delIt}/>`}<button className="btn" onClick=${onClose}>Cancel</button><button className="btn pri qbsave" onClick=${save}>${ov.length?'Save Anyway':'Save'}</button>`}>
+  return html`<${Pop} label=${T} title=${html`<h2 className="h2" style=${{margin:0}}>${T} <${Hq} t=${one?ONE_HQ('block'):QB_HQ}/></h2>`} w=${520} onClose=${onClose} foot=${html`${old&&html`<${ShDelAsk} ask=${ask} setAsk=${setAsk} q="Delete this block?" label=${'Delete '+T} onDel=${delIt}/>`}<button className="btn" onClick=${onClose}>Cancel</button><button className="btn pri qbsave" onClick=${save}>${ov.length?'Save Anyway':'Save'}</button>`}>
     <div className="qbpop" style=${{display:'flex',flexDirection:'column',gap:10}}>
-      <div className="grid3" style=${{gridTemplateColumns:'1fr 1fr'}}>${ro('Resource',qb.col)}${ro('Date',shDateTxt(qb.date))}</div>
+      ${old&&html`<p className="small qbsrc" style=${{margin:0}}>${exSrc(old,'Block')}${one&&exMulti(old)?' It covers '+old.resource+': a change here changes it for all of them.':''}</p>`}
+      <div className="grid3" style=${{gridTemplateColumns:'1fr 1fr'}}>${ro('Resource',resTxt)}${ro('Date',shDateTxt(qb.date))}</div>
       <div className="grid3" style=${{gridTemplateColumns:'1fr 1fr'}}>
         <label className="field">${shLab('From',true)}<select aria-label="From" value=${f.from} onChange=${e=>set({from:Number(e.target.value)})}>${opts.slice(0,-1).map(m=>html`<option key=${m} value=${m}>${fmtTime(m)}</option>`)}</select></label>
         <label className="field">${shLab('To',true)}<select aria-label="To" value=${f.to} onChange=${e=>set({to:Number(e.target.value)})}>${opts.slice(1).map(m=>html`<option key=${m} value=${m}>${fmtTime(m)}</option>`)}</select>${tried&&shErr(E.to)}</label></div>
@@ -12936,6 +13069,7 @@ function SettingsPage({area,page,sub,data,put,del,go,user,toast}){
   else if(page==='techprod')body=html`<${SetTechProd} data=${data} save=${save} user=${user}/>`;
   else if(page==='staffset')body=html`<${SsAdmin} data=${data} put=${put} user=${user} toast=${toast}/>`;
   else if(page==='features')body=html`<${FeaturesPage} data=${data} put=${put} user=${user} toast=${toast} go=${go}/>`;
+  else if(page==='clinicapp')body=html`<${CaAdmin} data=${data} put=${put} user=${user} toast=${toast} go=${go}/>`;
   else if(page==='staffsched')body=ssUse()?html`<${StaffSched} data=${data} put=${put} user=${user} toast=${toast} go=${go}/>`:html`<div className="card">Staff Schedule is turned off.</div>`;
   else if(sc.custom==='tplsoap')body=html`<${SetSoapTpls} data=${data} save=${save}/>`;
   else if(sc.custom==='tpldis')body=html`<${SetDischarges} data=${data} save=${save} sub=${sub} go=${go} user=${user}/>`;
@@ -15921,7 +16055,7 @@ function WaitlistPanel({data,put,user,toast,onClose,onBook,onGrab,dragId}){
 /* ---------- 18.x Clinic App (A03, A07, A08, A17-A20, A25-A28): the staff app for tablets and phones, shown in a phone (390) or tablet (1180) frame. It reuses the desktop records and components (TreatmentSheet and MonitorSheet through SheetPage, inventory actions, SOAP data, whiteboard data, the lock screen PIN hash) ---------- */
 const CA_DEV={phone:[390,844],tablet:[1180,820]};
 let caResume=null;
-const CA_NAMES={home:'Home',cal:'Calendar',wb:'Whiteboard',soaps:'Open SOAPs',soap:'SOAP',sheet:'Treatment Sheets',inv:'Inventory',rec:'Record',appt:'Appointment'};
+const CA_NAMES={dev:'This Device',home:'Home',cal:'Calendar',wb:'Whiteboard',soaps:'Open SOAPs',soap:'SOAP',sheet:'Treatment Sheets',inv:'Inventory',rec:'Record',appt:'Appointment'};
 const caLast=c=>String((c&&c.name)||'').split(' ').slice(-1)[0];
 const caIni=u=>String((u&&u.name)||'').replace('Dr. ','').split(' ').map(x=>x[0]).join('').slice(0,2);
 const caWhy=p=>(p.alerts||[]).map(x=>'Patient alert: '+x).concat((p.tags||[]).filter(t=>tagCrit(t)).map(t=>'Patient tag: '+t));
@@ -16122,7 +16256,7 @@ function CaHz({p}){const w=caWhy(p||{});if(!w.length)return '';return html`<svg 
 const CaHomeB=({bk})=>bk&&bk.home?html`<button className="ca-home" aria-label="Home" title="Home" onClick=${bk.home}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 10v11h14V10"></path><path d="M10 21v-6h4v6"></path></svg></button>`:null;
 const CaBackB=({bk})=>bk&&bk.label?html`<button className="ca-back" onClick=${bk.on}>${bk.label}</button>`:null;
 function CaHd({title,bk,user,right,main}){return html`<div className=${'ca-hd'+(bk?' sub':'')}><${CaHomeB} bk=${bk}/><${CaBackB} bk=${bk}/><b className="ca-ttl">${title}</b><span className="ca-hr">${right||''}<span className="ca-av" aria-label=${'Signed in as '+user.name} title=${user.name}>${caIni(user)}</span></span></div>`;}
-function ClinicApp({data,put,del,go,user,toast,pickUser,openCheckout,startVisit,start,dev0,full,direct,vw}){
+function ClinicApp({data,put,del,go,user,toast,pickUser,openCheckout,startVisit,start,dev0,full,direct,vw,enrol,setup}){
   const [devPick,setDev]=useState(()=>{if(dev0)return dev0;if(caResume)return caResume.dev;try{return localStorage.getItem('tiq-ca-dev2')||'tablet';}catch(e){return 'tablet';}});
   const dev=full?(vw<768?'phone':'tablet'):devPick;
   /* opening the app (tablet woke up, page reloaded, app reopened) goes back to the screen this device was on, after the PIN (owner Dec 2, 6:34 PM); kept on the device in localStorage tiq-ca-stack */
@@ -16142,31 +16276,52 @@ function ClinicApp({data,put,del,go,user,toast,pickUser,openCheckout,startVisit,
     if(v.name==='whiteboard')return featOn(null,'whiteboard')?push({name:'wb'}):swap({name:'cal'});if(v.name==='calendar')return swap({name:'cal'});if((v.name==='stay'||v.name==='groom')&&v.id)return push({name:'rec',kind:v.name,id:v.id});leave();go(v);};
   const cf=lockEff(data);const idle=lockMin(cf.idle);const mineSet=!!profOf(data,user).pinHash;const ready=Object.keys(data.config||{}).length>0;
   const [locked,setLocked]=useState(false);const opened=useRef(false);const frame=useRef(null);
-  useEffect(()=>{if(!ready||opened.current)return;opened.current=true;if((cf.close!==false&&mineSet)||(direct&&USERS.some(u=>profOf(data,u).pinHash)))setLocked(true);},[ready]);
-  useEffect(()=>{const el=frame.current;if(!idle||locked||!mineSet||!el||!el.addEventListener)return;let t;const reset=()=>{clearTimeout(t);t=setTimeout(()=>setLocked(true),idle*60000);};const evs=['pointerdown','pointermove','keydown','touchstart','wheel','scroll'];evs.forEach(n=>el.addEventListener(n,reset,true));reset();return()=>{clearTimeout(t);evs.forEach(n=>el.removeEventListener(n,reset,true));};},[idle,locked,mineSet]);
+  /* owner Dec 15: a device opened directly (#clinicapp), or Set Up a Device on Admin › Clinic App, is enrolled: set up once with the clinic code and a sign-in, then the PIN lock (see caSignIn) */
+  const [dv,setDv]=useState(()=>enrol&&!setup?caDevGet():null);const setDvAll=o=>{caDevSet(o);setDv(o);};
+  const [waited,setWaited]=useState(false);useEffect(()=>{if(!enrol)return;const t=setTimeout(()=>setWaited(true),3000);return()=>clearTimeout(t);},[]);
+  const preview=!!setup&&!direct;const fresh=useRef(null);const caC=caCfg(data);const devRec=enrol&&dv?caDevs(data).find(d=>d.id===dv.deviceId):null;
+  let gate=null;
+  if(enrol){if(!(ready||waited))gate={wait:true};else if(!featOn(data,'clinicapp'))gate={off:true};
+    else if(!dv||dv.clinicId!==caC.cid||(!devRec&&fresh.current!==dv.deviceId)||(devRec&&devRec.removed))gate={start:'code',why:dv&&dv.clinicId===caC.cid?'removed':null};
+    else if(caC.outAt&&(!dv.inAt||dv.inAt<caC.outAt))gate={start:'code',why:'off',again:true};
+    else if(dv.out||!dv.inAt)gate={start:'signin',why:'pins'};}
+  const canLock=enrol?!!(dv&&dv.pinLock&&!gate):mineSet;
+  const caDone=r=>{if(r&&r.preview){toast('Preview finished: nothing was saved');go({name:'settings',area:'admin',page:'clinicapp'});return;}opened.current=true;setLocked(false);
+    if(r&&r.setup){fresh.current=r.setup.deviceId;setDvAll(r.setup);if(pickUser)pickUser(r.setup.userId);setStack([{name:'home'}]);toast('This device is set up');}
+    else if(r&&r.resign){const nd=Object.assign({},dv,{out:false,bad:0,inAt:new Date().toISOString(),userId:r.user.id,email:r.user.email});setDvAll(nd);if(pickUser)pickUser(r.user.id);caTouch(data,put,dv.deviceId,true);
+      caAudit(put,data,r.user.short,'Clinic App: Signed back in',dv.name+' · '+caTypeL(dv.type),gate&&gate.why==='pins'?'After 5 wrong PINs':'After the Clinic App was turned off');toast('Signed in');}};
+  const onBad=()=>{if(!enrol||!dv)return;const n=(dv.bad||0)+1;if(n>=CA_PINS){setDvAll(Object.assign({},dv,{bad:0,out:true}));setLocked(false);caAudit(put,data,dv.name||'Clinic App','Clinic App: Signed out after 5 wrong PINs',dv.name+' · '+caTypeL(dv.type),'Any staff member can sign back in with their email and password');}else setDvAll(Object.assign({},dv,{bad:n}));};
+  const onGood=()=>{if(!enrol||!dv)return;if(dv.bad)setDvAll(Object.assign({},dv,{bad:0}));caTouch(data,put,dv.deviceId);};
+  useEffect(()=>{if(!enrol||opened.current||gate||!dv)return;opened.current=true;if(dv.pinLock)setLocked(true);else{if(dv.userId&&dv.userId!==user.id&&pickUser)pickUser(dv.userId);caTouch(data,put,dv.deviceId);}},[enrol,!!gate,ready,waited]);
+  useEffect(()=>{if(enrol||!ready||opened.current)return;opened.current=true;if((cf.close!==false&&mineSet)||(direct&&USERS.some(u=>profOf(data,u).pinHash)))setLocked(true);},[ready]);
+  useEffect(()=>{const el=frame.current;if(!idle||locked||!canLock||!el||!el.addEventListener)return;let t;const reset=()=>{clearTimeout(t);t=setTimeout(()=>setLocked(true),idle*60000);};const evs=['pointerdown','pointermove','keydown','touchstart','wheel','scroll'];evs.forEach(n=>el.addEventListener(n,reset,true));reset();return()=>{clearTimeout(t);evs.forEach(n=>el.removeEventListener(n,reset,true));};},[idle,locked,canLock]);
   const [W,H]=CA_DEV[dev]||CA_DEV.phone;
   const prev=stack.length>1?stack[stack.length-2]:null;const goHome=()=>setStack([{name:'home'}]);const bk=scr.name==='home'?null:{label:prev&&prev.name!=='home'?'‹ '+(CA_NAMES[prev.name]||'Back'):'',on:back,home:goHome};
   const P={data,put,del,user,toast,go:appGo,push,swap,dev,startSoap:a=>startVisit&&startVisit(a,false,appGo),openCheckout:id=>{leave();openCheckout(id);},bk};
-  const lockBtn=mineSet&&html`<button className="ca-lockb" aria-label="Lock the app" onClick=${()=>setLocked(true)}><${Raw} s=${CA_IC.lock}/>Lock</button>`;
+  const lockBtn=canLock&&html`<button className="ca-lockb" aria-label="Lock the app" onClick=${()=>setLocked(true)}><${Raw} s=${CA_IC.lock}/>Lock</button>`;
+  const devBtn=enrol&&dv&&!gate&&html`<button className="ca-devb" aria-label="This Device" title="This Device" onClick=${()=>push({name:'dev'})}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10.5 18h3"></path></svg></button>`;
   const E=(C,x)=>React.createElement(C,Object.assign({},P,x||{}));
-  const body=scr.name==='cal'?E(CaCal):scr.name==='wb'?E(CaWb):scr.name==='soaps'?E(CaSoaps):scr.name==='rec'?E(CaRec,{key:scr.kind+scr.id,scr}):scr.name==='appt'?E(CaAppt,{key:scr.id,id:scr.id}):scr.name==='soap'?E(CaSoap,{key:scr.id,id:scr.id}):scr.name==='sheet'?E(CaSheet,{key:scr.id||(scr.patientId+scr.kind),scr}):scr.name==='inv'?E(CaInv):E(CaHome,{lockBtn});
-  return html`<main className=${'main ca-host'+(full?' ca-fullh':'')}><style>${CA_CSS}</style>
-    ${!(direct&&vw<=1200)&&html`<div className="between ca-bar"><button className="bkb" onClick=${()=>go({name:'calendar'})}>‹ Desktop</button><h1 className="h1" style=${{margin:0}}>Clinic App</h1>
+  const body=scr.name==='cal'?E(CaCal):scr.name==='wb'?E(CaWb):scr.name==='soaps'?E(CaSoaps):scr.name==='rec'?E(CaRec,{key:scr.kind+scr.id,scr}):scr.name==='appt'?E(CaAppt,{key:scr.id,id:scr.id}):scr.name==='soap'?E(CaSoap,{key:scr.id,id:scr.id}):scr.name==='sheet'?E(CaSheet,{key:scr.id||(scr.patientId+scr.kind),scr}):scr.name==='inv'?E(CaInv):scr.name==='dev'&&enrol&&dv?E(CaDevScr,{dv,setDvAll}):E(CaHome,{lockBtn,devBtn});
+  const ck0=clClinic(data);
+  const gbody=!gate?null:gate.wait?html`<div className="cas"></div>`:gate.off?html`<div className="cas" data-st="off"><div className="cas-card"><h1>Clinic App Is Turned Off</h1><p className="cas-p">${ck0.name||'Your clinic'} has turned off the Clinic App, so this device is signed out. Please contact your hospital administrator.</p></div></div>`
+    :html`<${CaSetup} key=${gate.start+(gate.why||'')} data=${data} put=${put} dev=${dev} start=${gate.start} why=${gate.why} again=${!!gate.again} preview=${preview} onDone=${caDone} pickUser=${pickUser} toast=${toast}/>`;
+  return html`<main className=${'main ca-host'+(full?' ca-fullh':'')}><style>${CA_CSS+CAS_CSS}</style>
+    ${!(direct&&vw<=1200)&&html`<div className="between ca-bar">${!(direct&&gate)&&html`<button className="bkb" onClick=${()=>go({name:'calendar'})}>‹ Desktop</button>`}<h1 className="h1" style=${{margin:0}}>Clinic App</h1>${preview&&html`<span className="chip warn capvw">Preview · Not Saved as a Device <${Hq} t="Set Up a Device shows the setup screens the way a new tablet or phone sees them. Nothing is saved: no device is added to the list, this computer is not set up as a device, and a PIN typed here is not kept. Finishing goes back to Admin › Clinic App."/></span>`}
       ${!full&&html`<div className="ca-seg" role="tablist" aria-label="Device">${[['tablet','Tablet'],['phone','Phone']].map(([k,l])=>html`<button key=${k} role="tab" aria-selected=${dev===k} className=${dev===k?'on':''} onClick=${()=>{setDev(k);try{localStorage.setItem('tiq-ca-dev2',k);}catch(e){}}}>${l}</button>`)}</div>`}
       <${Hq} t="The staff app for tablets and phones. It opens on a tablet held sideways (landscape, 1180 × 820); Phone shows it at phone size (390 wide). It works on the same records as the desktop."/></div>`}
     <div className="ca-stage"><div ref=${frame} className=${'ca-frame ca-'+dev+(full?' ca-full':'')} style=${full?null:{width:W,height:H}}>
-      ${body}
-      ${locked&&(mineSet||direct)&&html`<${CaLock} data=${data} user=${user} pickUser=${pickUser} toast=${toast} onUnlock=${()=>setLocked(false)}/>`}
+      ${gbody||body}
+      ${locked&&!gate&&(enrol?canLock:(mineSet||direct))&&html`<${CaLock} data=${data} user=${user} pickUser=${pickUser} toast=${toast} onUnlock=${()=>setLocked(false)} onBad=${enrol?onBad:null} onGood=${enrol?onGood:null} tries=${enrol&&dv?CA_PINS-(dv.bad||0):null}/>`}
     </div></div></main>`;
 }
-function CaHome({data,user,push,lockBtn,dev}){
+function CaHome({data,user,push,lockBtn,devBtn,dev}){
   /* tablet: the rest of today's appointments beside the open SOAPs, filling the screen (owner Dec 2, 6:47 PM); phone keeps the next 6 */
   const two=dev==='tablet';
   const n=clinicNow();const nowM=n.getHours()*60+n.getMinutes();
   const next=Object.values(data.appts||{}).filter(a=>a.date===today()&&a.time&&!a.pickOnly&&!['Cancelled','No show','Checked out','In exam','Ready to go','Needs review'].includes(a.status)&&toMin(a.time)>=nowM-30).sort((a,b)=>a.time.localeCompare(b.time)).slice(0,two?999:6);
   const soaps=two?Object.values(data.visits||{}).filter(caOpenVisit).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)):[];
   const tile=(k,l,sub,go2)=>html`<button key=${k} className="ca-tile" onClick=${go2}><${Raw} s=${CA_IC[k]}/>${l}${sub&&html`<span>${sub}</span>`}</button>`;
-  return html`<div className="ca-scr"><div className="ca-stk"><${CaHd} title="TriageIQ Vet · Staff" user=${user} right=${lockBtn}/></div>
+  return html`<div className="ca-scr"><div className="ca-stk"><${CaHd} title="TriageIQ Vet · Staff" user=${user} right=${html`${devBtn||''}${lockBtn||''}`}/></div>
     <div className="ca-body"><div className="ca-tiles">${tile('cal','Calendar','View only',()=>push({name:'cal'}))}${featOn(data,'whiteboard')&&tile('wb','Whiteboard','',()=>push({name:'wb'}))}${tile('soap','Open SOAPs','',()=>push({name:'soaps'}))}${tile('inv','Inventory','',()=>push({name:'inv'}))}</div>
       <div className=${two?'ca-home2':''}><div className="ca-card"><h2 className="ca-h2">${two?'Rest of Today'+(next.length?' · '+next.length:''):'Next Up'}</h2>
         ${next.map(a=>{const p=data.patients[a.patientId]||{},c=data.clients[a.clientId||p.clientId]||{};return html`<div key=${a.id} className="ca-next" role="button" tabIndex="0" style=${{cursor:'pointer'}} onClick=${()=>push(isGroomAppt(a)?{name:'rec',kind:'groom',id:a.id}:{name:'appt',id:a.id})}><b>${fmtTime(toMin(a.time)).replace(/ [AP]M$/,'')}</b>${' · '+(p.name||'')+' '+caLast(c)}<${CaHz} p=${p}/>${pB(data,p.id,1)}${' · '+(a.resource||'')}</div>`;})}
@@ -16480,15 +16635,340 @@ function CaRec({scr,data,put,del,user,toast,bk}){
       <div className="ca-card"><h2 className="h2">Recent Messages</h2>${msgs.map(m=>html`<div key=${m.id} className="small" style=${{padding:'4px 0',borderBottom:'1px solid #EFE9DF'}}><b>${m.kind}${m.dir==='in'?' from client':''}</b> · ${Rt(m.text)}</div>`)}${!msgs.length&&html`<span className="small">None yet</span>`}</div>
     </div></div>`;
 }
-function CaLock({data,user,pickUser,toast,onUnlock}){
+/* ---------- Clinic App setup and sign-in (owner Dec 15, 6:15–6:22 PM) ----------
+   The Clinic App is a Features in Use switch (clinicapp, on unless turned off). One clinic code and one QR for the whole clinic
+   (config 'clinicapp': {cid, code, codeAt, codeBy, client, outAt}); code = 8 characters from CA_ABC (no 0/O, 1/I/L), shown as K7QM-4XPA.
+   A tablet or phone opened directly (#clinicapp) is set up once: Screen 1 the clinic code or the clinic QR (no list of clinics, 5 wrong codes
+   pause entry on that device for 5 minutes), Screen 2 email and password (caSignIn, the one sign-in hook), then Shared Clinic Device or
+   My Own Phone and a device name, Screen 3 the PIN lock (always on for a shared device, optional on a personal phone).
+   Each device is one config doc cadev_<id> {kind:'cadev', name, type, by, byId, email, at, last, removed, removedAt, removedBy}, so devices never
+   overwrite each other; this device's own state is in localStorage tiq-ca-device {clinicId, deviceId, name, type, userId, email, inAt, pinLock,
+   out, bad, clinics}. 5 wrong PINs in a row sign the device out (out:true): any active staff member's email and password sign it back in.
+   Turning the feature off stamps outAt: every device signed in before it is signed out (the list is kept). Admin › Users › Clinic App (anyone
+   with Admin Settings) shows the code, QR, devices (red ✕ removes one at once) and the Client App QR flyer (its own link id, never the staff code).
+   The desktop preview (avatar menu › Open Clinic App) is the desktop user's and never asks for setup; Set Up a Device on Admin › Clinic App opens
+   the setup in the preview frame. */
+/* QR code (byte mode, error correction M, versions 1–10), written for the pilot (no outside code, works offline), after ISO/IEC 18004.
+   qrMake(text) → {n, m} (m[y][x] true = dark); qrSvg(text,o) → an SVG string with the 4-module quiet zone */
+const qrMake=text=>{
+  const bytes=Array.from(new TextEncoder().encode(String(text)));
+  const ECB=[0,10,16,26,18,24,16,18,22,22,26],NB=[0,1,1,1,2,2,4,4,4,5,5];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36;}return r;};
+  const cap=v=>Math.floor(raw(v)/8)-ECB[v]*NB[v];
+  let ver=1;while(ver<=10&&4+(ver<10?8:16)+bytes.length*8>cap(ver)*8)ver++;
+  if(ver>10)throw new Error('QR: text too long');
+  const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1);};
+  put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+  const dc=cap(ver);put(0,Math.min(4,dc*8-bits.length));put(0,(8-bits.length%8)%8);
+  for(let p=0xEC;bits.length<dc*8;p^=0xEC^0x11)put(p,8);
+  const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z;};
+  const deg=ECB[ver];const dv=new Array(deg).fill(0);dv[deg-1]=1;let root=1;
+  for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){dv[j]=mul(dv[j],root);if(j+1<deg)dv[j]^=dv[j+1];}root=mul(root,2);}
+  const rem=d=>{const r=new Array(deg).fill(0);d.forEach(b=>{const f=b^r.shift();r.push(0);dv.forEach((c,i)=>{r[i]^=mul(c,f);});});return r;};
+  const nb=NB[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb);const blocks=[];
+  for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-deg+(i<ns?0:1));k+=d.length;const e=rem(d);if(i<ns)d.push(0);blocks.push(d.concat(e));}
+  const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-deg||j>=ns)cw.push(b[i]);});
+  const n=ver*4+17;const M=[],F=[];for(let y=0;y<n;y++){M.push(new Array(n).fill(false));F.push(new Array(n).fill(false));}
+  const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true;};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=n||y>=n)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4);}};
+  finder(3,3);finder(n-4,3);finder(3,n-4);
+  if(ver>1){const na=Math.floor(ver/7)+2;const st=Math.ceil((ver*4+4)/(na*2-2))*2;const pos=[6];for(let p=n-7;pos.length<na;p-=st)pos.splice(1,0,p);
+    pos.forEach((a,i)=>pos.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}));}
+  const fmt=mask=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;const g=i=>((b>>>i)&1)===1;
+    for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+    for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true);};
+  fmt(0);
+  if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const d=((b>>>i)&1)===1;const a=n-11+i%3,c=Math.floor(i/3);set(a,c,d);set(c,a,d);}}
+  let i=0;for(let right=n-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<n;v++)for(let j=0;j<2;j++){const x=right-j;const up=((right+1)&2)===0;const y=up?n-1-v:v;if(!F[y][x]&&i<cw.length*8){M[y][x]=((cw[i>>>3]>>>(7-(i&7)))&1)===1;i++;}}}
+  const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const apply=k=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MK[k](x,y))M[y][x]=!M[y][x];};
+  const score=()=>{let s=0;const line=get=>{let run=1,prev=get(0);for(let k=1;k<n;k++){const c=get(k);if(c===prev){run++;if(run===5)s+=3;else if(run>5)s++;}else{run=1;prev=c;}}
+      const str=Array.from({length:n},(_,k)=>get(k)?'1':'0').join('');['10111010000','00001011101'].forEach(p=>{let at=str.indexOf(p);while(at>=0){s+=40;at=str.indexOf(p,at+1);}});};
+    for(let y=0;y<n;y++)line(k=>M[y][k]);for(let x=0;x<n;x++)line(k=>M[k][x]);
+    let dark=0;for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(M[y][x])dark++;if(x<n-1&&y<n-1&&M[y][x]===M[y][x+1]&&M[y][x]===M[y+1][x]&&M[y][x]===M[y+1][x+1])s+=3;}
+    return s+10*Math.floor(Math.abs(dark*20/(n*n)-10));};
+  let best=0,bs=Infinity;for(let k=0;k<8;k++){apply(k);fmt(k);const s=score();if(s<bs){bs=s;best=k;}apply(k);}
+  apply(best);fmt(best);return {n,m:M,ver};};
+const qrSvg=(text,o)=>{o=o||{};const q=qrMake(text);const z=4,w=q.n+2*z;let d='';q.m.forEach((r,y)=>r.forEach((v,x)=>{if(v)d+='M'+(x+z)+' '+(y+z)+'h1v1h-1z';}));
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+w+'"'+(o.size?' width="'+o.size+'" height="'+o.size+'"':'')+' shape-rendering="crispEdges" role="img" aria-label="'+String(o.label||'QR code').replace(/[<>&"]/g,'')+'"><rect width="'+w+'" height="'+w+'" fill="'+(o.bg||'#fff')+'"/><path d="'+d+'" fill="'+(o.fg||'#000')+'"/></svg>';};
+window.__qrT={make:qrMake,svg:qrSvg};
+const CA_ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ',CA_ID='abcdefghjkmnpqrstuvwxyz23456789';
+const caRand=(n,abc)=>{const a=new Uint32Array(n);try{crypto.getRandomValues(a);}catch(e){for(let i=0;i<n;i++)a[i]=Math.floor(Math.random()*4294967296);}let s='';for(let i=0;i<n;i++)s+=abc[a[i]%abc.length];return s;};
+const caNewCode=()=>caRand(8,CA_ABC);
+const caCodeShow=c=>c?String(c).slice(0,4)+'-'+String(c).slice(4):'';
+const caNorm=s=>String(s||'').toUpperCase().replace(/[\s\-–—]/g,'');
+const caCfg=data=>((data&&data.config)||{}).clinicapp||{};
+/* links in the QR codes: the staff QR opens the Clinic App with the code filled in; the client QR opens this clinic's Client App by its own link id
+   (never the staff code). The testbox / live build can set TBX.appBase to its own address. */
+const CA_BASE='https://app.triageiq.com/';
+const caBase=()=>{try{if(window.TBX&&window.TBX.appBase)return String(window.TBX.appBase);}catch(e){}return CA_BASE;};
+const caStaffLink=c=>caBase()+'?clinic-app='+caCodeShow(c);
+const caClientLink=k=>caBase()+'?client-app='+k;
+const caUrlCode=()=>{try{const m=/clinic-?app=([A-Za-z0-9-]{4,12})/i.exec(String(location.search||'')+String(location.hash||''));return m?caCodeShow(caNorm(m[1])):'';}catch(e){return '';}};
+const caEnsure=(data,put,user)=>{const c=caCfg(data);if(c.code&&c.client&&c.cid)return c;const n=Object.assign({},c,{cid:c.cid||'c'+caRand(10,CA_ID),code:c.code||caNewCode(),client:c.client||caRand(12,CA_ID),codeAt:c.codeAt||new Date().toISOString(),codeBy:c.codeBy||(user&&user.short)||''});put('config','clinicapp',n);return n;};
+const caDevs=data=>Object.entries((data&&data.config)||{}).filter(([k,v])=>/^cadev_/.test(k)&&v&&v.kind==='cadev').map(([k,v])=>Object.assign({},v,{id:k.slice(6)}));
+const caTm=x=>x?new Date(x).toLocaleString('en-US',tzOpt({month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})):'—';
+const caTypeL=t=>t==='personal'?'Personal':'Shared';
+const caAudit=(put,data,by,action,record,why)=>{const c=(data.config||{}).auditlog||{};put('config','auditlog',{rows:[{at:new Date().toISOString(),by:by||'Clinic App',action,record,why:why||''}].concat(c.rows||[]).slice(0,500)});};
+/* active staff who can sign in to this clinic, with their email (Admin › Users; the sample users' addresses until the list is saved) */
+const caStaff=data=>{const rows=((data.config||{}).users||{}).rows;const base=rows||USERS.map(u=>Object.assign({email:u.id+'@yourclinic.com',active:true},u));const su=signUsers(data);
+  return base.filter(r=>r&&r.id&&r.active!==false&&r.email&&su.some(u=>u.id===r.id)).map(r=>Object.assign({},su.find(u=>u.id===r.id),{email:String(r.email).trim()}));};
+const CA_NOACC="You don't have access to this clinic. Please contact your hospital administrator.";
+const CA_BADPW="That email and password don't match.";
+/* the one sign-in hook. The testbox / live build supplies TBX.caSignIn(email,password) → {ok:true} or {ok:false, err} (Supabase auth). The plain
+   pilot keeps no staff passwords offline, so any password typed is taken for an active staff member's email (as the Client App's offline mock).
+   Either way the email must be an active user at this clinic, else CA_NOACC, never saying whether the email exists anywhere else. */
+const caSignIn=async(data,email,pw)=>{const em=String(email||'').trim().toLowerCase();
+  if(window.TBX&&typeof window.TBX.caSignIn==='function'){let r;try{r=await window.TBX.caSignIn(em,pw);}catch(e){r={ok:false,err:"Can't reach the server. Check your connection and try again."};}if(!r||!r.ok)return {err:(r&&r.err)||CA_BADPW};}
+  const u=caStaff(data).find(x=>x.email.toLowerCase()===em);return u?{user:u}:{err:CA_NOACC};};
+const caForgot=async email=>{try{if(window.TBX&&typeof window.TBX.caForgot==='function')await window.TBX.caForgot(String(email||'').trim());}catch(e){}return true;};
+/* a clinic by its code: this clinic, or (testbox / live build) TBX.caFindClinic(code) → {cid, name} for another clinic; never a list */
+const caFindClinic=async(data,code)=>{const k=caNorm(code);const c=caCfg(data);if(k&&c.code&&k===c.code&&featOn(data,'clinicapp'))return {cid:c.cid,name:clClinic(data).name,here:true};
+  try{if(window.TBX&&typeof window.TBX.caFindClinic==='function'){const r=await window.TBX.caFindClinic(k);if(r&&r.cid&&r.cid!==c.cid)return {cid:r.cid,name:r.name||''};}}catch(e){}return null;};
+const CA_DEV_KEY='tiq-ca-device',CA_TRY_KEY='tiq-ca-codetry',CA_TRIES=5,CA_PAUSE=5*60000,CA_PINS=5;
+const caDevGet=()=>{try{const o=JSON.parse(localStorage.getItem(CA_DEV_KEY)||'null');return o&&typeof o==='object'?o:null;}catch(e){return null;}};
+const caDevSet=o=>{try{if(o)localStorage.setItem(CA_DEV_KEY,JSON.stringify(o));else localStorage.removeItem(CA_DEV_KEY);}catch(e){}};
+let CA_TRY_MEM={n:0};const caTryP=()=>{const o=CA_TRY_MEM;return o.until&&o.until<=Date.now()?{n:0}:o;};
+const caTryGet=()=>{try{const o=JSON.parse(localStorage.getItem(CA_TRY_KEY)||'null');if(o&&o.until&&o.until<=Date.now())return {n:0};return o&&typeof o==='object'?o:{n:0};}catch(e){return {n:0};}};
+const caTrySet=o=>{try{localStorage.setItem(CA_TRY_KEY,JSON.stringify(o));}catch(e){}};
+const caTouch=(data,put,id,force)=>{if(!id)return;const d=((data.config||{})['cadev_'+id]);if(!d||d.removed)return;const now=Date.now();if(!force&&d.last&&now-new Date(d.last).getTime()<5*60000)return;put('config','cadev_'+id,Object.assign({},d,{last:new Date(now).toISOString()}));};
+const caMmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const caSaveFile=(fn,body,type)=>Promise.resolve(window.claude&&window.claude.use?window.claude.use('downloads'):null).then(dl=>dl?dl.save({filename:fn,data:body}).then(()=>true,e=>e&&e.code==='declined'?'declined':false):false).catch(()=>false)
+  .then(r=>{if(r)return r;try{const b=body instanceof Blob?body:new Blob([body],{type:type||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();return true;}catch(e){return false;}});
+/* the Client App flyer: one look on screen, in print (DocPage, Printout Colors) and as a PDF */
+const CA_FLY_STEPS=['Open your phone\'s camera and point it at this code.','Tap the link that shows up to open our app.','Sign in, or connect with your Client ID and the code we text you.'];
+function CaFlyer({data,link}){docPalSync();const ck=clClinic(data);
+  return html`<div className="cafly" style=${{display:'flex',flexDirection:'column',alignItems:'center',gap:16,textAlign:'center',padding:'10px 0 4px'}}>
+    <div style=${{font:'800 34px "Public Sans",sans-serif',color:DOC_C.ink,letterSpacing:'-.01em'}}>Download Our App</div>
+    <div style=${{fontSize:14,color:DOC_C.tx,maxWidth:440}}>Book visits, see reminders and records, and message ${ck.name||'us'} from your phone.</div>
+    <div className="caflyqr" style=${{width:250,height:250,padding:10,border:'3px solid '+DOC_C.acc,borderRadius:16,background:'#fff',boxSizing:'content-box'}}><${Raw} s=${qrSvg(link,{label:'QR code for the '+(ck.name||'clinic')+' Client App'})}/></div>
+    <ol style=${{margin:0,padding:0,listStyle:'none',display:'flex',flexDirection:'column',gap:10,textAlign:'left',maxWidth:440,width:'100%'}}>${CA_FLY_STEPS.map((s,i)=>html`<li key=${i} style=${{display:'flex',gap:12,alignItems:'center',fontSize:14,color:DOC_C.body}}><span style=${{flex:'none',width:28,height:28,borderRadius:'50%',background:DOC_C.hd,color:DOC_C.on,display:'inline-flex',alignItems:'center',justifyContent:'center',fontWeight:800}}>${i+1}</span><span>${s}</span></li>`)}</ol>
+    ${ck.phone&&html`<div style=${{fontSize:13,color:DOC_C.tx}}>Questions? Call us at <b style=${{color:DOC_C.ink}}>${ck.phone}</b></div>`}</div>`;}
+const caFlyDoc=(data,link)=>({title:'Client App',sub:'Scan to Get Our App',full:true,letter:true,secs:[{el:html`<${CaFlyer} data=${data} link=${link}/>`}]});
+/* the flyer as a one-page PDF (letter): clinic name and contact, Download Our App, the QR drawn as squares (scans like the screen), the steps; colours from Printout Colors */
+const caFlyPdf=(data,link)=>{docPalSync();const ck=clClinic(data);const K={ink:pdfRgb(DOC_C.ink),acc:pdfRgb(DOC_C.acc),hd:pdfRgb(DOC_C.hd),on:pdfRgb(DOC_C.on),tx:pdfRgb(DOC_C.tx),body:pdfRgb(DOC_C.body)};
+  const enc=t=>{let o='';for(const ch of String(t==null?'':t)){let c=ch.codePointAt(0);if(ch==='’'||ch==='‘')c=39;else if(ch==='·')c=183;else if(ch==='–'||ch==='—')c=45;else if(c>255)c=63;o+=c===40||c===41||c===92?'\\'+String.fromCharCode(c):c<32||c>126?'\\'+c.toString(8).padStart(3,'0'):String.fromCharCode(c);}return o;};
+  const cw=(t,sz,b)=>{let w=0;for(const ch of String(t)){w+=/[il.,:;'|!]/.test(ch)?0.28:/[mwMW@]/.test(ch)?0.85:/[A-Z0-9$%#&]/.test(ch)?(b?0.68:0.64):/[ ]/.test(ch)?0.28:(b?0.56:0.52);}return w*sz;};
+  const PW=612,PH=792,M=54;const S=[];const txt=(x,y,t,sz,b,col)=>S.push((col||K.body)+' rg BT /'+(b?'F2':'F1')+' '+sz+' Tf '+x.toFixed(1)+' '+y.toFixed(1)+' Td ('+enc(t)+') Tj ET');const mid=(y,t,sz,b,col)=>txt((PW-cw(t,sz,b))/2,y,t,sz,b,col);
+  /* header: initials disc, clinic name and contact, accent rule */
+  S.push(K.acc+' rg '+(M+26)+' '+(PH-M-24)+' m '+(M+26+26*0.552)+' '+(PH-M-24)+' '+(M+52)+' '+(PH-M-24-26*0.448)+' '+(M+52)+' '+(PH-M-50)+' c '+(M+52)+' '+(PH-M-50-26*0.552)+' '+(M+26+26*0.552)+' '+(PH-M-76)+' '+(M+26)+' '+(PH-M-76)+' c '+(M+26-26*0.552)+' '+(PH-M-76)+' '+M+' '+(PH-M-50-26*0.552)+' '+M+' '+(PH-M-50)+' c '+M+' '+(PH-M-50+26*0.552)+' '+(M+26-26*0.552)+' '+(PH-M-24)+' '+(M+26)+' '+(PH-M-24)+' c f');
+  const ini=clIni(ck.name)||'TQ';txt(M+26-cw(ini,16,1)/2,PH-M-56,ini,16,1,'1 1 1');
+  txt(M+66,PH-M-44,ck.name||'',18,1,K.ink);txt(M+66,PH-M-62,[ck.street,[ck.city,ck.state].filter(Boolean).join(', ')+(ck.zip?' '+ck.zip:''),ck.phone].filter(x=>x&&String(x).trim()).join(' · '),10,0,K.tx);
+  S.push(K.acc+' rg '+M+' '+(PH-M-92)+' '+(PW-2*M)+' 3 re f');
+  mid(PH-M-150,'Download Our App',36,1,K.ink);
+  mid(PH-M-176,'Book visits, see reminders and records, and message '+(ck.name||'us')+' from your phone.',11.5,0,K.tx);
+  /* the QR: 4-module quiet zone, accent frame */
+  const q=qrMake(link);const QS=250,u=QS/(q.n+8),qx=(PW-QS)/2,qy=PH-M-210-QS;
+  S.push(K.acc+' rg '+(qx-6)+' '+(qy-6)+' '+(QS+12)+' '+(QS+12)+' re f 1 1 1 rg '+(qx-3)+' '+(qy-3)+' '+(QS+6)+' '+(QS+6)+' re f');
+  const sq=[];q.m.forEach((r,y)=>r.forEach((v,x)=>{if(v)sq.push((qx+(x+4)*u).toFixed(2)+' '+(qy+QS-(y+5)*u).toFixed(2)+' '+(u+0.05).toFixed(2)+' '+(u+0.05).toFixed(2)+' re');}));S.push('0 0 0 rg '+sq.join(' ')+' f');
+  let y=qy-50;CA_FLY_STEPS.forEach((s,i)=>{const x0=150;S.push(K.hd+' rg '+(x0-2)+' '+(y-7)+' 22 22 re f');txt(x0+9-cw(String(i+1),12,1)/2,y,String(i+1),12,1,K.on);txt(x0+32,y,s,12.5,0,K.body);y-=34;});
+  if(ck.phone)mid(y-12,'Questions? Call us at '+ck.phone,11,0,K.tx);
+  const st=S.join('\n');const obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [5 0 R] /Count 1 >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>','<< /Length '+st.length+' >>\nstream\n'+st+'\nendstream'];
+  let out='%PDF-1.4\n';const offs=[];obj.forEach((o,i)=>{offs.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});const xr=out.length;
+  out+='xref\n0 '+(obj.length+1)+'\n0000000000 65535 f \n'+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(obj.length+1)+' /Root 1 0 R /Info << /Title ('+enc((ck.name||'')+' Client App')+') /Producer (TriageIQ Vet) >> >>\nstartxref\n'+xr+'\n%%EOF';
+  const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return new Blob([b],{type:'application/pdf'});};
+const CAA_CSS=`
+.caadm .caqrrow{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.caadm .caqr{width:184px;height:184px;flex:none;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff;box-sizing:content-box}
+.caadm .caqr svg{width:100%;height:100%;display:block}
+.caadm .cacode{font:800 30px "Public Sans",sans-serif;letter-spacing:.12em;color:var(--ink);font-variant-numeric:tabular-nums}
+.caadm .cabtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.caadm .caflyp{max-width:560px;margin-top:10px}
+.caadm .caflyp .caflyqr{width:200px !important;height:200px !important}
+.caadm .catbl td{vertical-align:middle}
+.caadm .carm td{opacity:.75}
+.caflyqr svg{width:100%;height:100%;display:block}
+`;
+/* Admin › Users › Clinic App (anyone with Admin Settings) */
+function CaAdmin({data,put,user,toast,go}){
+  const can=canAdmin(user);const c=caCfg(data);const on=featOn(data,'clinicapp');
+  useEffect(()=>{if(can&&on&&(!c.code||!c.client||!c.cid))caEnsure(data,put,user);},[can,on,!!c.code]);
+  const [ask,setAsk]=useState(false);const [rm,setRm]=useState(null);const [showRm,setShowRm]=useState(false);
+  const code=c.code||'';const link=code?caStaffLink(code):'';const clink=c.client?caClientLink(c.client):'';const ck=clClinic(data);
+  const all=caDevs(data);const nRm=all.filter(d=>d.removed).length;
+  const devs=all.filter(d=>showRm||!d.removed).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true}));
+  const change=()=>{const base=caEnsure(data,()=>{},user);put('config','clinicapp',Object.assign({},base,{code:caNewCode(),codeAt:new Date().toISOString(),codeBy:user.short}));logAudit(put,data,user,'Clinic App: Clinic code changed','Clinic code','Devices already set up stay signed in; new setups need the new code');setAsk(false);toast('Clinic code changed');};
+  const remove=d=>{const o=Object.assign({},(data.config||{})['cadev_'+d.id],{removed:true,removedAt:new Date().toISOString(),removedBy:user.short});put('config','cadev_'+d.id,o);logAudit(put,data,user,'Clinic App: Device removed',d.name+' · '+caTypeL(d.type),'Signed out at once; it needs the clinic code to be set up again');setRm(null);toast(d.name+' removed');};
+  const fn=s=>String(s||'').replace(/[\\/:*?"<>|]/g,'').trim();
+  const dlQr=()=>caSaveFile(fn(ck.name+' Clinic App QR')+'.svg',qrSvg(link,{size:512,label:'Clinic App setup QR'}),'image/svg+xml').then(r=>{if(r===true)toast('QR downloaded');else if(r!=='declined')toast("The download didn't start");});
+  const prQr=()=>openDoc({title:'Clinic App Setup',sub:'For staff only',secs:[{el:html`<div style=${{display:'flex',flexDirection:'column',alignItems:'center',gap:14,textAlign:'center',padding:'12px 0'}}><div style=${{font:'800 26px "Public Sans",sans-serif',color:DOC_C.ink}}>Set Up the Clinic App</div><div className="caflyqr" style=${{width:220,height:220}}><${Raw} s=${qrSvg(link,{label:'Clinic App setup QR'})}/></div><div style=${{font:'800 30px "Public Sans",sans-serif',letterSpacing:'.12em',color:DOC_C.ink}}>${caCodeShow(code)}</div><ol style=${{textAlign:'left',fontSize:13,lineHeight:1.7,margin:0}}><li>Open the TriageIQ Vet Clinic App on the tablet or phone.</li><li>Scan this QR, or type the clinic code.</li><li>Sign in once with your email and password.</li></ol><div style=${{fontSize:12,color:DOC_C.tx}}>Keep this for staff: the code leads to this clinic's staff sign-in.</div></div>`}]});
+  const prFly=()=>openDoc(caFlyDoc(data,clink));
+  const pdfFly=()=>caSaveFile(fn(ck.name+' Client App Flyer')+'.pdf',caFlyPdf(data,clink),'application/pdf').then(r=>{if(r===true)toast('Flyer PDF downloaded');else if(r!=='declined')toast("The download didn't start");});
+  if(!code)return html`<div className="card">Making the clinic code…</div>`;
+  return html`<div className="caadm" style=${{display:'flex',flexDirection:'column',gap:12}}><style>${CAA_CSS}</style>
+    <div className="card box cacodecard"><div className="bh"><h2 className="h2">Clinic Code <${Hq} t="Staff type this code, or scan this QR, the first time they open the Clinic App on a tablet or phone, then sign in once with their email and password. One code for the whole clinic; no list of clinics is ever shown. Only people who can open Admin Settings see it. Changing it doesn't sign out devices already set up: only new setups need the new code."/></h2>
+      <span className="row" style=${{gap:8,alignItems:'center'}}><button className="btn sm" onClick=${()=>go({name:'clinicapp',setup:true})}>Set Up a Device</button><${Hq} t="Opens the Clinic App's first-time setup here, in the tablet frame, the way a new tablet or phone shows it. It is a preview only: nothing is saved, no device is added and this computer is not set up as a device. Opening the Clinic App from the avatar menu never asks for setup."/></span></div>
+      <div className="caqrrow"><div className="caqr" data-qr="staff"><${Raw} s=${qrSvg(link,{label:'Clinic App setup QR'})}/></div>
+        <div style=${{minWidth:0}}><div className="small" style=${{fontWeight:600}}>Clinic Code</div><div className="cacode" aria-label="Clinic code" data-code=${code}>${caCodeShow(code)}</div>
+          <div className="small">${c.codeBy?'Made by '+c.codeBy+' · ':''}${caTm(c.codeAt)}</div>
+          <div className="cabtns"><button className="btn sm" onClick=${dlQr}>Download QR</button><button className="btn sm" onClick=${prQr}>Print QR</button><button className="btn sm" onClick=${()=>setAsk(true)}>Change Clinic Code</button></div></div></div></div>
+    <div className="card box cadevcard"><div className="bh"><h2 className="h2">Devices${all.length-nRm?' · '+(all.length-nRm):''} <${Hq} t="Every tablet and phone set up with the clinic code. A shared clinic device always opens to the PIN pad; a personal phone can leave the PIN lock off. 5 wrong PINs in a row sign a device out until someone signs in with their email and password. ✕ removes a device at once: it is signed out and needs the clinic code to be set up again."/></h2>
+      ${nRm>0&&html`<label className="check"><input type="checkbox" checked=${showRm} onChange=${e=>setShowRm(e.target.checked)}/> Show Removed (${nRm})</label>`}</div>
+      <div className="tbl-wrap"><table className="small catbl"><thead><tr><th>Device</th><th>Type</th><th>Set Up By</th><th>Set Up</th><th>Last Used</th><th aria-label="Remove"></th></tr></thead><tbody>
+        ${devs.map(d=>html`<tr key=${d.id} data-dev=${d.id} className=${d.removed?'carm':''}><td><b>${d.name||'Device'}</b>${d.removed?html` <span className="chip">Removed · ${caTm(d.removedAt)}${d.removedBy?' · '+d.removedBy:''}</span>`:''}</td><td>${caTypeL(d.type)}</td><td>${d.by||''}</td><td>${caTm(d.at)}</td><td>${caTm(d.last)}</td><td style=${{textAlign:'right'}}>${!d.removed&&html`<${XDel} label=${'Remove '+(d.name||'device')} onClick=${()=>setRm(d)}/>`}</td></tr>`)}
+        ${!devs.length&&html`<tr><td colSpan="6">No devices set up yet.</td></tr>`}</tbody></table></div></div>
+    <div className="card box caclientcard"><div className="bh"><h2 className="h2">Client App QR <${Hq} t="A flyer for clients to print or download. Its QR opens this clinic's Client App, where clients sign in, or connect with their Client ID and a texted code (or their own QR). It has its own link and never holds the staff clinic code. It prints in the Printout Colors."/></h2>
+      <span className="row" style=${{gap:8}}><button className="btn sm" onClick=${prFly}>Print Flyer</button><button className="btn sm" onClick=${pdfFly}>Download PDF</button></span></div>
+      <div className="caflyp" data-qr="client"><${DocPage} d=${Object.assign(caFlyDoc(data,clink),{full:false})} data=${data}/></div></div>
+    ${ask&&html`<${Pop} title="Change Clinic Code?" w=${480} onClose=${()=>setAsk(false)} foot=${html`<button className="btn" onClick=${()=>setAsk(false)}>Keep</button><button className="btn pri" onClick=${change}>Change Code</button>`}><p style=${{margin:0}}>A new code and QR replace ${caCodeShow(code)}. Devices already set up stay signed in; new tablets and phones need the new code. Printed copies of the old QR stop working.</p></${Pop}>`}
+    ${rm&&html`<${Pop} title="Remove Device?" w=${480} onClose=${()=>setRm(null)} foot=${html`<button className="btn" onClick=${()=>setRm(null)}>Keep</button><button className="btn" style=${{background:'#C7322E',borderColor:'#C7322E',color:'#fff'}} onClick=${()=>remove(rm)}>Remove</button>`}><p style=${{margin:0}}><b>${rm.name}</b> (${caTypeL(rm.type)}) is signed out at once and needs the clinic code to be set up again.</p></${Pop}>`}
+  </div>`;
+}
+/* the setup screens inside the Clinic App frame. start: 'code' (Screen 1) or 'signin' (the clinic is remembered: after 5 wrong PINs, or the
+   app was turned off and on again). add: Add Clinic from This Device (another clinic's code, then sign-in; stored on the device). */
+function CaSetup({data,put,dev,start,why,again,preview,onDone,onCancel,add,curDev,pickUser,toast}){
+  const c=caCfg(data);const ck=clClinic(data);const lg=clLogo(data);
+  const [st,setSt]=useState(start||'code');const [code,setCode]=useState(()=>add?'':caUrlCode());const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
+  const [clin,setClin]=useState(start==='signin'?{cid:c.cid,name:ck.name,here:true}:null);
+  const [em,setEm]=useState('');const [pw,setPw]=useState('');const [who,setWho]=useState(null);const [sent,setSent]=useState(false);
+  const [type,setType]=useState('');const [nm,setNm]=useState('');const [lockOn,setLockOn]=useState(null);
+  const [p1,setP1]=useState('');const [p2,setP2]=useState('');
+  const tGet=preview?caTryP:caTryGet,tSet=preview?(o=>{CA_TRY_MEM=o;}):caTrySet;
+  const [,tick]=useState(0);const tr=tGet();const left=tr.until?Math.max(0,tr.until-Date.now()):0;
+  useEffect(()=>{if(!left)return;const t=setInterval(()=>tick(x=>x+1),1000);return()=>clearInterval(t);},[left>0]);
+  const tryCode=async v=>{if(left||busy)return;const k=caNorm(v);if(!k){setErr('Fill in: Clinic Code');return;}setBusy(true);const r=await caFindClinic(data,k);setBusy(false);
+    if(add&&r&&(r.here||(curDev.clinics||[]).some(x=>x.cid===r.cid))){setErr('This device is already set up for '+(r.name||'that clinic')+'.');return;}
+    const okNew=r&&(add?!r.here:r.here);
+    if(!okNew){const n=(tGet().n||0)+1;if(n>=CA_TRIES){tSet({n:0,until:Date.now()+CA_PAUSE});setErr('');setCode('');}else{tSet({n});setErr("That clinic code isn't right. Check it and try again.");}tick(x=>x+1);return;}
+    tSet({n:0});setErr('');setClin(r);setSt('clinic');};
+  const scan=()=>{if(left)return;const k=caNorm(caUrlCode())||c.code||'';setCode(caCodeShow(k));tryCode(k);};
+  const signIn=async e=>{if(e&&e.preventDefault)e.preventDefault();const m=[];if(!em.trim())m.push('Email');if(!pw)m.push('Password');if(m.length){setErr('Fill in: '+m.join(', '));return;}
+    setBusy(true);const r=clin&&!clin.here?await (async()=>{try{if(window.TBX&&typeof window.TBX.caSignInAt==='function'){const x=await window.TBX.caSignInAt(clin.cid,em.trim(),pw);return x&&x.ok?{user:{name:em.trim(),short:em.trim()}}:{err:(x&&x.err)||CA_NOACC};}}catch(_){}return {err:CA_NOACC};})():await caSignIn(data,em,pw);setBusy(false);
+    if(r.err){setErr(r.err);return;}setErr('');setWho(r.user);
+    if(add){onDone({add:{cid:clin.cid,name:clin.name,email:em.trim().toLowerCase()}});return;}
+    if(start==='signin'||again){onDone({resign:true,user:r.user});return;}
+    setSt('type');setType('');setNm('');};
+  const devName=t=>{if(t==='personal')return String(who&&who.name||'').replace(/^Dr\.?\s+/,'').split(' ')[0]+'\'s Phone';const base=dev==='phone'?'Clinic Phone':'Clinic Tablet';const used=caDevs(data).filter(d=>!d.removed).map(d=>String(d.name||''));let i=1;while(used.includes(base+' '+i))i++;return base+' '+i;};
+  const pickType=t=>{setType(t);if(!nm.trim()||nm===devName(type==='personal'?'personal':'shared'))setNm(devName(t));};
+  const hasPin=who&&!!profOf(data,who).pinHash;
+  const finish=lock=>{const at=new Date().toISOString();
+    if(lock&&!hasPin){if(p1.length<4||p1!==p2){setErr(p1.length<4?'Use 4 to 6 digits for the PIN.':"The PINs don't match.");return;}if(pinTaken(data,who.id,p1)){setErr(PIN_TAKEN);return;}
+      if(preview){onDone({preview:true});return;}
+      const key='profile_'+who.id;put('config',key,{vals:Object.assign({},profOf(data,who),{pinSet:today(),pinHint:p1.length,pinHash:pinHash(who.id,p1)}),by:who.short,at});}
+    if(preview){onDone({preview:true});return;}
+    const id='d'+caRand(10,CA_ID);const name=nm.trim()||devName(type);
+    put('config','cadev_'+id,{kind:'cadev',name,type,by:who.short,byId:who.id,email:String(who.email||em).trim().toLowerCase(),at,last:at});
+    caAudit(put,data,who.short,'Clinic App: Device set up',name+' · '+caTypeL(type),(type==='personal'?'Personal phone, PIN lock '+(lock?'on':'off'):'Shared clinic device, PIN lock on')+' · signed in as '+String(who.email||em).trim().toLowerCase());
+    onDone({setup:{clinicId:c.cid,deviceId:id,name,type,userId:who.id,email:String(who.email||em).trim().toLowerCase(),inAt:at,pinLock:!!lock,out:false,bad:0,clinics:[]}});};
+  const head=html`<div className="cas-cl">${lg&&lg.svg?html`<span className="cas-lg"><${Raw} s=${lg.svg}/></span>`:lg&&lg.img?html`<img className="cas-lg" src=${lg.img} alt=""/>`:html`<span className="cas-ini" aria-hidden="true">${clIni(ck.name)}</span>`}${!(lg&&lg.svg)&&html`<b>${ck.name}</b>`}</div>`;
+  const errB=err&&html`<div className="cas-err" role="alert">${err}</div>`;
+  const pinF=html`<div className="cas-two"><label className="cas-fld"><span>New PIN<span className="req">*</span></span><input type="text" inputMode="numeric" maxLength="6" style=${PINSTY} autoComplete="off" data-lpignore="true" aria-label="New PIN" value=${p1} onChange=${e=>{setP1(e.target.value.replace(/\D/g,''));setErr('');}}/></label><label className="cas-fld"><span>Type It Again<span className="req">*</span></span><input type="text" inputMode="numeric" maxLength="6" style=${PINSTY} autoComplete="off" data-lpignore="true" aria-label="Type the PIN again" value=${p2} onChange=${e=>{setP2(e.target.value.replace(/\D/g,''));setErr('');}}/></label></div>`;
+  let body;
+  if(st==='code')body=html`<div className="cas-step">${add?'Add Clinic':'Step 1 of 3'}</div><h1>${add?'Enter the Other Clinic\'s Code':'Enter Clinic Code or Scan Clinic QR'} <${Hq} t=${add?"Staff who work at two clinics add the second one here with that clinic's code, then sign in there. A clinic switcher then shows on This Device.":"Your clinic's code is on Admin Settings › Users › Clinic App (ask your hospital administrator). Letters and numbers only; spaces, dashes and capitals don't matter. Scan Clinic QR reads the QR on that page or its printout. In the pilot, Scan Clinic QR stands in for the camera and reads this clinic's QR."}/></h1>
+      ${why==='removed'&&!left&&!err&&html`<div className="cas-warn" role="status">This device was removed from the clinic's devices. Set it up again with the clinic code.</div>`}
+      ${why==='off'&&!left&&!err&&html`<div className="cas-warn" role="status">The Clinic App was turned off and on again, so this device signed out and the clinic has a new code. Enter the new code, then sign in.</div>`}
+      ${left?html`<div className="cas-err" role="alert">Too many wrong codes. Try again in <b className="cas-left">${caMmss(left)}</b>.</div>`:errB}
+      <label className="cas-fld cas-code"><span>Clinic Code<span className="req">*</span></span><input value=${code} disabled=${!!left} autoComplete="off" autoCapitalize="characters" spellCheck="false" aria-label="Clinic Code" placeholder="XXXX-XXXX" onChange=${e=>{setCode(e.target.value.toUpperCase());setErr('');}} onKeyDown=${e=>{if(e.key==='Enter')tryCode(code);}}/></label>
+      <button className="btn pri cas-go" disabled=${!!left||busy} onClick=${()=>tryCode(code)}>Continue</button>
+      ${!add&&html`<div className="cas-or" aria-hidden="true">or</div><button className="btn cas-go cas-scan" disabled=${!!left||busy} onClick=${scan}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3"></path></svg>Scan Clinic QR</button>`}
+      ${add&&html`<button className="cas-lnk" onClick=${onCancel}>Cancel</button>`}`;
+  else if(st==='clinic')body=html`<div className="cas-step">${add?'Add Clinic':'Step 1 of 3'}</div><h1>Is This Your Clinic?</h1>
+      ${clin&&clin.here?head:html`<div className="cas-cl"><span className="cas-ini" aria-hidden="true">${clIni(clin&&clin.name)}</span><b>${clin&&clin.name}</b></div>`}
+      <button className="btn pri cas-go" onClick=${()=>{setErr('');setSt('signin');}}>Continue</button><button className="cas-lnk" onClick=${()=>{setClin(null);setCode('');setSt('code');}}>Not Your Clinic? Enter Another Code</button>`;
+  else if(st==='forgot')body=html`<h1>Reset Your Password</h1>${head}
+      ${sent?html`<div className="cas-ok" role="status">If that email has access, a reset link is on its way.</div>`:''}
+      <label className="cas-fld"><span>Email<span className="req">*</span></span><input type="email" autoComplete="username" value=${em} onChange=${e=>{setEm(e.target.value);setErr('');}}/></label>${errB}
+      <button className="btn pri cas-go" onClick=${async()=>{if(!em.trim()){setErr('Fill in: Email');return;}await caForgot(em);setSent(true);}}>Send Reset Link</button><button className="cas-lnk" onClick=${()=>{setSent(false);setErr('');setSt('signin');}}>Back to Sign In</button>`;
+  else if(st==='signin')body=html`<div className="cas-step">${add?'Add Clinic':start==='signin'||again?'Signed Out':'Step 2 of 3'}</div><h1>Sign In</h1>${clin&&!clin.here?html`<div className="cas-cl"><span className="cas-ini" aria-hidden="true">${clIni(clin.name)}</span><b>${clin.name}</b></div>`:head}
+      ${why==='pins'&&html`<div className="cas-warn" role="alert">Too many wrong PINs, so this device signed out. Any staff member can sign in with their email and password.</div>`}
+      ${why==='off'&&html`<div className="cas-warn" role="status">The Clinic App was turned off, so this device signed out. Sign in again with your email and password.</div>`}
+      <form className="cas-form" onSubmit=${signIn}><label className="cas-fld"><span>Email<span className="req">*</span></span><input type="email" autoComplete="username" value=${em} onChange=${e=>{setEm(e.target.value);setErr('');}}/></label>
+      <label className="cas-fld"><span>Password<span className="req">*</span></span><input type="password" autoComplete="current-password" value=${pw} onChange=${e=>{setPw(e.target.value);setErr('');}}/></label>${errB}
+      <button type="submit" className="btn pri cas-go" disabled=${busy}>Sign In</button></form>
+      <div className="cas-links"><button className="cas-lnk" onClick=${()=>{setErr('');setSt('forgot');}}>Forgot Password?</button><span className="cas-fe">Forgot email? Please contact your hospital administrator.</span>${add&&html`<button className="cas-lnk" onClick=${onCancel}>Cancel</button>`}</div>`;
+  else if(st==='type')body=html`<div className="cas-step">Step 2 of 3</div><h1>Which Device Is This? <${Hq} t="A shared clinic device (a treatment tablet, a phone at the front desk) always opens to the PIN pad. On your own phone the PIN lock is your choice. Either way, any staff member's PIN unlocks it."/></h1>
+      <div className="cas-opts" role="radiogroup" aria-label="Device type">${[['shared','Shared Clinic Device','A tablet or phone the team shares'],['personal','My Own Phone','Your personal phone']].map(([k,l,s])=>html`<button key=${k} type="button" role="radio" aria-checked=${type===k} className=${'cas-opt'+(type===k?' on':'')} onClick=${()=>pickType(k)}><b>${l}</b><span>${s}</span></button>`)}</div>
+      ${type&&html`<label className="cas-fld"><span>Device Name<span className="req">*</span></span><input value=${nm} aria-label="Device Name" onChange=${e=>{setNm(e.target.value);setErr('');}}/></label>`}${errB}
+      <button className="btn pri cas-go" disabled=${!type} onClick=${()=>{if(!nm.trim()){setErr('Fill in: Device Name');return;}setErr('');setLockOn(type==='shared'?true:null);setSt('pin');}}>Continue</button>`;
+  else if(st==='pin')body=type==='shared'||lockOn?html`<div className="cas-step">Step 3 of 3</div><h1>PIN Lock Is On</h1>
+      <div className="cas-ok" role="status">${type==='shared'?'This device opens to the PIN pad from now on. Any staff member\'s PIN unlocks it.':'This phone opens to the PIN pad from now on. Any staff member\'s PIN unlocks it.'}</div>
+      ${!hasPin&&html`<p className="cas-p">Set your PIN (4 to 6 digits) to unlock it.</p>${pinF}`}${errB}
+      <button className="btn pri cas-go" onClick=${()=>finish(true)}>${hasPin?'Open the App':'Save PIN and Open the App'}</button>
+      ${type==='personal'&&html`<button className="cas-lnk" onClick=${()=>{setLockOn(null);setErr('');}}>Back</button>`}`
+    :html`<div className="cas-step">Step 3 of 3</div><h1>Turn On PIN Lock?</h1>
+      <p className="cas-p">With the PIN lock on, this phone opens to the PIN pad and any staff member's PIN unlocks it. Without it, it stays signed in as ${who&&who.name}. You can change this later on This Device.</p>
+      <button className="btn pri cas-go" onClick=${()=>setLockOn(true)}>Turn On PIN Lock</button><button className="btn cas-go" onClick=${()=>finish(false)}>Not Now</button>`;
+  return html`<div className="cas" data-st=${st}><div className="cas-card">${body}</div></div>`;
+}
+const CAS_CSS=`
+.cas{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px 24px;background:var(--ground)}
+.ca-phone .cas{padding:20px 12px}
+.cas-card{width:100%;max-width:440px;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(19,48,61,.10)}
+.ca-phone .cas-card{padding:18px}
+.cas-card h1{font:800 20px "Public Sans",sans-serif;margin:0;color:var(--ink);line-height:1.3}
+.cas-card h1 .hq{margin-left:6px;vertical-align:middle}
+.cas-step{font:700 11px "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.cas-fld{display:flex;flex-direction:column;gap:6px;font:600 12.5px "Public Sans",sans-serif;color:var(--ink);min-width:0}
+.cas-fld input{min-height:48px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:500 16px "Public Sans",sans-serif;color:var(--ink);background:#fff}
+.cas-code input{font:800 24px "Public Sans",sans-serif;letter-spacing:.14em;text-align:center}
+.cas-code input::placeholder{letter-spacing:.14em;color:#8A949C}
+.cas-go{min-height:50px;width:100%;justify-content:center;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.cas-scan svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cas-or{text-align:center;font:700 11px "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.cas-err{border:1px solid #C7322E;background:#FDF1F0;color:#A12622;border-radius:8px;padding:10px 12px;font-weight:700}
+.cas-warn{border:1px solid #E0A800;background:#FFF3C4;color:#5C3D00;border-radius:8px;padding:10px 12px;font-weight:600}
+.cas-ok{border:1px solid #9BD3B0;background:#EAF7EF;color:#1D5E36;border-radius:8px;padding:10px 12px;font-weight:600}
+.cas-p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.cas-cl{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#F4FAFB;min-width:0}
+.cas-cl b{font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.cas-lg{display:inline-flex;max-width:100%}.cas-lg svg{max-width:100%;height:auto}img.cas-lg{max-height:56px;max-width:200px}
+.cas-ini{width:48px;height:48px;flex:none;border-radius:50%;background:#137F8F;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 16px "Public Sans",sans-serif}
+.cas-form{display:flex;flex-direction:column;gap:14px}
+.cas-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cas-lnk{border:0;background:none;padding:0;min-height:44px;font:600 13px "Public Sans",sans-serif;color:var(--accent-ink);cursor:pointer;text-align:left}
+.cas-fe{font:600 12.5px "Public Sans",sans-serif;color:#2A3B45}
+.cas-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ca-phone .cas-opts{grid-template-columns:minmax(0,1fr)}
+.cas-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:72px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:400 12.5px "Public Sans",sans-serif;cursor:pointer}
+.cas-opt b{font-size:14px}
+.cas-opt.on{border-color:#137F8F;background:#EAF6F7}
+.cas-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ca-lk .tries{font:600 13px "Public Sans",sans-serif;color:#FFE08A;text-align:center;margin-top:-8px}
+.ca-devb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.ca-devb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cad-rows{display:flex;flex-direction:column}
+.cad-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px}
+.cad-row:last-child{border-bottom:0}
+.cad-row>span:first-child{font-weight:600}
+.cad-row>span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.cad-cl{display:flex;flex-direction:column;gap:8px}
+.cad-cl button.cad-c{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 13px "Public Sans",sans-serif;cursor:pointer;text-align:left}
+.cad-cl button.cad-c.on{border-color:#137F8F;background:#EAF6F7}
+`;
+/* This Device (enrolled devices only): the device, its PIN lock (a personal phone can turn it on or off), its clinics, Add Clinic and the clinic switcher */
+function CaDevScr({data,put,user,toast,bk,dv,setDvAll,dev}){
+  const ck=clClinic(data);const [add,setAdd]=useState(false);const [pinAsk,setPinAsk]=useState(false);const [p1,setP1]=useState('');const [p2,setP2]=useState('');const [err,setErr]=useState('');
+  const owner=caStaff(data).find(u=>u.id===dv.userId)||user;const hasPin=!!profOf(data,owner).pinHash;
+  const setLock=on=>{if(on&&!hasPin){setPinAsk(true);return;}setDvAll(Object.assign({},dv,{pinLock:on}));caAudit(put,data,user.short,'Clinic App: PIN lock turned '+(on?'on':'off'),dv.name+' · Personal','');toast('PIN lock turned '+(on?'on':'off'));};
+  const savePin=()=>{if(p1.length<4||p1!==p2){setErr(p1.length<4?'Use 4 to 6 digits for the PIN.':"The PINs don't match.");return;}if(pinTaken(data,owner.id,p1)){setErr(PIN_TAKEN);return;}
+    put('config','profile_'+owner.id,{vals:Object.assign({},profOf(data,owner),{pinSet:today(),pinHint:p1.length,pinHash:pinHash(owner.id,p1)}),by:owner.short,at:new Date().toISOString()});setPinAsk(false);setP1('');setP2('');setErr('');
+    setDvAll(Object.assign({},dv,{pinLock:true}));caAudit(put,data,user.short,'Clinic App: PIN lock turned on',dv.name+' · Personal','');toast('PIN lock turned on');};
+  const cls=[{cid:dv.clinicId,name:ck.name,here:true}].concat(dv.clinics||[]).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{sensitivity:'base'}));
+  const switchTo=cl=>{if(cl.here)return;try{if(window.TBX&&typeof window.TBX.caSwitch==='function'){window.TBX.caSwitch(cl.cid);return;}}catch(e){}toast(cl.name+' opens in the full version: this pilot holds one clinic.');};
+  if(add)return html`<div className="ca-scr"><div className="ca-stk"><${CaHd} title="Add Clinic" bk=${bk} user=${user}/></div><${CaSetup} data=${data} put=${put} dev=${dev} start="code" add=${true} curDev=${dv} toast=${toast} onCancel=${()=>setAdd(false)} onDone=${r=>{if(r&&r.add){setDvAll(Object.assign({},dv,{clinics:(dv.clinics||[]).concat(r.add)}));caAudit(put,data,user.short,'Clinic App: Clinic added on a device',dv.name+' · '+r.add.name,'');toast(r.add.name+' added');}setAdd(false);}}/></div>`;
+  return html`<div className="ca-scr"><div className="ca-stk"><${CaHd} title="This Device" bk=${bk} user=${user}/></div><div className="ca-body">
+    <div className="ca-card"><h2 className="ca-h2">This Device</h2><div className="cad-rows">
+      <div className="cad-row"><span>Device Name</span><span>${dv.name}</span></div>
+      <div className="cad-row"><span>Type</span><span>${dv.type==='personal'?'My Own Phone':'Shared Clinic Device'}</span></div>
+      <div className="cad-row"><span>Signed In As</span><span>${owner.name}</span></div>
+      <div className="cad-row"><span>PIN Lock <${Hq} t=${dv.type==='personal'?"On: the app opens to the PIN pad and locks after no activity; any staff member's PIN unlocks it. Off: this phone stays signed in as the person who set it up.":"A shared clinic device always opens to the PIN pad. Any staff member's PIN unlocks it."}/></span><span>${dv.type==='personal'?html`<label className="check"><input type="checkbox" role="switch" aria-label="PIN Lock" checked=${!!dv.pinLock} onChange=${e=>setLock(e.target.checked)}/> ${dv.pinLock?'On':'Off'}</label>`:html`<span className="chip ok">Always On</span>`}</span></div></div>
+      ${pinAsk&&html`<div style=${{display:'flex',flexDirection:'column',gap:10,marginTop:8}}><p className="cas-p">Set your PIN (4 to 6 digits) to turn on the PIN lock.</p><div className="cas-two"><label className="cas-fld"><span>New PIN<span className="req">*</span></span><input type="text" inputMode="numeric" maxLength="6" style=${PINSTY} autoComplete="off" aria-label="New PIN" value=${p1} onChange=${e=>{setP1(e.target.value.replace(/\D/g,''));setErr('');}}/></label><label className="cas-fld"><span>Type It Again<span className="req">*</span></span><input type="text" inputMode="numeric" maxLength="6" style=${PINSTY} autoComplete="off" aria-label="Type the PIN again" value=${p2} onChange=${e=>{setP2(e.target.value.replace(/\D/g,''));setErr('');}}/></label></div>${err&&html`<div className="cas-err" role="alert">${err}</div>`}<div className="row" style=${{gap:8,justifyContent:'flex-end'}}><button className="mini" onClick=${()=>{setPinAsk(false);setErr('');}}>Cancel</button><button className="mini" style=${{background:'#13303D',color:'#fff'}} onClick=${savePin}>Save PIN</button></div></div>`}</div>
+    <div className="ca-card"><h2 className="ca-h2">${cls.length>1?'Clinics':'Clinic'} <${Hq} t="Staff who work at two clinics add the other one with Add Clinic (that clinic's code, then sign in there). With two or more, pick the clinic to open here."/></h2>
+      <div className="cad-cl" role=${cls.length>1?'radiogroup':null} aria-label=${cls.length>1?'Clinic':null}>${cls.map(cl=>cls.length>1?html`<button key=${cl.cid} type="button" role="radio" aria-checked=${!!cl.here} className=${'cad-c'+(cl.here?' on':'')} onClick=${()=>switchTo(cl)}><span>${cl.name}</span>${cl.here&&html`<span className="chip ok">Open</span>`}</button>`:html`<div key=${cl.cid} className="cad-row"><span>${cl.name}</span></div>`)}</div>
+      <div style=${{marginTop:10}}><button className="mini" onClick=${()=>setAdd(true)}>+ Add Clinic</button></div></div></div></div>`;
+}
+
+function CaLock({data,user,pickUser,toast,onUnlock,onBad,onGood,tries}){
   const li=(data.config||{}).lockimg||{};const imgs=li.rows||[];const every=Number(li.every)||15;
   const [ix,setIx]=useState(0);const [pin,setPin]=useState('');const [bad,setBad]=useState(false);
   useEffect(()=>{if(imgs.length<2)return;const t=setInterval(()=>setIx(i=>(i+1)%imgs.length),every*1000);return()=>clearInterval(t);},[imgs.length,every]);
   const lens=USERS.map(u=>Number(profOf(data,u).pinHint)||0).filter(Boolean);const maxL=Math.min(6,Math.max(4,...lens));const myL=Number(profOf(data,user).pinHint)||4;
   const press=d=>{if(d==='del'){setPin(x=>x.slice(0,-1));setBad(false);return;}const v=(pin+d).slice(0,6);setBad(false);
     const hits=v.length>=4?USERS.filter(u=>{const h=profOf(data,u).pinHash;return h&&h===pinHash(u.id,v);}):[];
-    if(hits.length){const who=hits.find(u=>u.id===user.id)||hits[0];if(who.id!==user.id&&pickUser){pickUser(who.id);toast('Switched to '+who.name);}setPin('');onUnlock();return;}
-    if(v.length>=maxL){setBad(true);setPin('');return;}setPin(v);};
+    if(hits.length){const who=hits.find(u=>u.id===user.id)||hits[0];if(who.id!==user.id&&pickUser){pickUser(who.id);toast('Switched to '+who.name);}setPin('');if(onGood)onGood();onUnlock();return;}
+    if(v.length>=maxL){setBad(true);setPin('');if(onBad)onBad();return;}setPin(v);};
   useEffect(()=>{const k=e=>{if(/^\d$/.test(e.key)){e.preventDefault();press(e.key);}else if(e.key==='Backspace'){e.preventDefault();press('del');}};window.addEventListener('keydown',k,true);return()=>window.removeEventListener('keydown',k,true);});
   const dots=Math.max(myL,pin.length);const im=imgs.length?imgs[ix%imgs.length]:null;
   return html`<div className="ca-lk" role="dialog" aria-modal="true" aria-label="Screen locked">
@@ -16497,6 +16977,7 @@ function CaLock({data,user,pickUser,toast,onUnlock}){
     <div className="pad" role="group" aria-label="Enter your PIN to unlock"><h2><${Raw} s=${CA_IC.lock}/>Enter Your PIN</h2>
       <div className=${'pv'+(bad?' bad':'')} aria-label=${pin.length+' of '+dots+' digits entered'}>${Array.from({length:dots}).map((_,i)=>html`<i key=${i} className=${i<pin.length?'f':''}></i>`)}</div>
       ${bad&&html`<span className="ca-sr" role="alert">That PIN doesn't match. Try again.</span>`}
+      ${tries!=null&&tries<=2&&html`<div className="tries" role="status">${tries===1?'1 more wrong PIN signs this device out.':tries+' more wrong PINs sign this device out.'}</div>`}
       <div className="keys">${['1','2','3','4','5','6','7','8','9'].map(d=>html`<button key=${d} className="key" type="button" aria-label=${d} onClick=${()=>press(d)}>${d}</button>`)}<span className="key gap" aria-hidden="true"></span><button className="key" type="button" aria-label="0" onClick=${()=>press('0')}>0</button><button className="key" type="button" aria-label="Delete" onClick=${()=>press('del')}><${Raw} s=${CA_IC.del}/></button></div></div>
     <span className="hlp"><${Hq} t="The app locks after the idle time or when it's reopened, only for staff who have set a PIN. Any staff member's PIN unlocks it and switches the app to them."/></span>
   </div>`;
@@ -16622,6 +17103,8 @@ function clRes(data,k,pets){
   if(!k)return [];const col=clIsGroom(k)?'Grooming':homeCol(k.name);const ty=col==='Grooming'?'Groomer':col;
   return (cfgGet(data,'resources').rows||[]).filter(r=>{if(!r||!r.name||r.online===false||r.online==='No')return false;const t=r.type||colType(r.name);if(t!==ty)return false;const sp=String(r.species||'').trim();if(!sp)return true;const L=sp.split(/[,;]/).map(x=>x.trim().toLowerCase());return pets.every(p=>L.includes(String(p.species||'').toLowerCase()));}).map(r=>r.name);
 }
+/* test hook (Dec 14 short-notice designations): online open times and the day's schedule */
+try{window.__qkT={clOpen:(...a)=>clOpen(...a),clKinds:d=>clKinds(d),schedFor:(...a)=>schedFor(...a),cfg:(d,k)=>cfgGet(d,k)};}catch(x){}
 function clOpen(data,{k,pets,date,res,client,now}){
   const ob=cfgGet(data,'obt').vals||{};
   if(ob.on===false||!k||!pets||!pets.length||!res||!res.length||!/^\d{4}-\d\d-\d\d$/.test(String(date||''))||(client&&client.blockOnline))return [];
@@ -17128,7 +17611,8 @@ function App(){
     ${view.name==='settings'&&html`<${SettingsPage} key=${(view.area||'')+(view.page||'')+(view.sub||'')} area=${view.area} page=${view.page} sub=${view.sub} data=${data} put=${put} del=${del} go=${go} user=${user} toast=${toast}/>`}
     ${view.name==='profile'&&html`<${ProfilePage} key=${view.page||'p'} page=${view.page} data=${data} put=${put} go=${go} user=${user} toast=${toast}/>`}
     ${view.name==='setup'&&html`<${BulkUpload} data=${data} put=${put} go=${go} user=${user} toast=${toast}/>`}
-    ${view.name==='clinicapp'&&html`<${ClinicApp} data=${data} put=${put} del=${del} go=${go} user=${user} toast=${toast} pickUser=${pickUser} openCheckout=${openCheckout} startVisit=${startVisit} full=${appFull} direct=${appDirect} vw=${vw}/>`}
+    ${view.name==='clinicapp'&&(featOn(data,'clinicapp')||appDirect)&&html`<${ClinicApp} key=${view.setup?'casetup':'ca'} data=${data} put=${put} del=${del} go=${go} user=${user} toast=${toast} pickUser=${pickUser} openCheckout=${openCheckout} startVisit=${startVisit} full=${appFull} direct=${appDirect} vw=${vw} enrol=${appDirect||!!view.setup} setup=${!!view.setup&&!appDirect}/>`}
+    ${view.name==='clinicapp'&&!featOn(data,'clinicapp')&&!appDirect&&html`<${FeatOff} k="clinicapp" data=${data} go=${go} user=${user}/>`}
     ${view.name==='clientapp'&&html`<${ClientApp} key=${Object.keys(data.clients||{}).length?'ready':'wait'} data=${data} put=${put} go=${go} user=${user} toast=${toast} full=${appFull} direct=${appDirect} vw=${vw} mode0=${appDirect?(/book/.test(location.hash+location.search)?'obt':'app'):undefined}/>`}
     ${view.name==='rx'&&html`<${RxQueue} data=${data} put=${put} del=${del} go=${go} user=${user} toast=${toast} fillRx=${fillRx}/>`}
     ${view.name==='client'&&html`<${ClientRecord} key=${view.id} id=${view.id} startEdit=${!!view.edit} data=${data} put=${put} go=${go} user=${user} toast=${toast} newVisit=${newVisit} openBooking=${bookGuard}/>`}
