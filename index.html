@@ -3088,7 +3088,7 @@ function Calendar({data,put,del,go,user,toast,startVisit,openCheckout,bookFor,ob
       ${n===1&&dblEl(c,a.time)}</div>`;};
   const dp=drag&&(drag.wl?{duration:drag.dur,patientId:drag.patientId}:data.appts[drag.id]);
   const goDay=d=>{setWeek(null);setDate(d);};
-  return html`<main className="main" style=${wlOn?{paddingRight:WL_W+16}:null}>
+  return html`<main className="main" style=${Object.assign({maxWidth:"none"},wlOn?{paddingRight:WL_W+16}:null)}>
     ${week?html`<${WeekView} data=${data} go=${go} put=${put} user=${user} toast=${toast} res=${week} setRes=${setWeek} wk=${wk} setWk=${setWk} onDay=${goDay} onBook=${(d,t)=>setNewAppt({date:d,resource:week,time:t})} onOpen=${id=>clickAp(id)} onHold=${id=>setHOpen(id)} startDrag=${startDrag} drag=${drag} wkRef=${wkRef} pf=${pf} wlBtn=${wlBtn} qb=${{down:qbDown,open:qbOpen,title:qbTitle,dr:qbDr,dOpen:qdOpen}}/>`:html`
     <div className="between" style=${{flexWrap:'nowrap',position:'sticky',top:63,zIndex:25,background:'#F7F3EC',padding:'8px 0',margin:'-8px 0'}}>
       <div className="row" style=${{alignItems:'center',gap:10,flex:'1 1 auto',flexWrap:'nowrap',minWidth:0}}>
